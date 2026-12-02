@@ -150,6 +150,26 @@ export function isCafeVenue(place: ConciergePlace | import('../scoring.ts').Plac
   return tags.some((t) => ['café', 'cafe', 'coffee shop', 'fika', 'konditori', 'specialty coffee'].includes(t));
 }
 
+const WATERFRONT_EXPLICIT_RE = /\b(sjöutsikt|sjoutsikt|vattenutsikt|havsutsikt|waterfront|sea view|water view|lake view|vid vattnet|by the water|sjökrog|sjokrog|utsikt över vattnet)\b/i;
+const WATERFRONT_LOCATION_RE = /\b(norr mälarstrand|söder mälarstrand|mälarstrand|malarstrand|strandvägen|strandvagen|skeppsbron|skeppsholmen|kastellholmen|riddarholmskajen|fjäderholm\w*|fjaderholm\w*|nacka strand|hornsbergs strand|kungsbro strand|stadsgårdshamnen|stadsgardskajen|hammarby kaj|djurgårdsbrunn|djurgardsbrunn|mälarpaviljongen|malarpaviljongen|mälardrottningen|malardrottningen|ångbåtsbryggan|angbatsbryggan)\b/i;
+const WATERFRONT_NAME_RE = /\b(brygga|bryggan|kaj|kajen|pir|piren|sjökrog|sjokrog)\b/i;
+
+export function isWaterfrontVenue(place: ConciergePlace | import('../scoring.ts').PlaceInput): boolean {
+  const name = place.name || '';
+  const area = place.area || '';
+  const address = (place as ConciergePlace).address || '';
+  const note = place.note || '';
+  const tags = (place.tags || []).join(' ');
+  const factsText = ((place as ConciergePlace).sourceFacts || [])
+    .map((f) => `${f.value || ''} ${f.source || ''}`)
+    .join(' ');
+  const fullText = `${name} ${area} ${address} ${note} ${tags} ${factsText}`;
+  if (WATERFRONT_EXPLICIT_RE.test(fullText)) return true;
+  if (WATERFRONT_LOCATION_RE.test(`${name} ${area} ${address} ${note}`)) return true;
+  if (WATERFRONT_NAME_RE.test(name)) return true;
+  return false;
+}
+
 export function satisfiesConstraints(candidate: RankedCandidate, intent: Intent, context: QueryContext): boolean {
   const { place, facts } = candidate;
   const attributes = `${facts.facts.filter((fact) => ['dish', 'tags', 'cuisine'].includes(fact.field)).map((fact) => fact.value).join(' ')} ${place.cuisine || ''} ${(place.tags || []).join(' ')} ${place.note || ''}`;
@@ -179,6 +199,7 @@ export function satisfiesConstraints(candidate: RankedCandidate, intent: Intent,
     );
     if (!hasAtmosphere) return false;
   }
+  if (intent.waterfront && !isWaterfrontVenue(place)) return false;
   if (intent.hiddenGem && !place.hiddenGem.eligible) return false;
 
   const isMealCuisine = intent.cuisineKinds.some((c) => MEAL_CUISINES.has(normalize(c)));
@@ -290,6 +311,7 @@ export function lexicalCandidates(query: string, places: ConciergePlace[], conte
       (intent.pub && isPub) ||
       (intent.bakery && isBakery) ||
       (intent.cafe && isCafe) ||
+      (intent.waterfront && isWaterfrontVenue(place)) ||
       (intent.specialty && specialtyEligible(place));
 
     // Multi-field full-text BM25-style weighting
@@ -313,7 +335,7 @@ export function lexicalCandidates(query: string, places: ConciergePlace[], conte
     }
 
     const lexicalScore = Math.max(matchingTerms.length / Math.max(1, intent.terms.length), fullTextScore);
-    const relevant = exact || lexicalScore > 0 || cuisineMatch || categoryRelevant || (!intent.terms.length && (intent.area || intent.bar || intent.cocktail || intent.wineBar || intent.pub || intent.bakery || intent.cafe || intent.dinner || intent.hiddenGem || intent.atmosphere || intent.near || intent.exclusions.length || intent.priceMax !== null || intent.filters.near_public_transport));
+    const relevant = exact || lexicalScore > 0 || cuisineMatch || categoryRelevant || (!intent.terms.length && (intent.area || intent.bar || intent.cocktail || intent.wineBar || intent.pub || intent.bakery || intent.cafe || intent.dinner || intent.hiddenGem || intent.atmosphere || intent.waterfront || intent.near || intent.exclusions.length || intent.priceMax !== null || intent.filters.near_public_transport));
     if (!relevant) continue;
     const preferences: import('../scoring.ts').UserPreferences = {
       kind: intent.dinner || isMealCuisine || intent.bar ? 'Restaurant' : intent.specialty ? 'Specialty coffee' : intent.bakery ? 'Bakery' : intent.cafe ? 'Café' : undefined,

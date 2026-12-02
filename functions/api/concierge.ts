@@ -1,6 +1,6 @@
 import { loadPlacesFromD1 } from '../../lib/place-records.ts';
 import { enrichD1PlaceFromStatic } from '../../lib/place-catalog-merge.ts';
-import { filterPublishedPlaces, isClosedPlace, type PlaceIdentity } from '../../lib/place-visibility.ts';
+import { filterPublishedPlaces, isClosedPlace, loadUnpublishedPlaces, type PlaceIdentity, type VisibilityDatabase } from '../../lib/place-visibility.ts';
 import { VERSIONS, type AiBinding, type ConciergePlace, type QueryContext, type VectorBinding } from '../../lib/concierge/contracts.ts';
 import { coordinates } from '../../lib/concierge/gates.ts';
 import { plainText, safeUrl, normalize } from '../../lib/concierge/facts.ts';
@@ -258,10 +258,20 @@ export async function processConciergeQuery(query: string, env: Env = {}, contex
     blocked = conciergeCatalogCache.blocked;
     sourceNamespace = conciergeCatalogCache.sourceNamespace;
   } else {
-    try {
-      if (env.DB) places = await withinDeadline(loadPlacesFromD1(env.DB), budget >= 8000 ? 2500 : 1200);
-      blocked = places.filter(isClosedPlace);
-    } catch { publicationAvailable = false; }
+    if (env.DB) {
+      try {
+        places = await withinDeadline(loadPlacesFromD1(env.DB), budget >= 8000 ? 3000 : 1800);
+        blocked = places.filter(isClosedPlace);
+      } catch {
+        // Heavy D1 join failed or timed out: verify publication visibility via the lightweight query
+        // so we can safely fall back to ASSETS without resurrecting closed/chain venues.
+        try {
+          blocked = await withinDeadline(loadUnpublishedPlaces(env.DB as VisibilityDatabase), 2000);
+        } catch {
+          publicationAvailable = false;
+        }
+      }
+    }
     if (env.ASSETS && requestUrl) {
       try {
         const assetRes = await env.ASSETS.fetch(new URL('/data/places.json', requestUrl).toString());

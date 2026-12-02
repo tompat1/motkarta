@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-import { extractStructuredFilters, retrieveAndSynthesize } from "../functions/api/concierge.ts";
+import { extractStructuredFilters, processConciergeQuery, retrieveAndSynthesize } from "../functions/api/concierge.ts";
 import { parseConciergeAnswer } from "../lib/concierge-parser.ts";
 
 const rawPlacesData = JSON.parse(await readFile(new URL("../public/data/places.json", import.meta.url), "utf8"));
@@ -543,6 +543,45 @@ test("Meat, vegetarian, vegan, husman/Swedish, Greek, Spanish, Italian, Lebanese
     "äta husman and äta svenskt should map to the same Swedish/husman cuisine ranking",
   );
 });
+
+test("Waterfront queries ('Jag vill ha sjöutsikt', 'sjöutsikt', 'waterfront restaurant') return real Stockholm waterfront venues with coordinates", () => {
+  for (const query of ["Jag vill ha sjöutsikt", "sjöutsikt", "waterfront restaurant"]) {
+    const res = retrieveAndSynthesize(query, livePlaces, { language: "sv" });
+    assert.equal(res.status, "ok", `Expected ok status for "${query}"`);
+    assert.ok(res.cards.length >= 3, `Expected at least 3 waterfront cards for "${query}", got ${res.cards.length}`);
+    for (const card of res.cards) {
+      assert.equal(typeof card.latitude, "number", `${card.name} should have latitude`);
+      assert.equal(typeof card.longitude, "number", `${card.name} should have longitude`);
+      assert.ok(!/boulebar|mister york/i.test(card.name), `"${query}" must not match unrelated venue "${card.name}"`);
+    }
+  }
+});
+
+test("processConciergeQuery falls back to ASSETS snapshot without 503 when heavy D1 join fails but publication visibility succeeds", async () => {
+  const sampleWaterfront = livePlaces.filter((p) => /fotografiska|djurgårdsbrunn|stallmästaregården/i.test(p.name));
+  const DB = {
+    prepare(query) {
+      return {
+        async all() {
+          if (/validation_label\s*=\s*'closed_wrong_category'/i.test(query)) {
+            return { results: [] };
+          }
+          throw new Error("D1 heavy join timeout");
+        },
+      };
+    },
+  };
+  const env = {
+    DB,
+    ASSETS: { fetch: async () => Response.json({ places: sampleWaterfront }) },
+  };
+  const response = await processConciergeQuery("Jag vill ha sjöutsikt", env, { language: "sv" }, false, "https://motkarta.test");
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.status, "ok");
+  assert.ok(body.cards.length >= 1);
+});
+
 
 
 

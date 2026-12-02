@@ -515,6 +515,11 @@ export function FoodMap({
       .sort((a, b) => a - b)
       .join(",");
 
+    try {
+      mapRef.current?.invalidateSize({ pan: false, animate: false });
+    } catch {
+      // ignore layout transition race
+    }
     syncViewportMarkers();
 
     if (lastFitKeyRef.current === currentKey) {
