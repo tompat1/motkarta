@@ -8,6 +8,7 @@ interface SiteUtilitiesProps {
   onAskConcierge?: (promptText: string) => void;
   popularPrompts?: string[];
   asking?: boolean;
+  askingLabel?: string;
 }
 
 export function SiteUtilities({
@@ -16,6 +17,7 @@ export function SiteUtilities({
   onAskConcierge,
   popularPrompts = [],
   asking = false,
+  askingLabel,
 }: SiteUtilitiesProps) {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -175,9 +177,13 @@ export function SiteUtilities({
           aria-label={lang === "sv" ? "Fråga concierge eller prata med oss" : "Ask concierge or talk to us"}
           title={lang === "sv" ? "Fråga concierge eller prata med oss" : "Ask concierge or talk to us"}
         >
-          <ChatTeardropText size={18} weight="bold" />
+          {asking ? (
+            <CircleNotch size={18} weight="bold" className="animate-spin" aria-hidden="true" />
+          ) : (
+            <ChatTeardropText size={18} weight="bold" />
+          )}
           <span className="contact-toggle-label">
-            {lang === "sv" ? "Fråga oss" : "Ask us"}
+            {asking ? (lang === "sv" ? "Arbetar…" : "Working…") : (lang === "sv" ? "Fråga oss" : "Ask us")}
           </span>
         </button>
 
@@ -275,8 +281,16 @@ export function SiteUtilities({
                   ) : (
                     <Sparkle size={15} weight="fill" />
                   )}
-                  <span>{lang === "sv" ? "Fråga concierge" : "Ask concierge"}</span>
+                  <span>{asking ? (askingLabel || (lang === "sv" ? "Arbetar..." : "Working...")) : (lang === "sv" ? "Fråga concierge" : "Ask concierge")}</span>
                 </button>
+                {asking ? (
+                  <div className="contact-concierge-live-status" role="status" aria-live="polite">
+                    <CircleNotch size={13} weight="bold" className="animate-spin" aria-hidden="true" />
+                    <span className="concierge-progress-shimmer-text">
+                      {askingLabel || (lang === "sv" ? "Tolkar din fråga..." : "Resolving query...")}
+                    </span>
+                  </div>
+                ) : null}
               </form>
             ) : (
               <form onSubmit={handleSubmit}>

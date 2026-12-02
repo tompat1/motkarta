@@ -23063,3 +23063,229 @@ button.admin-concourse-pulse-cell:hover:not(.is-next):not(:disabled) {
   }
 }
 
+
+/* === Concierge Live Progress & Shimmer Notifications === */
+@keyframes conciergeShimmerSweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes conciergeOrbPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(234, 138, 62, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(234, 138, 62, 0);
+  }
+}
+
+.concierge-answer-dock-loading {
+  background: #141414;
+  border: 1px solid #2b2b2b;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.concierge-progress-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #e5e5e5;
+}
+
+.concierge-progress-query-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.concierge-progress-query-bubble {
+  background: #232323;
+  border: 1px solid #343434;
+  border-radius: 10px;
+  color: #f4f4f5;
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 85%;
+  padding: 8px 12px;
+}
+
+.concierge-progress-top-row {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.concierge-progress-steps-toggle {
+  align-items: center;
+  background: transparent;
+  border: none;
+  color: #a1a1aa;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  gap: 5px;
+  letter-spacing: 0.03em;
+  padding: 2px 0;
+  transition: color var(--motion-fast);
+}
+
+.concierge-progress-steps-toggle:hover {
+  color: #f4f4f5;
+}
+
+.concierge-progress-stop-btn {
+  align-items: center;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 6px;
+  color: #e5e7eb;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  gap: 5px;
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  text-transform: uppercase;
+  transition: background var(--motion-fast), border-color var(--motion-fast);
+}
+
+.concierge-progress-stop-btn:hover {
+  background: #374151;
+  border-color: #6b7280;
+  color: #ffffff;
+}
+
+.concierge-progress-live-line {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  min-height: 24px;
+}
+
+.concierge-progress-orb {
+  align-items: center;
+  animation: conciergeOrbPulse 1.8s ease-in-out infinite;
+  background: radial-gradient(circle at 35% 35%, #ffcf99 0%, #ea7c2c 70%, #b44a12 100%);
+  border-radius: 999px;
+  color: #141414;
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 22px;
+  justify-content: center;
+  position: relative;
+  width: 22px;
+}
+
+.concierge-progress-spinner {
+  color: #141414;
+}
+
+.concierge-progress-sparkle {
+  color: #fff7ed;
+  position: absolute;
+}
+
+.concierge-progress-shimmer-text {
+  animation: conciergeShimmerSweep 2.1s linear infinite;
+  background: linear-gradient(
+    90deg,
+    #a1a1aa 0%,
+    #a1a1aa 32%,
+    #f59e0b 48%,
+    #fde68a 52%,
+    #f59e0b 58%,
+    #a1a1aa 72%,
+    #a1a1aa 100%
+  );
+  background-clip: text;
+  background-size: 240% 100%;
+  color: transparent;
+  font-size: 13.5px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.concierge-progress-step-list {
+  border-left: 1px solid #2e2e2e;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  margin: 2px 0 0 10px;
+  padding: 4px 0 2px 12px;
+}
+
+.concierge-progress-step-item {
+  align-items: center;
+  color: #9ca3af;
+  display: flex;
+  font-size: 12px;
+  gap: 7px;
+  line-height: 1.35;
+}
+
+.concierge-progress-step-item.is-done {
+  color: #71717a;
+}
+
+.concierge-progress-step-item.is-active {
+  color: #f4f4f5;
+  font-weight: 500;
+}
+
+.concierge-progress-step-check {
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+.concierge-progress-step-spin {
+  color: #f59e0b;
+  flex-shrink: 0;
+}
+
+.contact-concierge-live-status {
+  align-items: center;
+  background: #18181b;
+  border: 1px solid #2e2e32;
+  border-radius: 8px;
+  color: #f59e0b;
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 10px;
+}
+
+.contact-concierge-starter-chip {
+  position: relative;
+  transition: border-color var(--motion-fast), background var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.contact-concierge-starter-chip:hover {
+  border-color: rgba(234, 124, 44, 0.65);
+  box-shadow: inset 3px 0 0 #ea7c2c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concierge-progress-orb,
+  .concierge-progress-shimmer-text {
+    animation: none;
+  }
+
+  .concierge-progress-shimmer-text {
+    background: none;
+    color: #f59e0b;
+    -webkit-text-fill-color: #f59e0b;
+  }
+}

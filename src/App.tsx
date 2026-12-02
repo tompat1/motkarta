@@ -6,6 +6,7 @@ import { Fragment, useCallback, useDeferredValue, useEffect, useMemo, useRef, us
 import { OnboardingModal } from "./components/OnboardingModal";
 import { AdminReviewPanel, isAdminRoutePath, readStoredAdminToken, type AdminSessionStatus } from "./admin/AdminReviewPanel";
 import { ConciergeAnswerView } from "./components/ConciergeAnswerView";
+import { ConciergeProgressIndicator, useConciergeProgressStep } from "./components/ConciergeProgressIndicator";
 import { ConciergeSuperpowerModal } from "./components/ConciergeSuperpowerModal";
 import { CuratedSourcesPanel } from "./components/CuratedSourcesPanel";
 import { ExternalMapLinks } from "./components/ExternalMapLinks";
@@ -615,7 +616,15 @@ function AppContent({
   const conciergeRequest = useRef<AbortController | null>(null);
   useEffect(() => () => conciergeRequest.current?.abort(), []);
   const [asking, setAsking] = useState(false);
+  const [activeConciergeQuery, setActiveConciergeQuery] = useState("");
+  const conciergeProgress = useConciergeProgressStep(asking, activeConciergeQuery, lang);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const cancelConciergeRequest = useCallback(() => {
+    conciergeRequest.current?.abort();
+    conciergeRequest.current = null;
+    setAsking(false);
+  }, []);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -2146,10 +2155,16 @@ function AppContent({
     conciergeRequest.current?.abort();
     const controller = new AbortController();
     conciergeRequest.current = controller;
+    setActiveConciergeQuery(queryText.trim());
+    setConciergeAnswerCollapsed(false);
     setAsking(true);
     setAnswer(null);
     setConciergeResponse(null);
     setConciergeMainListIds([]);
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches) {
+      setMobileViewMode("list");
+    }
+    window.requestAnimationFrame(scrollToConciergeAnswer);
     let queryLocation = userLocation;
     if (DISTANCE_INTENT_REGEX.test(queryText)) {
       if (!queryLocation) queryLocation = await requestUserLocation();
@@ -2470,6 +2485,23 @@ function AppContent({
   }
 
   const renderConciergeAnswerPanel = (variant: "desktop" | "mobile") => {
+    if (asking) {
+      return (
+        <div
+          className={`concierge-answer-dock concierge-answer-dock-${variant} concierge-answer-dock-summary concierge-answer-dock-loading`}
+          id={variant === "desktop" ? "concierge-answer" : "concierge-answer-mobile"}
+          aria-label={lang === "sv" ? "Concierge arbetar" : "Concierge working"}
+        >
+          <ConciergeProgressIndicator
+            queryText={activeConciergeQuery}
+            lang={lang}
+            stepIndex={conciergeProgress.stepIndex}
+            steps={conciergeProgress.steps}
+            onCancel={cancelConciergeRequest}
+          />
+        </div>
+      );
+    }
     if (!answer || conciergeAnswerCollapsed) return null;
     return (
       <div
@@ -2550,7 +2582,7 @@ function AppContent({
           {asking ? (
             <span className="search-loading-pill" role="status" aria-live="polite">
               <CircleNotch size={12} weight="bold" className="animate-spin" aria-hidden="true" />
-              <span>{lang === "sv" ? "Söker…" : "Searching…"}</span>
+              <span>{conciergeProgress.currentStep.shortLabel}</span>
             </span>
           ) : null}
           {query.trim() ? (
@@ -3011,7 +3043,7 @@ function AppContent({
               {asking ? (
                 <span className="search-loading-pill" role="status" aria-live="polite">
                   <CircleNotch size={12} weight="bold" className="animate-spin" aria-hidden="true" />
-                  <span>{lang === "sv" ? "Söker…" : "Searching…"}</span>
+                  <span>{conciergeProgress.currentStep.shortLabel}</span>
                 </span>
               ) : null}
               {query.trim() ? (
@@ -5200,6 +5232,7 @@ function AppContent({
         }}
         popularPrompts={getPopularConciergePrompts(lang).slice(0, 3)}
         asking={asking}
+        askingLabel={conciergeProgress.currentStep.label}
       />
 
       {isMobileBottomSheetHidden && mobileTab !== "discover" ? (
