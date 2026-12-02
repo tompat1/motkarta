@@ -355,6 +355,7 @@ test("curated sources earn decisively higher Motkarta scores than uncurated oute
   const fourFifty = findPizza(/450 gradi/i);
   const fagersjo = findPizza(/fagersjö pizza/i);
   assert.ok(omnipollos && eightHundred && fourFifty && fagersjo);
+  assert.equal(findPizza(/rockin grill/i), undefined, "Burgerdudes-curated Rockin Grill must not appear in Pizza filter");
   assert.ok(omnipollos.scores.recommendation > fagersjo.scores.recommendation + 20);
   assert.ok(eightHundred.scores.recommendation > fagersjo.scores.recommendation + 20);
   assert.ok(fourFifty.scores.recommendation > fagersjo.scores.recommendation + 20);

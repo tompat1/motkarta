@@ -389,7 +389,7 @@
       "id": 2049797667,
       "name": "Stigbergets Fot",
       "kind": "Restaurant",
-      "cuisine": "pub",
+      "cuisine": "burger;pub",
       "area": "Södermalm",
       "address": "Götgatan 5, 116 46 Stockholm",
       "note": "Göteborgsbryggeriet Stigbergets eget taproom på Södermalm med färsk hantverksöl och pubmat.",
@@ -405,7 +405,8 @@
         "Visit Stockholm",
         "Öl & pub",
         "Thatsup",
-        "Ölbar"
+        "Ölbar",
+        "Burger"
       ],
       "sourceName": "Visit Stockholm (Officiella Stadsguiden)",
       "sourceUrl": "https://www.visitstockholm.se/",
@@ -65793,7 +65794,7 @@
       "id": 2895497484,
       "name": "Restaurang AG",
       "kind": "Restaurant",
-      "cuisine": "",
+      "cuisine": "burger",
       "area": "Kungsholmen",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
@@ -65808,7 +65809,8 @@
         "Burgerdudes",
         "Sveriges Bästa Burgare",
         "Thatsup",
-        "Visit Stockholm"
+        "Visit Stockholm",
+        "Burger"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -87845,7 +87847,7 @@
       "id": 1280277259,
       "name": "Mormors lilla kök",
       "kind": "Restaurant",
-      "cuisine": "",
+      "cuisine": "burger",
       "area": "Södermalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
@@ -87856,7 +87858,8 @@
         "Website",
         "Burgerdudes",
         "Sveriges Bästa Burgare",
-        "Curated"
+        "Curated",
+        "Burger"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -100105,7 +100108,7 @@
       "id": 4013358530,
       "name": "Grill",
       "kind": "Restaurant",
-      "cuisine": "european",
+      "cuisine": "burger;european",
       "area": "Kungsholmen",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: european.",
       "tags": [
@@ -100122,7 +100125,8 @@
         "Curated",
         "White Guide",
         "White Guide Nordic",
-        "Visit Stockholm"
+        "Visit Stockholm",
+        "Burger"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -255018,7 +255022,7 @@
       "id": 1785791076,
       "name": "Bun Meat Bun",
       "kind": "Restaurant",
-      "cuisine": "",
+      "cuisine": "burger",
       "area": "Södermalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
@@ -255027,7 +255031,8 @@
         "Restaurant",
         "Burgerdudes",
         "Curated",
-        "Sveriges Bästa Burgare"
+        "Sveriges Bästa Burgare",
+        "Burger"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -260591,7 +260596,7 @@
       "id": 2476779516,
       "name": "Bun Meat Bun",
       "kind": "Restaurant",
-      "cuisine": "american",
+      "cuisine": "burger;american",
       "area": "Västerort",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: american. Address: Bällstavägen 36.",
       "tags": [
@@ -260603,7 +260608,8 @@
         "Website",
         "Burgerdudes",
         "Curated",
-        "Sveriges Bästa Burgare"
+        "Sveriges Bästa Burgare",
+        "Burger"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -280268,7 +280274,7 @@
       "id": 3713270407,
       "name": "Rockin Grill",
       "kind": "Restaurant",
-      "cuisine": "",
+      "cuisine": "burger",
       "area": "Norra Djurgården",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
@@ -280279,7 +280285,8 @@
         "Burgerdudes",
         "Curated",
         "Sveriges Bästa Burgare",
-        "Norra Djurgården"
+        "Norra Djurgården",
+        "Burger"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -301924,7 +301931,7 @@
       "id": 412193810,
       "name": "Rockin Grill",
       "kind": "Restaurant",
-      "cuisine": "pizza;burger",
+      "cuisine": "burger",
       "area": "Söderort",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: pizza;burger. Address: Hammarby Kaj 4.",
       "tags": [
@@ -301932,7 +301939,6 @@
         "Central Stockholm",
         "OpenStreetMap",
         "Opening hours",
-        "Pizza",
         "Restaurant",
         "Website",
         "Burgerdudes",
@@ -330578,7 +330584,7 @@
       "id": 2839792751,
       "name": "Babas",
       "kind": "Restaurant",
-      "cuisine": "",
+      "cuisine": "burger",
       "area": "Västerort",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
@@ -330587,7 +330593,8 @@
         "Restaurant",
         "Burgerdudes",
         "Sveriges Bästa Burgare",
-        "Curated"
+        "Curated",
+        "Burger"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -390490,7 +390497,7 @@
       "idNamespace": "public",
       "name": "Basta",
       "kind": "Restaurant",
-      "cuisine": "",
+      "cuisine": "burger",
       "area": "Norrmalm",
       "address": "Klarabergsgatan 50, 111 21 Stockholm",
       "latitude": 59.3323261,
@@ -390503,7 +390510,8 @@
         "Curated",
         "Norrmalm",
         "Burgerdudes",
-        "Sveriges Bästa Burgare"
+        "Sveriges Bästa Burgare",
+        "Burger"
       ],
       "evidenceLabel": "Featured in Visit Stockholm Open API (CC BY 4.0)",
       "evidence": {

@@ -907,6 +907,22 @@ def main() -> None:
     enriched_counts["Visit Stockholm Open API"] = vs_api_enriched
     enriched_counts["Visit Stockholm Open API (added)"] = vs_api_added
 
+    # 6b. Burgerdudes cuisine hygiene: dedicated burger venues should not carry stale OSM pizza tags
+    for p in places:
+        p_tags = p.get("tags") or []
+        lower_tags = {t.lower() for t in p_tags}
+        name_lower = (p.get("name") or "").lower()
+        if "burgerdudes" in lower_tags and "pizza" not in name_lower and "50 top pizza" not in lower_tags:
+            raw_cuisine = str(p.get("cuisine") or "")
+            cuisine_parts = [c.strip() for c in raw_cuisine.split(";") if c.strip() and c.strip().lower() != "pizza"]
+            if not any(c.lower() == "burger" for c in cuisine_parts):
+                cuisine_parts.insert(0, "burger")
+            p["cuisine"] = ";".join(cuisine_parts)
+            cleaned_tags = [t for t in p_tags if t.lower() != "pizza"]
+            if not any(t.lower() == "burger" for t in cleaned_tags):
+                cleaned_tags.append("Burger")
+            p["tags"] = cleaned_tags
+
     # 7. Apply Stockholms stad polygon + outer-ring corroboration publication gate
     before_gate = len(places)
     places[:] = [p for p in places if passes_map_publication_gate(p)]

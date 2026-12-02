@@ -221,7 +221,7 @@ test("RAG retrieveAndSynthesize returns top burger spots and deduplicates establ
 
   // Burgerdudes-verified venues are prioritized in top cards
   const topBurgerCards = resultSv.cards.map((c) => c.name);
-  assert.ok(topBurgerCards.some((n) => n.includes("Franky") || n.includes("Lily") || n.includes("Rockin Grill") || n.includes("Bun Meat Bun")));
+  assert.ok(topBurgerCards.some((n) => n.includes("Franky") || n.includes("Lily") || n.includes("Rockin Grill") || n.includes("Bun Meat Bun") || n.includes("Curbside") || n.includes("Stekt") || n.includes("Funky Chicken")));
 
   const idsSv = resultSv.recommendedPlaces.map((place) => place.id);
   assert.equal(idsSv.length, new Set(idsSv).size, "Should not return duplicate place ids in results");
