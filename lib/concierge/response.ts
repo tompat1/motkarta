@@ -42,11 +42,14 @@ export function makeCard(candidate: RankedCandidate, language: 'sv' | 'en'): Con
   const listed = facts.facts.filter((f) => ['cuisine', 'kind', 'area'].includes(f.field)).map((f) => f.value).join('; ');
   const conciergePlace = place as ConciergePlace;
   const lastVerifiedVal = plainText(conciergePlace.lastVerified || conciergePlace.verifiedAt) || unknown;
+  const baseWhy = candidate.exact
+    ? (sv ? 'Namnet matchar din sökning.' : 'The name matches your search.')
+    : `${sv ? 'Listade uppgifter' : 'Listed attributes'}: ${listed}.`;
   return {
     id: place.id, name: plainText(place.name), kind: place.kind, area: plainText(place.area),
     idNamespace: place.idNamespace, osmIdentity: place.osmIdentity,
     latitude: place.latitude, longitude: place.longitude,
-    whyItMatches: candidate.exact ? (sv ? 'Namnet matchar din sökning.' : 'The name matches your search.') : `${sv ? 'Listade uppgifter' : 'Listed attributes'}: ${listed}.`,
+    whyItMatches: candidate.geoSummary ? `${candidate.geoSummary}. ${baseWhy}` : baseWhy,
     hoursConfidence: hours ? `${hours.value} (${sv ? 'listade tider, öppet nu ej verifierat' : 'listed hours; open now unverified'})` : unknown,
     priceConfidence: price ? (price.value.includes('SEK') ? `${price.value} (${sv ? 'listat pris' : 'listed price'})` : `${price.value} SEK (${sv ? 'listat pris' : 'listed price'})`) : unknown,
     lastVerified: lastVerifiedVal,
@@ -85,7 +88,8 @@ function abstentionReason(
   if (intent.excludedBrandRequested) return 'excluded_chain';
   if (intent.priceMax != null || intent.atmosphere || intent.hiddenGem || intent.dishes.length > 0) return 'insufficient_evidence';
   const hasRecognizedDetail = Boolean(
-    intent.area || intent.cuisineKinds.length || intent.bar || intent.pub || intent.wineBar ||
+    intent.area || intent.geoAnchor || intent.geoExtreme || intent.geoQuadrant || intent.waterfront ||
+    intent.cuisineKinds.length || intent.bar || intent.pub || intent.wineBar ||
     intent.cocktail || intent.bakery || intent.cafe || intent.specialty || intent.dinner ||
     intent.terms.length,
   );

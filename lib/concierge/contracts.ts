@@ -44,6 +44,7 @@ export type RankedCandidate = {
   exact: boolean; lexicalRank?: number; vectorRank?: number; vectorScore?: number;
   fusionScore: number; fusionRank?: number;
   distanceKm?: number;
+  geoSummary?: string;
 };
 export type WebSearchLink = {
   title: string;

@@ -163,20 +163,21 @@ export function isNearStockholmShoreline(place: ConciergePlace | import('../scor
   return distanceToStockholmShorelineKm(place.latitude, place.longitude) <= maxKm;
 }
 
-const PROXIMITY_CUE_RE = /\b(nara|nära|vid|intill|bredvid|runt|kring|i narheten av|gangavstand|gångavstånd|promenadavstand|promenadavstånd|near|close to|next to|around|walking distance|within \d|inom \d)\b/i;
+const PROXIMITY_CUE_RE = /\b(nara|nära|vid|intill|bredvid|runt|kring|i narheten av|gangavstand|gångavstånd|promenadavstand|promenadavstånd|near|close to|next to|around|walking distance|within \d+|inom \d+)\b/i;
 
 export function parseGeoRadiusKm(query: string): number | null {
-  const norm = normalize(query);
-  const kmMatch = norm.match(/(?:inom|within|under|max)\s+(\d+(?:[.,]\d+)?)\s*(?:km|kilometer|kilometers)\b/);
+  const lower = query.toLowerCase();
+  const kmMatch = lower.match(/(?:inom|within|under|max)\s+(\d+(?:[.,]\d+)?)\s*(?:km|kilometer|kilometers)\b/);
   if (kmMatch) {
     const val = Number(kmMatch[1].replace(',', '.'));
     if (Number.isFinite(val) && val > 0 && val <= 20) return val;
   }
-  const mMatch = norm.match(/(?:inom|within|under|max)\s+(\d{2,5})\s*(?:m|meter|meters)\b/);
+  const mMatch = lower.match(/(?:inom|within|under|max)\s+(\d{2,5})\s*(?:m|meter|meters)\b/);
   if (mMatch) {
     const val = Number(mMatch[1]) / 1000;
     if (Number.isFinite(val) && val >= 0.05 && val <= 20) return val;
   }
+  const norm = normalize(query);
   if (/\b(gangavstand|promenadavstand|walking distance)\b/.test(norm)) {
     return 0.8;
   }
