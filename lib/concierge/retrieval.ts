@@ -430,6 +430,16 @@ export function lexicalCandidates(query: string, places: ConciergePlace[], conte
     }
 
     const DRINK_CUISINES = new Set(['bar', 'pub', 'wine bar', 'vinbar', 'cocktail']);
+    const aDirect = intent.cuisineKinds.some((c) => {
+      const target = `${a.place.cuisine ?? ''} ${(a.place.tags ?? []).join(' ')}`;
+      return includesPhrase(target, c);
+    });
+    const bDirect = intent.cuisineKinds.some((c) => {
+      const target = `${b.place.cuisine ?? ''} ${(b.place.tags ?? []).join(' ')}`;
+      return includesPhrase(target, c);
+    });
+    if (bDirect !== aDirect) return Number(bDirect) - Number(aDirect);
+
     const aPrimary = intent.cuisineKinds.some((c) => {
       const target = `${a.place.cuisine ?? ''} ${(a.place.tags ?? []).join(' ')}`;
       return includesPhrase(target, c) || (!DRINK_CUISINES.has(normalize(c)) && tokenAlternatives(c).some((term) => includesPhrase(target, term)));

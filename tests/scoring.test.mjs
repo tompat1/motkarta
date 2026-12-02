@@ -311,3 +311,56 @@ test("hidden gem gates require evidence, current existence, distinctiveness, and
     true,
   );
 });
+
+test("curated sources earn decisively higher Motkarta scores than uncurated outer-suburb OSM places, and 0-1 vs 0-100 evidence scales match", async () => {
+  const payload = JSON.parse(await readFile(new URL("../public/data/places.json", import.meta.url), "utf8"));
+  const places = Array.isArray(payload) ? payload : payload.places;
+
+  // 0-1 and 0-100 scales for specialistGuide / independentEditorial must produce identical quality/recommendation scores
+  const baseCurated = {
+    id: 9001,
+    name: "Scale Parity Bistro",
+    kind: "Restaurant",
+    area: "Södermalm",
+    note: "",
+    tags: ["White Guide"],
+    evidenceLabel: "White Guide",
+    ratingAverage: 0,
+    reliableRatingCount: 0,
+    reviewCount: 0,
+    categoryMeanRating: 4.1,
+    categoryPopularityRaw: 0,
+    localPopularityPercentile: 0,
+    priceLevel: 0,
+    mainstreamExposure: 30,
+    ageDays: 365,
+    daysSinceFreshEvidence: 15,
+    evidence: { specialistGuide: 0.95, independentEditorial: 0.9, inspectionStatus: 100, verifiedAttributes: 60, dataFreshness: 95, confidence: "High" },
+  };
+  const unitScale = scorePlace(baseCurated);
+  const hundredScale = scorePlace({
+    ...baseCurated,
+    evidence: { ...baseCurated.evidence, specialistGuide: 95, independentEditorial: 90 },
+  });
+  assert.equal(Math.round(unitScale.scores.quality * 10), Math.round(hundredScale.scores.quality * 10));
+  assert.equal(Math.round(unitScale.scores.recommendation * 10), Math.round(hundredScale.scores.recommendation * 10));
+
+  // In live Pizza catalog, curated venues (Omnipollos Hatt, 800 grader, Giro Pizzeria, 450 Gradi) must beat uncurated suburban OSM pizzerias
+  const pizzas = places.filter((p) => /pizza/i.test(`${p.cuisine || ""} ${(p.tags || []).join(" ")} ${p.name || ""}`));
+  const scoredPizzas = pizzas.map((p) => scorePlace(p)).sort((a, b) => b.scores.recommendation - a.scores.recommendation);
+  const findPizza = (pattern) => scoredPizzas.find((p) => pattern.test(p.name));
+
+  const omnipollos = findPizza(/omnipollos hatt/i);
+  const eightHundred = findPizza(/800 grader/i);
+  const fourFifty = findPizza(/450 gradi/i);
+  const fagersjo = findPizza(/fagersjö pizza/i);
+  assert.ok(omnipollos && eightHundred && fourFifty && fagersjo);
+  assert.ok(omnipollos.scores.recommendation > fagersjo.scores.recommendation + 20);
+  assert.ok(eightHundred.scores.recommendation > fagersjo.scores.recommendation + 20);
+  assert.ok(fourFifty.scores.recommendation > fagersjo.scores.recommendation + 20);
+
+  // Admin/user-marked suburban place is not penalized like an uncurated outer-suburb OSM node
+  const uncuratedSuburb = scorePlace({ ...fagersjo, tags: ["OpenStreetMap", "Pizza"], lifecycleState: "baseline", validationLabel: undefined });
+  const adminSuburb = scorePlace({ ...fagersjo, tags: ["OpenStreetMap", "Pizza"], lifecycleState: "featured" });
+  assert.ok(adminSuburb.scores.recommendation > uncuratedSuburb.scores.recommendation + 10);
+});

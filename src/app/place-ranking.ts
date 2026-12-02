@@ -43,7 +43,9 @@ export function modeScore(place: ScoredPlace, mode: Mode) {
   }
 
   if (mode === "Expert selected") {
-    return (place.evidence?.specialistGuide ?? 0) * 50 + place.scores.quality * 0.5;
+    const rawSg = place.evidence?.specialistGuide ?? 0;
+    const sgNorm = rawSg <= 1 ? rawSg * 100 : rawSg;
+    return sgNorm * 0.5 + place.scores.quality * 0.5;
   }
 
   if (mode === "Most verified") {
