@@ -14,7 +14,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from motkarta.catalog_exclusions import is_excluded_catalog_name  # noqa: E402
-from motkarta.stockholm_boundary import is_stockholm_municipality_place  # noqa: E402
+from motkarta.stockholm_boundary import is_stockholm_municipality_place, passes_map_publication_gate  # noqa: E402
 
 PLACES_FILE = ROOT / "public" / "data" / "places.json"
 THATSUP_GT_FILE = ROOT / "data" / "thatsup_ground_truth.json"
@@ -906,6 +906,11 @@ def main() -> None:
     vs_api_enriched, vs_api_added = enrich_visit_stockholm_api_places(places)
     enriched_counts["Visit Stockholm Open API"] = vs_api_enriched
     enriched_counts["Visit Stockholm Open API (added)"] = vs_api_added
+
+    # 7. Apply Stockholms stad polygon + outer-ring corroboration publication gate
+    before_gate = len(places)
+    places[:] = [p for p in places if passes_map_publication_gate(p)]
+    enriched_counts["Gated out (boundary/outer-ring)"] = before_gate - len(places)
 
     if isinstance(data, dict):
         data["totalPlaces"] = len(places)

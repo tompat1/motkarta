@@ -97,6 +97,22 @@ for (const place of payload.places) {
       process.exit(69);
     }
   }
+  if (typeof place.latitude === 'number' && typeof place.longitude === 'number') {
+    const r = 6371.0;
+    const p1 = (59.3326 * Math.PI) / 180;
+    const p2 = (place.latitude * Math.PI) / 180;
+    const dp = ((place.latitude - 59.3326) * Math.PI) / 180;
+    const dl = ((place.longitude - 18.0649) * Math.PI) / 180;
+    const distKm = 2 * r * Math.asin(Math.sqrt(Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2));
+    if (distKm > 17.5) {
+      console.error('dist/data/places.json contains an exurban place beyond 17.5 km:', place.name, distKm.toFixed(1), 'km');
+      process.exit(69);
+    }
+    if (/\b(?:åkersberga|akersberga|österskär|osterskar|älta|alta)\b/i.test((place.area || '') + ' ' + (place.address || ''))) {
+      console.error('dist/data/places.json contains an excluded exurban locality:', place.name, place.address);
+      process.exit(69);
+    }
+  }
 }
 "
 

@@ -3,6 +3,7 @@ import test from "node:test";
 import { readFileSync, readdirSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { filterPublishedPlaces, samePlaceIdentity } from "../lib/place-visibility.ts";
+import { passesMapPublicationGate } from "../lib/stockholm-boundary-gate.ts";
 import { onRequestGet as getVisibility } from "../functions/api/place-visibility.ts";
 import { onRequestPost as review, onRequestGet as candidates } from "../functions/api/admin/candidates.ts";
 import { onRequestPost as ensureSchema } from "../functions/api/admin/schema.ts";
@@ -211,4 +212,41 @@ test("publication read failures do not resurrect static venues", async () => {
   assert.deepEqual((await response.json()).places, []);
   const concierge = await processConciergeQuery(belgo.name, env, {}, false, "https://motkarta.test");
   assert.equal(concierge.status, 503);
+});
+
+test("boundary and outer-ring corroboration gate blocks uncurated exurban outliers while keeping curated metro gems", () => {
+  const energikallan = {
+    id: 2317499849,
+    name: "Energikällan",
+    latitude: 59.2369,
+    longitude: 18.1922,
+    area: "Söderort",
+    address: "Söderort, Stockholm",
+    cuisine: "",
+    sourceFacts: [],
+    tags: [],
+  };
+  const akersberga = {
+    id: 990001,
+    name: "Glassverkstan",
+    latitude: 59.479,
+    longitude: 18.299,
+    area: "Åkersberga",
+    tags: ["Visit Stockholm"],
+  };
+  const lidingoGem = {
+    id: 990002,
+    name: "450 Gradi",
+    latitude: 59.3652,
+    longitude: 18.1225,
+    area: "Lidingö",
+    tags: ["White Guide"],
+  };
+  assert.equal(passesMapPublicationGate(energikallan), false);
+  assert.equal(passesMapPublicationGate(akersberga), false);
+  assert.equal(passesMapPublicationGate(lidingoGem), true);
+  assert.deepEqual(
+    filterPublishedPlaces([belgo, energikallan, akersberga, lidingoGem]).map((p) => p.name),
+    [belgo.name, lidingoGem.name],
+  );
 });
