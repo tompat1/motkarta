@@ -391,3 +391,16 @@ activation; old document hashes are not evidence that removed defaults are true.
 | **Relevans / Färskhet** | Use guides to spot candidates and gather leads on cuisine, atmosphere, and openings. Verify operational details directly with the venue. |
 | **Kvalitet / Evidence confidence** | Give a signed, specific editorial account limited weight. Require corroboration from a separate independent source or a Motkarta field visit before assigning high confidence. Exclude known paid/Premium placements from quality scoring. |
 | **Popularitet / Upptäckt** | Give guide order and repeat appearances **zero weight**. Count multiple Thatsup mentions as a single publisher, and let places with little media coverage qualify on their own evidence. |
+
+
+## Stockholms Stad Polygon, Outer-Ring Gate & Scorer v1.2 Contract (2026-12-02)
+
+- **Publication Boundary Gate (`motkarta/stockholm_boundary.py`, `lib/stockholm-boundary-gate.ts`, `lib/place-visibility.ts`, `scripts/validate-artifact.sh`)**:
+  - Replaces bounding-box + `"stockholm"` text short-circuiting with a 22-vertex **Stockholms stad polygon** (`point_in_stockholm_polygon` / `pointInStockholmPolygon`), an expanded exurban exclusion list (`älta`, `åkersberga`, `österskär`, `saltsjöbaden`, `gustavsberg`, `boo`, `orminge`, `handen`, `jordbro`, `tumba`, `västerhaninge`), and a hard **17.5 km** distance cap from Sergels Torg.
+  - Outside the Stockholms stad polygon: only venues `<= 17.5 km` with explicit curated corroboration are published (preserving curated metro gems like *450 Gradi*, *Funky Chicken Food Truck*, *Ulriksdals Wärdshus*, and *The Bishops Arms Sundbyberg* while blocking uncurated exurban outliers).
+  - Outer Stockholms stad (`> 9.0 km`): requires curated corroboration or a structured OSM profile (`sourceFacts` + non-empty `cuisine`).
+- **Scoring & Evidence Normalization (`transparent-scorer-v1.2`, `lib/scoring.ts`)**:
+  - Normalizes all `evidence.*` fields (`0–1` and `0–100`) uniformly via `signalStrength()`, rewards distinct independent curated sources (`countCuratedSources()`) and explicit admin/user curation (`isAdminOrUserCurated()`), and applies a `-18` relevance adjustment to uncurated outer-suburb baseline OSM nodes when no specific suburb is requested.
+- **Geographic Concierge Contract (`lib/concierge/contracts.ts`, `lib/concierge/geography.ts`)**:
+  - `RankedCandidate` carries an optional `geoSummary?: string` (rendered into `ConciergeCard.whyItMatches` alongside `distanceKm`) without breaking `concierge-response-v1`.
+- **Curated Corpus Scale**: **3,301** published Stockholm venues across **18** verified curated sources (including Thatsup Stockholm, Stockholm City Break, and Visit Stockholm Open API CC BY 4.0) with Burgerdudes cuisine hygiene (`scripts/enrich_curated_sources.py`).
