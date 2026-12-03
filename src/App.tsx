@@ -2818,8 +2818,7 @@ function AppContent({
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          <img src="/motkarta_drop_divided_black_red.svg" alt="MOTKARTA Pin" className="brand-counter-pin" />
-          <img src="/logo.webp" alt="MOTKARTA" className="brand-logo" />
+          <img src="/logo.webp" alt="MOTKARTA STHLM" className="brand-logo" />
           <span className="brand-descriptor">{t.brandDescriptor}</span>
         </a>
         <nav className="editorial-desktop-nav">
@@ -4997,8 +4996,7 @@ function AppContent({
           <div className="mobile-menu-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="mobile-menu-header">
               <div className="mobile-menu-brand">
-                <img src="/motkarta_drop_divided_black_red.svg" alt="MOTKARTA Pin" className="brand-counter-pin" style={{ height: "42px", width: "auto", marginRight: "-6px" }} />
-                <img src="/logo.webp" alt="MOTKARTA" className="brand-logo" style={{ height: "22px", width: "auto" }} />
+                <img src="/logo.webp" alt="MOTKARTA STHLM" className="brand-logo" style={{ height: "22px", width: "auto", maxWidth: "185px" }} />
               </div>
               <button
                 type="button"

@@ -173,9 +173,9 @@ a {
 }
 
 .brand-logo {
-  height: 32px;
+  height: 30px;
   width: auto;
-  max-width: 200px;
+  max-width: 260px;
   object-fit: contain;
   display: inline-block;
   vertical-align: middle;
@@ -14642,7 +14642,7 @@ footer {
   }
 
   .brand-logo {
-    max-width: 132px;
+    max-width: 195px;
   }
 
   .brand span,
@@ -14956,7 +14956,7 @@ footer {
 
 @media (max-width: 380px) {
   .brand-logo {
-    max-width: 110px;
+    max-width: min(56vw, 185px);
   }
 
 }
@@ -16501,8 +16501,8 @@ footer {
   }
 
   .topbar .brand-logo {
-    height: 24px;
-    max-width: 130px;
+    height: 22px;
+    max-width: min(56vw, 195px);
   }
 
   .topbar .brand .brand-descriptor,
@@ -18869,7 +18869,7 @@ footer {
   .topbar { background: rgba(250,249,245,.97); border-bottom: 1px solid #deddd8; height: 74px; padding: 0 3.6vw; position: sticky; top: 0; z-index: 1200; }
   .brand { display: flex; align-items: center; }
   .brand-counter-pin { height: 72px; width: auto; object-fit: contain; margin-right: -10px; display: inline-block; flex-shrink: 0; }
-  .brand-logo { height: 34px; width: auto; object-fit: contain; display: inline-block; flex-shrink: 0; }
+  .brand-logo { height: 30px; width: auto; max-width: 260px; object-fit: contain; display: inline-block; flex-shrink: 0; }
   .brand-descriptor { color: #77736c; font-size: 9px; letter-spacing: .14em; white-space: nowrap; }
   .topbar nav { align-self: stretch; display: flex; align-items: stretch; gap: clamp(24px, 2.8vw, 44px); margin-left: clamp(28px, 3.5vw, 56px); }
   .topbar nav a { align-items: center; border-bottom: 3px solid transparent !important; box-sizing: border-box; color: #1e1d1b; cursor: pointer; display: inline-flex; font: 650 15px/1 var(--font-body); gap: 8px; height: 100%; letter-spacing: 0; margin-bottom: -1px; padding: 0 4px !important; position: relative; text-decoration: none; text-transform: none; transition: color 0.15s ease, border-color 0.15s ease; }
