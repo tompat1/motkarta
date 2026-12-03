@@ -20,13 +20,12 @@ import { parseSyncDirectPlaces } from "./app/sync-utils";
 import { LazyPlaceMediaDrawer } from "./components/LazyPlaceMediaDrawer";
 import { VerificationBar } from "./components/VerificationBar";
 import { CmsProvider, useCms, CmsEditFlag, CmsImageEditFlag, CmsFooterControls } from "./app/cms";
-import { matchesEstablishmentFilter, findDuplicatePlace } from "./app/place-filtering";
+import { matchesEstablishmentFilter, matchesSearchQuery, findDuplicatePlace } from "./app/place-filtering";
 import { sanitizeAndAugmentPlaces } from "./app/place-sanitization";
 import { requestPosition, locationFailureMessage } from "./app/geolocation";
 import {
   DISTANCE_INTENT_REGEX,
   INITIAL_CURATED_SOURCES,
-  getAreaAliases,
   getPopularConciergePrompts,
   SEARCH_CUISINE_SUGGESTIONS,
   STOCKHOLM_REGION_OPTIONS,
@@ -1443,34 +1442,7 @@ function AppContent({
           );
         });
       })
-      .filter((place) => {
-        const qClean = query.trim().toLowerCase();
-        if (!qClean) return true;
-        const isHiddenGemSearch = /\b(hidden gems?|dolda pärlor|dolda parlor|dold pärla|dold parla)\b/i.test(qClean);
-        if (isHiddenGemSearch && !place.hiddenGem?.eligible) return false;
-
-        const isSuburbanSector = /^(söderort|soderort|västerort|vasterort|norrort|stockholm)$/i.test(place.area?.trim() ?? "");
-        const areaAliases = isSuburbanSector
-          ? [place.area?.toLowerCase() ?? ""]
-          : getAreaAliases(place.area);
-        const placeSearchText = `${place.name} ${place.area ?? ""} ${areaAliases.join(" ")} ${place.address ?? ""} ${place.cuisine ?? ""} ${place.kind} ${place.note ?? ""} ${place.tags.join(" ")}`.toLowerCase();
-        if (placeSearchText.includes(qClean)) return true;
-        const rawTokens = qClean
-          .replace(/\b(hidden gems?|dolda pärlor|dolda parlor|dold pärla|dold parla)\b/gi, "")
-          .split(/[,\s?.!]+/)
-          .filter(Boolean);
-        if (rawTokens.length === 0) return true;
-        const stopWords = new Set([
-          "och", "på", "i", "med", "för", "från", "till", "av", "som", "är", "en", "ett", "den", "det", "de",
-          "mest", "bortom", "eller", "var", "vad", "finns", "bästa", "bra", "ställen", "ställe", "stockholm",
-          "and", "in", "on", "with", "for", "from", "to", "of", "the", "a", "an", "or", "where", "best", "good", "places", "place", "near",
-        ]);
-        const contentTokens = rawTokens.length > 1
-          ? rawTokens.filter((token) => !stopWords.has(token) && token.length > 1)
-          : rawTokens;
-        const queryTokens = contentTokens.length > 0 ? contentTokens : rawTokens;
-        return queryTokens.every((token) => placeSearchText.includes(token));
-      });
+      .filter((place) => matchesSearchQuery(place, query));
 
     const modeFilteredPlaces = filterPlacesByRankingMode(
       baseFilteredPlaces,

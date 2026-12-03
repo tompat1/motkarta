@@ -1,4 +1,5 @@
 import type { PlaceInput, ScoredPlace } from "../../lib/scoring";
+import { getAreaAliases, STOCKHOLM_REGIONS } from "../../lib/stockholm-regions.ts";
 import type { EstablishmentFilter } from "./shared";
 
 export function normalizeSearchKey(s: string): string {
@@ -99,4 +100,78 @@ export function isCuratedPlace(place: ScoredPlace) {
     sourceName.includes("visitstockholm") ||
     sourceName.includes("officiella stadsguiden")
   );
+}
+
+const EXACT_DISTRICT_ALIAS_MAP: ReadonlyMap<string, string> = (() => {
+  const map = new Map<string, string>();
+  const add = (alias: string, canonical: string) => {
+    map.set(alias.toLowerCase().trim(), canonical.toLowerCase());
+  };
+  for (const region of STOCKHOLM_REGIONS) {
+    add(region, region);
+  }
+  add("gamlastan", "Gamla Stan");
+  add("gamla staden", "Gamla Stan");
+  add("old town", "Gamla Stan");
+  add("söder", "Södermalm");
+  add("soder", "Södermalm");
+  add("sodermalm", "Södermalm");
+  add("vasastaden", "Vasastan");
+  add("ostermalm", "Östermalm");
+  add("djurgarden", "Djurgården");
+  add("norra djurgarden", "Norra Djurgården");
+  add("gardet", "Gärdet");
+  add("midsommarkransen", "Kransen");
+  add("soderort", "Söderort");
+  add("vasterort", "Västerort");
+  add("vastermalm", "Västermalm");
+  return map;
+})();
+
+export function resolveExactDistrictQuery(query: string): string | null {
+  const cleaned = query
+    .trim()
+    .toLowerCase()
+    .replace(/\b(hidden gems?|dolda pärlor|dolda parlor|dold pärla|dold parla)\b/gi, "")
+    .replace(/^[,\s?.!]+|[,\s?.!]+$/g, "");
+  if (!cleaned) return null;
+  return EXACT_DISTRICT_ALIAS_MAP.get(cleaned) ?? null;
+}
+
+const SEARCH_STOP_WORDS = new Set([
+  "och", "på", "i", "med", "för", "från", "till", "av", "som", "är", "en", "ett", "den", "det", "de",
+  "mest", "bortom", "eller", "var", "vad", "finns", "bästa", "bra", "ställen", "ställe", "stockholm",
+  "and", "in", "on", "with", "for", "from", "to", "of", "the", "a", "an", "or", "where", "best", "good", "places", "place", "near",
+]);
+
+export function matchesSearchQuery(place: ScoredPlace, query: string): boolean {
+  const qClean = query.trim().toLowerCase();
+  if (!qClean) return true;
+  const isHiddenGemSearch = /\b(hidden gems?|dolda pärlor|dolda parlor|dold pärla|dold parla)\b/i.test(qClean);
+  if (isHiddenGemSearch && !place.hiddenGem?.eligible) return false;
+
+  // When searching for a specific Stockholm district (e.g. clicking the "Gamla Stan" pill),
+  // match strictly on the place's resolved district so mentions like "views of Gamla Stan"
+  // or "gamla originalrecept" in editorial notes never leak non-district venues.
+  const exactDistrict = resolveExactDistrictQuery(qClean);
+  if (exactDistrict) {
+    return (place.area ?? "").trim().toLowerCase() === exactDistrict;
+  }
+
+  const isSuburbanSector = /^(söderort|soderort|västerort|vasterort|norrort|stockholm)$/i.test(place.area?.trim() ?? "");
+  const areaAliases = isSuburbanSector
+    ? [place.area?.toLowerCase() ?? ""]
+    : getAreaAliases(place.area);
+  const placeSearchText = `${place.name} ${place.area ?? ""} ${areaAliases.join(" ")} ${place.address ?? ""} ${place.cuisine ?? ""} ${place.kind} ${place.note ?? ""} ${place.tags.join(" ")}`.toLowerCase();
+  if (placeSearchText.includes(qClean)) return true;
+  const rawTokens = qClean
+    .replace(/\b(hidden gems?|dolda pärlor|dolda parlor|dold pärla|dold parla)\b/gi, "")
+    .split(/[,\s?.!]+/)
+    .filter(Boolean);
+  if (rawTokens.length === 0) return true;
+  const contentTokens = rawTokens.length > 1
+    ? rawTokens.filter((token) => !SEARCH_STOP_WORDS.has(token) && token.length > 1)
+    : rawTokens;
+  const queryTokens = contentTokens.length > 0 ? contentTokens : rawTokens;
+  return queryTokens.every((token) => placeSearchText.includes(token));
 }

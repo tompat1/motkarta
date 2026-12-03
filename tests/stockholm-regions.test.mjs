@@ -422,3 +422,23 @@ test("getAreaAliases returns sub-district aliases for search expansion", () => {
   assert.ok(soderAliases.includes("hornstull"), "Södermalm should include hornstull alias");
 });
 
+test("matchesSearchQuery strictly filters Stockholm district pills like 'Gamla Stan' by area, excluding editorial-note mentions", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { matchesSearchQuery } = await import("../src/app/place-filtering.ts");
+  const { sanitizeAndAugmentPlaces } = await import("../src/app/place-sanitization.ts");
+  const { scorePlace } = await import("../lib/scoring.ts");
+  const catalog = JSON.parse(readFileSync(new URL("../public/data/places.json", import.meta.url), "utf8")).places;
+  const scored = sanitizeAndAugmentPlaces(catalog).map((p) => scorePlace(p));
+  const gamlaStanHits = scored.filter((p) => matchesSearchQuery(p, "Gamla Stan"));
+  const hitNames = new Set(gamlaStanHits.map((p) => p.name));
+
+  assert.ok(gamlaStanHits.length > 50, "Gamla Stan should return real Gamla Stan venues");
+  assert.ok(gamlaStanHits.every((p) => p.area === "Gamla Stan"), "Every Gamla Stan search pill hit must have area === 'Gamla Stan'");
+  assert.equal(hitNames.has("Wirströms Pub Kungsgatan"), false);
+  assert.equal(hitNames.has("Tiki Room"), false);
+  assert.equal(hitNames.has("The Veranda"), false);
+  assert.equal(hitNames.has("Krog Agrikultur"), false);
+  assert.equal(hitNames.has("Skeppsbro bageri"), true);
+});
+
+
