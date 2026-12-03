@@ -555,6 +555,8 @@ test("Waterfront queries ('Jag vill ha sjöutsikt', 'sjöutsikt', 'waterfront re
       assert.ok(!/boulebar|mister york/i.test(card.name), `"${query}" must not match unrelated venue "${card.name}"`);
     }
   }
+  const sjoutsikt = retrieveAndSynthesize("sjöutsikt", livePlaces, { language: "sv" });
+  assert.ok(sjoutsikt.cards.some((c) => /thaiboat/i.test(c.name)), "sjöutsikt should include Thaiboat");
 });
 
 test("processConciergeQuery falls back to ASSETS snapshot without 503 when heavy D1 join fails but publication visibility succeeds", async () => {

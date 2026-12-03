@@ -116,7 +116,9 @@ const STOCKHOLM_SHORELINE_SEGMENTS: ReadonlyArray<readonly [[number, number], [n
   // Stadsgårdskajen / Fotografiska & Danvikstull
   [[59.3196, 18.0745], [59.3168, 18.0885]],
   [[59.3168, 18.0885], [59.3135, 18.1045]],
-  // Hammarby Sjö & Barnängen / Henriksdal
+  // Hammarby Sjö, Skanstull (Thaiboat) & Barnängen / Henriksdal
+  [[59.3045, 18.0745], [59.3043, 18.0820]],
+  [[59.3043, 18.0820], [59.3082, 18.0870]],
   [[59.3082, 18.0870], [59.3050, 18.1010]],
   [[59.3050, 18.1010], [59.3042, 18.1145]],
   // Årstaviken & Tantolunden / Hornstulls Strand
@@ -158,7 +160,7 @@ export function distanceToStockholmShorelineKm(latitude: number, longitude: numb
   return best;
 }
 
-export function isNearStockholmShoreline(place: ConciergePlace | import('../scoring.ts').PlaceInput, maxKm = 0.16): boolean {
+export function isNearStockholmShoreline(place: ConciergePlace | import('../scoring.ts').PlaceInput, maxKm = 0.09): boolean {
   if (!coordinates(place)) return false;
   return distanceToStockholmShorelineKm(place.latitude, place.longitude) <= maxKm;
 }

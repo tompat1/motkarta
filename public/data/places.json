@@ -12274,7 +12274,9 @@
         "Restaurant",
         "Website",
         "Visit Stockholm",
-        "Curated"
+        "Curated",
+        "Waterfront",
+        "Sjöutsikt"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -114497,7 +114499,9 @@
         "Central Stockholm",
         "OpenStreetMap",
         "Restaurant",
-        "Riddarholmen"
+        "Riddarholmen",
+        "Waterfront",
+        "Sjöutsikt"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -149496,7 +149500,9 @@
         "Hidden Gem",
         "Tasstipset",
         "Dog friendly",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Waterfront",
+        "Sjöutsikt"
       ],
       "is_hidden_gem": true,
       "is_structural_anomaly": false,
@@ -193113,7 +193119,9 @@
         "Restaurant",
         "Website",
         "Spotted by Locals",
-        "Hidden Gem"
+        "Hidden Gem",
+        "Waterfront",
+        "Sjöutsikt"
       ],
       "is_hidden_gem": true,
       "is_structural_anomaly": false,
@@ -367928,7 +367936,9 @@
         "Opening hours",
         "Website",
         "Spotted by Locals",
-        "Hidden Gem"
+        "Hidden Gem",
+        "Waterfront",
+        "Sjöutsikt"
       ],
       "is_hidden_gem": true,
       "is_structural_anomaly": false,

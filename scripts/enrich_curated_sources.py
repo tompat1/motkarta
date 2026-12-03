@@ -923,6 +923,18 @@ def main() -> None:
                 cleaned_tags.append("Burger")
             p["tags"] = cleaned_tags
 
+    # 6c. Tag iconic floating / waterfront venues with explicit Sjöutsikt & Waterfront tags
+    for p in places:
+        name_lower = (p.get("name") or "").lower()
+        if any(k in name_lower for k in ("thaiboat", "mälarpaviljongen", "mälardrottningen", "fåfängan", "djurgårdsbrunn")):
+            p_tags = list(p.get("tags") or [])
+            lower_tags = {t.lower() for t in p_tags}
+            if "waterfront" not in lower_tags:
+                p_tags.append("Waterfront")
+            if "sjöutsikt" not in lower_tags:
+                p_tags.append("Sjöutsikt")
+            p["tags"] = p_tags
+
     # 7. Apply Stockholms stad polygon + outer-ring corroboration publication gate
     before_gate = len(places)
     places[:] = [p for p in places if passes_map_publication_gate(p)]

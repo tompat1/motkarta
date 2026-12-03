@@ -158,11 +158,11 @@ export function isCafeVenue(place: ConciergePlace | import('../scoring.ts').Plac
   return tags.some((t) => ['café', 'cafe', 'coffee shop', 'fika', 'konditori', 'specialty coffee'].includes(t));
 }
 
-const WATERFRONT_EXPLICIT_RE = /\b(sjöutsikt|sjoutsikt|vattenutsikt|havsutsikt|waterfront|sea view|water view|lake view|vid vattnet|by the water|sjökrog|sjokrog|utsikt över vattnet)\b/i;
+const WATERFRONT_EXPLICIT_RE = /\b(sjöutsikt|sjoutsikt|vattenutsikt|havsutsikt|waterfront|sea view|water view|lake view|vid vattnet|by the water|sjökrog|sjokrog|utsikt över vattnet|thaiboat|fåfängan|fafangan)\b/i;
 const WATERFRONT_LOCATION_RE = /\b(norr mälarstrand|söder mälarstrand|mälarstrand|malarstrand|strandvägen|strandvagen|skeppsbron|skeppsholmen|kastellholmen|riddarholmskajen|fjäderholm\w*|fjaderholm\w*|nacka strand|hornsbergs strand|kungsbro strand|stadsgårdshamnen|stadsgardskajen|hammarby kaj|djurgårdsbrunn|djurgardsbrunn|mälarpaviljongen|malarpaviljongen|mälardrottningen|malardrottningen|ångbåtsbryggan|angbatsbryggan)\b/i;
-const WATERFRONT_NAME_RE = /\b(brygga|bryggan|kaj|kajen|pir|piren|sjökrog|sjokrog)\b/i;
+const WATERFRONT_NAME_RE = /\b(brygga|bryggan|kaj|kajen|pir|piren|sjökrog|sjokrog|thaiboat|båt|boat)\b/i;
 
-export function isWaterfrontVenue(place: ConciergePlace | import('../scoring.ts').PlaceInput): boolean {
+export function isExplicitWaterfrontVenue(place: ConciergePlace | import('../scoring.ts').PlaceInput): boolean {
   const name = place.name || '';
   const area = place.area || '';
   const address = (place as ConciergePlace).address || '';
@@ -175,6 +175,11 @@ export function isWaterfrontVenue(place: ConciergePlace | import('../scoring.ts'
   if (WATERFRONT_EXPLICIT_RE.test(fullText)) return true;
   if (WATERFRONT_LOCATION_RE.test(`${name} ${area} ${address} ${note}`)) return true;
   if (WATERFRONT_NAME_RE.test(name)) return true;
+  return false;
+}
+
+export function isWaterfrontVenue(place: ConciergePlace | import('../scoring.ts').PlaceInput): boolean {
+  if (isExplicitWaterfrontVenue(place)) return true;
   if (isNearStockholmShoreline(place)) return true;
   return false;
 }
@@ -478,8 +483,15 @@ export function lexicalCandidates(query: string, places: ConciergePlace[], conte
     const aBurgerBonus = isBurgerQuery && (a.place.tags ?? []).some((t) => t.toLowerCase() === 'burgerdudes') ? 25 : 0;
     const bBurgerBonus = isBurgerQuery && (b.place.tags ?? []).some((t) => t.toLowerCase() === 'burgerdudes') ? 25 : 0;
 
-    const aScore = a.place.scores.recommendation + aPrestige + aTacoBonus + aBurgerBonus + dataCompletenessBonus(a);
-    const bScore = b.place.scores.recommendation + bPrestige + bTacoBonus + bBurgerBonus + dataCompletenessBonus(b);
+    const aWaterfrontBonus = intent.waterfront
+      ? (WATERFRONT_EXPLICIT_RE.test(`${a.place.name} ${(a.place.tags ?? []).join(' ')} ${a.place.note ?? ''}`) ? 36 : isExplicitWaterfrontVenue(a.place) ? 24 : 0)
+      : 0;
+    const bWaterfrontBonus = intent.waterfront
+      ? (WATERFRONT_EXPLICIT_RE.test(`${b.place.name} ${(b.place.tags ?? []).join(' ')} ${b.place.note ?? ''}`) ? 36 : isExplicitWaterfrontVenue(b.place) ? 24 : 0)
+      : 0;
+
+    const aScore = a.place.scores.recommendation + aPrestige + aTacoBonus + aBurgerBonus + aWaterfrontBonus + dataCompletenessBonus(a);
+    const bScore = b.place.scores.recommendation + bPrestige + bTacoBonus + bBurgerBonus + bWaterfrontBonus + dataCompletenessBonus(b);
     if (bScore !== aScore) return bScore - aScore;
 
     return a.place.id - b.place.id;
