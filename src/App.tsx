@@ -2926,7 +2926,7 @@ function AppContent({
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          <img src="/logo.webp" alt="MOTKARTA STHLM" className="brand-logo" />
+          <img src="/logo.webp?v=2" alt="MATKARTA STHLM" className="brand-logo" />
           <span className="brand-descriptor">{t.brandDescriptor}</span>
         </a>
         <nav className="editorial-desktop-nav">
@@ -5107,7 +5107,7 @@ function AppContent({
           <div className="mobile-menu-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="mobile-menu-header">
               <div className="mobile-menu-brand">
-                <img src="/logo.webp" alt="MOTKARTA STHLM" className="brand-logo" style={{ height: "22px", width: "auto", maxWidth: "185px" }} />
+                <img src="/logo.webp?v=2" alt="MATKARTA STHLM" className="brand-logo" style={{ height: "22px", width: "auto", maxWidth: "185px" }} />
               </div>
               <button
                 type="button"
@@ -5365,7 +5365,7 @@ function AppContent({
 
       <footer>
         <div style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
-          <img src="/logo.webp" alt="MOTKARTA" className="footer-logo" />
+          <img src="/logo.webp?v=2" alt="MATKARTA STHLM" className="footer-logo" />
           <span>/ {t.footerLeft.replace(/^MOTKARTA \/ /, "")}</span>
           <CmsEditFlag cmsKey="footerLeft" label="Footer: Vänstertext" />
         </div>

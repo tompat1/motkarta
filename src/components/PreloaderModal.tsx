@@ -121,7 +121,7 @@ export function PreloaderModal({
       {/* Top Header Bar */}
       <div className="preloader-topbar">
         <div className="preloader-brand">
-          <img src="/logo.webp" alt="MOTKARTA STHLM" className="preloader-logo-img" />
+          <img src="/logo.webp?v=2" alt="MATKARTA STHLM" className="preloader-logo-img" />
           <span className="preloader-tag">{isSv ? "PRE-LOADER" : "INTRO"}</span>
         </div>
 
