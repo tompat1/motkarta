@@ -14,6 +14,11 @@ import { FoodMap } from "./components/FoodMap";
 import { PlaceResultList } from "./components/PlaceResultList";
 import { filterRankedPlacesByBounds, type MapBounds } from "./app/map-bounds";
 import { buildConciergeQuerySuccess, conciergeModeLabel } from "./app/concierge-client";
+import {
+  getActiveFilterLabels,
+  shouldPromptFilterReset,
+  type ActiveFilterSnapshot,
+} from "./app/concierge-filter-guard";
 import { SyncDevicesModal } from "./components/SyncDevicesModal";
 import { SiteUtilities } from "./components/SiteUtilities";
 import { parseSyncDirectPlaces } from "./app/sync-utils";
@@ -612,6 +617,7 @@ function AppContent({
   const [conciergeAnswerCollapsed, setConciergeAnswerCollapsed] = useState(false);
   const [conciergeResponse, setConciergeResponse] = useState<ConciergeResponse | null>(null);
   const [conciergeMainListIds, setConciergeMainListIds] = useState<number[]>([]);
+  const [pendingFilterResetQuery, setPendingFilterResetQuery] = useState<string | null>(null);
   const conciergeRequest = useRef<AbortController | null>(null);
   useEffect(() => () => conciergeRequest.current?.abort(), []);
   const [asking, setAsking] = useState(false);
@@ -644,6 +650,7 @@ function AppContent({
     setConciergeResponse(null);
     setConciergeMainListIds([]);
     setConciergeChatMessages([]);
+    setPendingFilterResetQuery(null);
     setConcierge("");
     setQuery("");
   }, []);
@@ -654,6 +661,7 @@ function AppContent({
     setConciergeAnswerCollapsed(false);
     setConciergeResponse(null);
     setConciergeChatMessages([]);
+    setPendingFilterResetQuery(null);
   }, []);
 
   const hideConciergeAnswerPanel = useCallback(() => {
@@ -2121,12 +2129,55 @@ function AppContent({
     [scoredPlaces],
   );
 
-  async function askWithQuery(queryText: string) {
+  const activeFilterSnapshot = useMemo<ActiveFilterSnapshot>(
+    () => ({
+      kind,
+      cuisine,
+      selectedTags,
+      seasonalFilterActive,
+      seasonalLabel: seasonalTheme.themeLabel[lang],
+      selectedSourceLabel: selectedSourceFilter?.shortLabel ?? null,
+    }),
+    [kind, cuisine, selectedTags, seasonalFilterActive, seasonalTheme, lang, selectedSourceFilter],
+  );
+
+  const activeFilterLabels = useMemo(
+    () => getActiveFilterLabels(activeFilterSnapshot, lang),
+    [activeFilterSnapshot, lang],
+  );
+
+  const showTypingFilterResetHint = useMemo(
+    () => !pendingFilterResetQuery && !asking && shouldPromptFilterReset(query, activeFilterSnapshot),
+    [pendingFilterResetQuery, asking, query, activeFilterSnapshot],
+  );
+
+  const resetLimitingFilters = useCallback(() => {
+    setSeasonalFilterActive(false);
+    setSelectedSourceFilter(null);
+    setSelectedTags([]);
+    setKind("All places");
+    setCuisine(allCuisines);
+  }, []);
+
+  async function askWithQuery(queryText: string, options?: { bypassFilterPrompt?: boolean }) {
     if (!queryText.trim()) return;
     if (kind === "Saved") {
       setKind("All places");
     }
 
+    if (!options?.bypassFilterPrompt && shouldPromptFilterReset(queryText, activeFilterSnapshot)) {
+      setPendingFilterResetQuery(queryText.trim());
+      setConciergeAnswerCollapsed(false);
+      if (typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches) {
+        setMobileViewMode("list");
+      } else if (typeof window !== "undefined") {
+        setActiveDesktopNav("map");
+      }
+      window.requestAnimationFrame(() => window.requestAnimationFrame(scrollToConciergeAnswer));
+      return;
+    }
+
+    setPendingFilterResetQuery(null);
     conciergeRequest.current?.abort();
     const controller = new AbortController();
     conciergeRequest.current = controller;
@@ -2462,6 +2513,66 @@ function AppContent({
   }
 
   const renderConciergeAnswerPanel = (variant: "desktop" | "mobile") => {
+    if (pendingFilterResetQuery) {
+      const filterSummary = activeFilterLabels.join(", ");
+      return (
+        <div
+          className={`concierge-answer-dock concierge-answer-dock-${variant} concierge-answer-dock-summary concierge-filter-prompt`}
+          id={variant === "desktop" ? "concierge-answer" : "concierge-answer-mobile"}
+          role="alertdialog"
+          aria-label={lang === "sv" ? "Nollställ aktiva filter?" : "Reset active filters?"}
+        >
+          <div className="concierge-filter-prompt-head">
+            <div className="concierge-filter-prompt-title">
+              <Sparkle size={15} weight="fill" aria-hidden="true" />
+              <strong>
+                {lang === "sv"
+                  ? "Aktiva filter kan begränsa svaren"
+                  : "Active filters may limit your results"}
+              </strong>
+            </div>
+            <button
+              type="button"
+              className="concierge-filter-prompt-close"
+              onClick={() => setPendingFilterResetQuery(null)}
+              aria-label={lang === "sv" ? "Stäng" : "Dismiss"}
+            >
+              <X size={15} weight="bold" />
+            </button>
+          </div>
+          <p className="concierge-filter-prompt-body">
+            {lang === "sv"
+              ? `Du har aktiva filter (${filterSummary}). Vill du nollställa dem för att visa all data för ”${pendingFilterResetQuery}”, annars blir svaren begränsade?`
+              : `You have active filters (${filterSummary}). Reset them to show all data for “${pendingFilterResetQuery}”, otherwise the answers will be limited?`}
+          </p>
+          <div className="concierge-filter-prompt-actions">
+            <button
+              type="button"
+              className="concierge-filter-prompt-btn-primary"
+              onClick={() => {
+                const nextQuery = pendingFilterResetQuery;
+                resetLimitingFilters();
+                setPendingFilterResetQuery(null);
+                void askWithQuery(nextQuery, { bypassFilterPrompt: true });
+              }}
+            >
+              {lang === "sv" ? "Nollställ filter & visa alla" : "Reset filters & show all"}
+            </button>
+            <button
+              type="button"
+              className="concierge-filter-prompt-btn-secondary"
+              onClick={() => {
+                const nextQuery = pendingFilterResetQuery;
+                setPendingFilterResetQuery(null);
+                void askWithQuery(nextQuery, { bypassFilterPrompt: true });
+              }}
+            >
+              {lang === "sv" ? "Behåll filter" : "Keep current filter"}
+            </button>
+          </div>
+        </div>
+      );
+    }
     if (asking) {
       return (
         <div
@@ -2707,6 +2818,23 @@ function AppContent({
           </div>
         ) : null}
       </div>
+
+      {showTypingFilterResetHint ? (
+        <div className="concierge-filter-hint" role="status" aria-live="polite">
+          <span>
+            {lang === "sv"
+              ? `Aktivt filter (${activeFilterLabels.join(", ")}) kan begränsa svaren. Nollställ för att visa all data?`
+              : `Active filter (${activeFilterLabels.join(", ")}) may limit results. Reset to show all data?`}
+          </span>
+          <button
+            type="button"
+            className="concierge-filter-hint-btn"
+            onClick={resetLimitingFilters}
+          >
+            {lang === "sv" ? "Nollställ filter" : "Reset filters"}
+          </button>
+        </div>
+      ) : null}
 
       {!answer ? (
         <>
@@ -3768,7 +3896,7 @@ function AppContent({
         </div>
         </div>
 
-        {answer ? (
+        {(answer || asking || pendingFilterResetQuery) ? (
           <div className={`concierge-sticky-stack${conciergeAnswerCollapsed ? " concierge-answer-panel-collapsed" : ""}`}>
             {renderConciergeStickyBanner()}
             {renderConciergeAnswerPanel("desktop")}
