@@ -286,9 +286,9 @@ test("RAG retrieveAndSynthesize lists ALL places in region when user writes Gaml
   assert.equal(resultNorraDjurgarden.cards.length, 63, "Should return all 63 places in Norra Djurgården");
   assert.ok(resultNorraDjurgarden.intro.includes("alla 63 ställen i Norra Djurgården"));
 
-  // Vasastan (235 independent places including curated Bord, Soyokaze, Thatsup, Visit Stockholm Open API, and Bishops Arms)
+  // Vasastan (406 independent places including Birkastan, curated Bord, Soyokaze, Thatsup, Visit Stockholm Open API, and Bishops Arms)
   const resultVasastan = retrieveAndSynthesize("Vasastan", livePlaces, { language: "sv" });
-  assert.equal(resultVasastan.cards.length, 235, "Should return all 235 places in Vasastan");
+  assert.equal(resultVasastan.cards.length, 406, "Should return all 406 places in Vasastan");
 
   // Non-cuisine browse query still capped at 5 on map and in answer
   const resultGeneric = retrieveAndSynthesize("cardamom bun and filter coffee", livePlaces);
@@ -310,8 +310,8 @@ test("RAG retrieveAndSynthesize returns all Chinese places on Kungsholmen for 'k
   const result = retrieveAndSynthesize("kinaställen på kungsholmen", livePlaces, { language: "sv" });
 
   assert.equal(result.status, "ok");
-  assert.equal(result.cards.length, 15, "Should return all confirmed Chinese places on Kungsholmen");
-  assert.ok(result.intro.includes("alla 15 ställen i Kungsholmen"));
+  assert.equal(result.cards.length, 11, "Should return all confirmed Chinese places on Kungsholmen");
+  assert.ok(result.intro.includes("alla 11 ställen i Kungsholmen"));
 
   const names = result.cards.map((c) => c.name);
   assert.ok(names.includes("Eat East"));
@@ -321,10 +321,7 @@ test("RAG retrieveAndSynthesize returns all Chinese places on Kungsholmen for 'k
   assert.ok(names.includes("China Corner"));
   assert.ok(names.includes("Lao Wai"));
   assert.ok(names.includes("Stråket"));
-  assert.ok(names.includes("Kinamuren"));
-  assert.ok(names.includes("Hemma hos Dong"));
   assert.ok(names.includes("Ox Lan"));
-  assert.ok(names.includes("Lilla Kina"));
   assert.ok(names.includes("Weidao"));
 
   for (const card of result.cards) {
@@ -583,6 +580,44 @@ test("processConciergeQuery falls back to ASSETS snapshot without 503 when heavy
   assert.equal(body.status, "ok");
   assert.ok(body.cards.length >= 1);
 });
+
+test("all 6 top EN and SV popular Concierge prompts return real Stockholm results including Vasastan tacos, Zinkensdamm bakeries, and Gamla Stan bistros", async () => {
+  const { DEFAULT_CONCIERGE_PROMPTS, DEFAULT_CONCIERGE_PROMPTS_EN } = await import("../lib/db-sources-prompts.ts");
+  const stockholmLocation = { latitude: 59.3326, longitude: 18.0649 };
+
+  for (const prompt of DEFAULT_CONCIERGE_PROMPTS_EN.slice(0, 6)) {
+    const res = retrieveAndSynthesize(prompt, livePlaces, {
+      language: "en",
+      ...(prompt.includes("near me") ? { location: stockholmLocation } : {}),
+    });
+    assert.equal(res.status, "ok", `Expected ok status for EN prompt "${prompt}", got ${res.status}`);
+    assert.ok(res.cards.length >= 2, `Expected >= 2 cards for EN prompt "${prompt}", got ${res.cards.length}`);
+  }
+
+  for (const prompt of DEFAULT_CONCIERGE_PROMPTS.slice(0, 6)) {
+    const res = retrieveAndSynthesize(prompt, livePlaces, {
+      language: "sv",
+      ...(prompt.includes("nära mig") ? { location: stockholmLocation } : {}),
+    });
+    assert.equal(res.status, "ok", `Expected ok status for SV prompt "${prompt}", got ${res.status}`);
+    assert.ok(res.cards.length >= 2, `Expected >= 2 cards for SV prompt "${prompt}", got ${res.cards.length}`);
+  }
+
+  const vasastanTacos = retrieveAndSynthesize("best Mexican tacos in Vasastan", livePlaces, { language: "en" });
+  const tacoNames = vasastanTacos.cards.map((c) => c.name);
+  assert.ok(tacoNames.some((n) => /xulo/i.test(n)), `Expected Xulo in Vasastan tacos, got ${tacoNames.join(", ")}`);
+  assert.ok(tacoNames.some((n) => /yono sabo/i.test(n)), `Expected Yono Sabo in Vasastan tacos, got ${tacoNames.join(", ")}`);
+  assert.ok(tacoNames.some((n) => /the border/i.test(n)), `Expected The Border in Vasastan tacos, got ${tacoNames.join(", ")}`);
+
+  const svBistro = retrieveAndSynthesize("familjeägd fransk bistro med bra vin i Gamla Stan", livePlaces, { language: "sv" });
+  assert.ok(svBistro.cards.some((c) => /pastis/i.test(c.name)), "Expected Pastis for SV Gamla Stan French bistro with great wine");
+  assert.ok(svBistro.cards.some((c) => /bistro marie/i.test(c.name)), "Expected Bistro Marie for SV Gamla Stan French bistro with great wine");
+
+  const zinkenBakery = retrieveAndSynthesize("artisan bakery with sourdough bread in Zinkensdamm", livePlaces, { language: "en" });
+  assert.ok(zinkenBakery.cards.some((c) => /svedjan bageri/i.test(c.name)), "Expected Svedjan Bageri for Zinkensdamm sourdough bakery");
+  assert.ok(zinkenBakery.cards.some((c) => /bageri petrus/i.test(c.name)), "Expected Bageri Petrus for Zinkensdamm sourdough bakery");
+});
+
 
 
 

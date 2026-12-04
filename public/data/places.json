@@ -2061,7 +2061,8 @@
         "Mezcal",
         "Nixtamal",
         "Taqueria",
-        "Visit Stockholm"
+        "Visit Stockholm",
+        "Tacos"
       ],
       "sourceName": "Visit Stockholm (Officiella Stadsguiden)",
       "sourceUrl": "https://www.visitstockholm.se/",
@@ -19922,7 +19923,7 @@
       "name": "Ichiban",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -20048,7 +20049,7 @@
       "name": "Sensum",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -21510,7 +21511,7 @@
       "name": "WTC restaurang",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -21596,7 +21597,7 @@
       "name": "Stockholm Fisk",
       "kind": "Restaurant",
       "cuisine": "seafood",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: seafood.",
       "tags": [
         "Central Stockholm",
@@ -21880,7 +21881,7 @@
       "name": "Kasper",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -21965,7 +21966,7 @@
       "name": "Hard Rock Cafe",
       "kind": "Restaurant",
       "cuisine": "american",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: american.",
       "tags": [
         "American",
@@ -22155,7 +22156,7 @@
       "name": "Duvel Café",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -22281,7 +22282,7 @@
       "name": "Internationella Pressklubben",
       "kind": "Restaurant",
       "cuisine": "pub",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -25878,7 +25879,7 @@
       "name": "Bröd & Salt",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -26440,7 +26441,7 @@
       "name": "Levinsky's",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -26864,7 +26865,7 @@
       "name": "Tennstopet",
       "kind": "Restaurant",
       "cuisine": "regional;husman",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: regional.",
       "tags": [
         "Central Stockholm",
@@ -29046,7 +29047,7 @@
       "name": "Sala Thai",
       "kind": "Restaurant",
       "cuisine": "thai;sushi",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: thai;sushi.",
       "tags": [
         "Central Stockholm",
@@ -29235,7 +29236,7 @@
       "name": "Caffé Ritazza",
       "kind": "Café",
       "cuisine": "coffee shop",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Café from OpenStreetMap. Cuisine tag: coffee shop.",
       "tags": [
         "Café",
@@ -32486,7 +32487,7 @@
       "name": "Barbeque Steakhouse",
       "kind": "Restaurant",
       "cuisine": "steak house",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: steak house.",
       "tags": [
         "Central Stockholm",
@@ -33161,7 +33162,7 @@
       "name": "Bao Asian Tapas",
       "kind": "Restaurant",
       "cuisine": "asian",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: asian.",
       "tags": [
         "Asian",
@@ -33299,7 +33300,7 @@
       "name": "Maestro Kebab",
       "kind": "Restaurant",
       "cuisine": "kebab;pizza",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: kebab;pizza.",
       "tags": [
         "Central Stockholm",
@@ -33437,7 +33438,7 @@
       "name": "Sushi King",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -34141,7 +34142,7 @@
       "name": "Folkparken",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -36196,7 +36197,7 @@
       "name": "Falafelkungen",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -36267,7 +36268,7 @@
       "name": "Observatoriegrillen",
       "kind": "Restaurant",
       "cuisine": "grill",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: grill.",
       "tags": [
         "Central Stockholm",
@@ -39010,7 +39011,7 @@
       "name": "Kafé Himlavalvet",
       "kind": "Café",
       "cuisine": "coffee shop",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap. Cuisine tag: coffee shop.",
       "tags": [
         "Café",
@@ -39820,7 +39821,7 @@
       "name": "Liselotte Hembageri",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -40137,7 +40138,7 @@
       "name": "Mellqvist kaffebar",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -40852,14 +40853,15 @@
       "name": "La Neta",
       "kind": "Restaurant",
       "cuisine": "mexican",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: mexican.",
       "tags": [
         "Central Stockholm",
         "Mexican",
         "OpenStreetMap",
         "Opening hours",
-        "Restaurant"
+        "Restaurant",
+        "Tacos"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -41040,7 +41042,7 @@
       "name": "Muffin Bakery",
       "kind": "Café",
       "cuisine": "bakery",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Café from OpenStreetMap. Cuisine tag: bakery.",
       "tags": [
         "Bakery",
@@ -42669,7 +42671,7 @@
       "name": "Panini Internazionale",
       "kind": "Restaurant",
       "cuisine": "sallad",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sallad.",
       "tags": [
         "Central Stockholm",
@@ -43070,7 +43072,7 @@
       "name": "Art Bakery",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -44977,7 +44979,12 @@
         "Central Stockholm",
         "OpenStreetMap",
         "Opening hours",
-        "Wi-Fi"
+        "Wi-Fi",
+        "Artisan bakery",
+        "Sourdough",
+        "Surdeg",
+        "Cardamom buns",
+        "Kardemummabulle"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -45097,7 +45104,7 @@
       "name": "Capri Due's Bakficka",
       "kind": "Restaurant",
       "cuisine": "pizza;italian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: pizza;italian.",
       "tags": [
         "Central Stockholm",
@@ -45292,7 +45299,7 @@
       "name": "Shanti - Touch of Bengal",
       "kind": "Restaurant",
       "cuisine": "indian;bengali",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: indian;bengali.",
       "tags": [
         "Bengali",
@@ -45461,7 +45468,7 @@
       "name": "Tehran Grill",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -45677,7 +45684,7 @@
       "name": "Indian Garden",
       "kind": "Restaurant",
       "cuisine": "indian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: indian.",
       "tags": [
         "Central Stockholm",
@@ -45845,7 +45852,7 @@
       "name": "Angela",
       "kind": "Restaurant",
       "cuisine": "italian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: italian.",
       "tags": [
         "Central Stockholm",
@@ -46012,7 +46019,7 @@
       "name": "M.O.A.S Meat on a stick",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -46198,7 +46205,7 @@
       "name": "Raw",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -46355,7 +46362,7 @@
       "name": "Trattoria Corazza",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -46471,7 +46478,7 @@
       "name": "Lilla Ego",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -47014,7 +47021,7 @@
       "name": "Let's Malatang",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -47293,7 +47300,7 @@
       "name": "Koreana",
       "kind": "Restaurant",
       "cuisine": "korean",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: korean.",
       "tags": [
         "Central Stockholm",
@@ -47985,7 +47992,7 @@
       "name": "Knut",
       "kind": "Restaurant",
       "cuisine": "swedish;husman",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: swedish.",
       "tags": [
         "Central Stockholm",
@@ -52040,7 +52047,7 @@
       "name": "Capo's",
       "kind": "Restaurant",
       "cuisine": "pizza;italian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: pizza;italian.",
       "tags": [
         "Central Stockholm",
@@ -52197,7 +52204,7 @@
       "name": "Nybergs konditori",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -52313,7 +52320,7 @@
       "name": "Acaza",
       "kind": "Restaurant",
       "cuisine": "portuguese",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: portuguese.",
       "tags": [
         "Central Stockholm",
@@ -52451,7 +52458,7 @@
       "name": "Itamae",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -52608,7 +52615,7 @@
       "name": "Midan",
       "kind": "Restaurant",
       "cuisine": "kebab",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: kebab.",
       "tags": [
         "Central Stockholm",
@@ -52756,7 +52763,7 @@
       "name": "Masala masala",
       "kind": "Restaurant",
       "cuisine": "indian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: indian.",
       "tags": [
         "Central Stockholm",
@@ -52924,7 +52931,7 @@
       "name": "Livingroom",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -54262,7 +54269,7 @@
       "name": "Miyakodori",
       "kind": "Restaurant",
       "cuisine": "japanese",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: japanese.",
       "tags": [
         "Central Stockholm",
@@ -60117,7 +60124,12 @@
         "OpenStreetMap",
         "Opening hours",
         "Visit Stockholm",
-        "Curated"
+        "Curated",
+        "Artisan bakery",
+        "Sourdough",
+        "Surdeg",
+        "Cardamom buns",
+        "Kardemummabulle"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -61714,7 +61726,12 @@
         "Bakery",
         "Central Stockholm",
         "OpenStreetMap",
-        "Opening hours"
+        "Opening hours",
+        "Artisan bakery",
+        "Sourdough",
+        "Surdeg",
+        "Cardamom buns",
+        "Kardemummabulle"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -61804,7 +61821,7 @@
       "name": "Levantina",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -62577,7 +62594,7 @@
       "name": "Pizza Hörnet by George",
       "kind": "Restaurant",
       "cuisine": "pizza",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: pizza.",
       "tags": [
         "Central Stockholm",
@@ -62704,7 +62721,7 @@
       "name": "Caffè l'Antico",
       "kind": "Café",
       "cuisine": "italian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap. Cuisine tag: italian.",
       "tags": [
         "Café",
@@ -67606,7 +67623,7 @@
       "name": "Bastard Burgers",
       "kind": "Restaurant",
       "cuisine": "burger",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: burger.",
       "tags": [
         "Burger",
@@ -68393,7 +68410,7 @@
       "name": "Ohako sushi",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -68506,7 +68523,7 @@
       "name": "Stockholms glasshus",
       "kind": "Café",
       "cuisine": "ice cream",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap. Cuisine tag: ice cream.",
       "tags": [
         "Café",
@@ -68616,7 +68633,7 @@
       "name": "Rörstrands Grillen",
       "kind": "Restaurant",
       "cuisine": "grill",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: grill.",
       "tags": [
         "Central Stockholm",
@@ -68713,7 +68730,7 @@
       "name": "Dirty Taco",
       "kind": "Restaurant",
       "cuisine": "mexican",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Kreativ och färgstark tacorestaurang känd för sina smakrika tacos med inspiration från mexikansk street food, bowls, heta såser och margaritas.",
       "tags": [
         "Central Stockholm",
@@ -68859,7 +68876,7 @@
       "name": "Non Solo Bar",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -68989,7 +69006,7 @@
       "name": "Siam Square",
       "kind": "Restaurant",
       "cuisine": "thai",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: thai.",
       "tags": [
         "Central Stockholm",
@@ -69113,7 +69130,7 @@
       "name": "Thai House Wok",
       "kind": "Restaurant",
       "cuisine": "thai",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: thai.",
       "tags": [
         "Central Stockholm",
@@ -69261,7 +69278,7 @@
       "name": "Cupcake",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -70710,7 +70727,7 @@
       "name": "DalaNisse",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -78404,7 +78421,7 @@
       "name": "Parklådan",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -78507,7 +78524,7 @@
       "name": "Peppar",
       "kind": "Restaurant",
       "cuisine": "cajun",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: cajun.",
       "tags": [
         "Cajun",
@@ -78613,7 +78630,7 @@
       "name": "Rollin' Burgers",
       "kind": "Restaurant",
       "cuisine": "burger",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: burger.",
       "tags": [
         "Burger",
@@ -80135,7 +80152,7 @@
       "name": "Mr Burrito and Friends",
       "kind": "Restaurant",
       "cuisine": "mexican;american",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: mexican;american.",
       "tags": [
         "American",
@@ -80343,7 +80360,7 @@
       "name": "Musslan",
       "kind": "Restaurant",
       "cuisine": "seafood",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: seafood.",
       "tags": [
         "Central Stockholm",
@@ -80481,7 +80498,7 @@
       "name": "The Italian Cousins",
       "kind": "Restaurant",
       "cuisine": "pizza",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: pizza.",
       "tags": [
         "Central Stockholm",
@@ -80630,7 +80647,7 @@
       "name": "Ritorno",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -80852,7 +80869,7 @@
       "name": "Wasahof",
       "kind": "Restaurant",
       "cuisine": "seafood",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: seafood.",
       "tags": [
         "Central Stockholm",
@@ -81044,7 +81061,7 @@
       "name": "Itamae Izakaya",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -81201,7 +81218,7 @@
       "name": "Bistro Casper",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -81307,7 +81324,7 @@
       "name": "Minh Mat",
       "kind": "Restaurant",
       "cuisine": "vietnamese",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: vietnamese.",
       "tags": [
         "Central Stockholm",
@@ -82307,7 +82324,7 @@
       "name": "Bröd & Salt",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -82453,7 +82470,7 @@
       "name": "Kinamuren",
       "kind": "Restaurant",
       "cuisine": "chinese",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: chinese.",
       "tags": [
         "Central Stockholm",
@@ -83663,7 +83680,7 @@
       "name": "Abyssinia",
       "kind": "Restaurant",
       "cuisine": "ethiopian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: ethiopian.",
       "tags": [
         "Central Stockholm",
@@ -83801,7 +83818,7 @@
       "name": "Oljebaren",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -83897,7 +83914,7 @@
       "name": "Hemma hos Dong",
       "kind": "Restaurant",
       "cuisine": "chinese",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: chinese.",
       "tags": [
         "Central Stockholm",
@@ -84056,7 +84073,7 @@
       "name": "Indian Street Food",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -84149,7 +84166,7 @@
       "name": "Waan Thai",
       "kind": "Restaurant",
       "cuisine": "thai",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: thai.",
       "tags": [
         "Central Stockholm",
@@ -84645,7 +84662,7 @@
       "name": "Mykonos",
       "kind": "Restaurant",
       "cuisine": "greek",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: greek.",
       "tags": [
         "Central Stockholm",
@@ -84899,7 +84916,7 @@
       "name": "Fuori di Pizza",
       "kind": "Restaurant",
       "cuisine": "pizza",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: pizza.",
       "tags": [
         "Central Stockholm",
@@ -85468,7 +85485,7 @@
       "name": "Brunkebergs Bageri",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -86506,7 +86523,7 @@
       "name": "Salladsbutiken",
       "kind": "Restaurant",
       "cuisine": "salad",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: salad.",
       "tags": [
         "Central Stockholm",
@@ -88695,7 +88712,7 @@
       "name": "Sushi N Go",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -88842,7 +88859,7 @@
       "name": "Spice of India",
       "kind": "Restaurant",
       "cuisine": "indian",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: indian.",
       "tags": [
         "Central Stockholm",
@@ -88990,7 +89007,7 @@
       "name": "Caliente",
       "kind": "Restaurant",
       "cuisine": "tapas",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: tapas.",
       "tags": [
         "Central Stockholm",
@@ -91289,7 +91306,7 @@
       "name": "Da Peppe Due",
       "kind": "Restaurant",
       "cuisine": "italian",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: italian.",
       "tags": [
         "Central Stockholm",
@@ -91446,7 +91463,7 @@
       "name": "Kadampa meditationscenter",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -91529,7 +91546,7 @@
       "name": "Westman",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -91635,7 +91652,7 @@
       "name": "le kebab",
       "kind": "Restaurant",
       "cuisine": "kebab",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: kebab.",
       "tags": [
         "Central Stockholm",
@@ -91764,7 +91781,7 @@
       "name": "Flippin' Burgers",
       "kind": "Restaurant",
       "cuisine": "burger",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: burger.",
       "tags": [
         "Burger",
@@ -91925,7 +91942,7 @@
       "name": "Blåbär",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -92223,7 +92240,7 @@
       "name": "Mother India",
       "kind": "Restaurant",
       "cuisine": "indian",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: indian.",
       "tags": [
         "Central Stockholm",
@@ -98931,7 +98948,8 @@
         "Opening hours",
         "Restaurant",
         "Visit Stockholm",
-        "Curated"
+        "Curated",
+        "Tacos"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -99659,7 +99677,7 @@
       "name": "Ki-Mama",
       "kind": "Restaurant",
       "cuisine": "sushi;japanese",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi;japanese.",
       "tags": [
         "Central Stockholm",
@@ -100111,7 +100129,7 @@
       "name": "Grill",
       "kind": "Restaurant",
       "cuisine": "burger;european",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: european.",
       "tags": [
         "Central Stockholm",
@@ -104902,7 +104920,12 @@
         "Bakery",
         "Central Stockholm",
         "OpenStreetMap",
-        "Opening hours"
+        "Opening hours",
+        "Artisan bakery",
+        "Sourdough",
+        "Surdeg",
+        "Cardamom buns",
+        "Kardemummabulle"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -106627,7 +106650,7 @@
       "name": "Griffins Steakhouse",
       "kind": "Restaurant",
       "cuisine": "steak house",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: steak house.",
       "tags": [
         "Central Stockholm",
@@ -107286,7 +107309,7 @@
       "name": "Jacobs Coffee",
       "kind": "Café",
       "cuisine": "coffee shop",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap. Cuisine tag: coffee shop.",
       "tags": [
         "Café",
@@ -110892,7 +110915,7 @@
       "name": "Sosta Espresso Bar",
       "kind": "Café",
       "cuisine": "coffee shop",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap. Cuisine tag: coffee shop.",
       "tags": [
         "Café",
@@ -127501,7 +127524,7 @@
       "name": "Retro",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -130680,7 +130703,7 @@
       "name": "Bistro Bestick",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -131748,7 +131771,7 @@
       "name": "Ragazzi",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -131884,7 +131907,7 @@
       "name": "Tokyo Ramen",
       "kind": "Restaurant",
       "cuisine": "ramen",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: ramen.",
       "tags": [
         "Central Stockholm",
@@ -132600,7 +132623,7 @@
       "name": "Dagnys",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -132716,7 +132739,7 @@
       "name": "Laughing Duck",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -132862,7 +132885,7 @@
       "name": "Yama",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -132999,7 +133022,7 @@
       "name": "Al Forno",
       "kind": "Restaurant",
       "cuisine": "pizza",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: pizza.",
       "tags": [
         "Central Stockholm",
@@ -133156,7 +133179,7 @@
       "name": "Scarpetta by Ingrosso",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -133282,7 +133305,7 @@
       "name": "Drottninghof",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -133418,7 +133441,7 @@
       "name": "El Chimichurri",
       "kind": "Restaurant",
       "cuisine": "argentinian",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: argentinian.",
       "tags": [
         "Argentinian",
@@ -133556,7 +133579,7 @@
       "name": "Malakeh",
       "kind": "Restaurant",
       "cuisine": "persian",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: persian.",
       "tags": [
         "Central Stockholm",
@@ -133694,7 +133717,7 @@
       "name": "Pong",
       "kind": "Restaurant",
       "cuisine": "asian",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: asian.",
       "tags": [
         "Asian",
@@ -133802,7 +133825,7 @@
       "name": "Rydbergs",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -133987,8 +134010,8 @@
       "id": 1424751394,
       "name": "Los Tacos",
       "kind": "Restaurant",
-      "cuisine": "",
-      "area": "Kungsholmen",
+      "cuisine": "mexican",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -133997,7 +134020,9 @@
         "Website",
         "Thatsup",
         "New opening",
-        "Nyöppnat"
+        "Nyöppnat",
+        "Mexican",
+        "Tacos"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -134125,7 +134150,7 @@
       "name": "Fullmoon",
       "kind": "Restaurant",
       "cuisine": "thai",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: thai.",
       "tags": [
         "Central Stockholm",
@@ -134283,7 +134308,7 @@
       "name": "Shere Khan",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -134399,7 +134424,7 @@
       "name": "Caffè Nero",
       "kind": "Café",
       "cuisine": "coffee shop",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap. Cuisine tag: coffee shop.",
       "tags": [
         "Café",
@@ -134526,7 +134551,7 @@
       "name": "Köttmästarn",
       "kind": "Restaurant",
       "cuisine": "meat",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: meat.",
       "tags": [
         "Central Stockholm",
@@ -134673,7 +134698,7 @@
       "name": "Hattori sushi devil",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -134810,7 +134835,7 @@
       "name": "La Esquina",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -134906,7 +134931,7 @@
       "name": "Fabrique",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -135002,7 +135027,7 @@
       "name": "Underbar",
       "kind": "Restaurant",
       "cuisine": "lebanese",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: lebanese.",
       "tags": [
         "Central Stockholm",
@@ -135216,7 +135241,8 @@
         "Mexican",
         "OpenStreetMap",
         "Opening hours",
-        "Restaurant"
+        "Restaurant",
+        "Tacos"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -136214,7 +136240,7 @@
       "name": "Nuvara",
       "kind": "Restaurant",
       "cuisine": "tapas",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: tapas.",
       "tags": [
         "Central Stockholm",
@@ -136385,7 +136411,7 @@
       "name": "Nagano",
       "kind": "Restaurant",
       "cuisine": "sushi;japanese",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi;japanese.",
       "tags": [
         "Central Stockholm",
@@ -136701,7 +136727,7 @@
       "name": "Kebabkungen",
       "kind": "Restaurant",
       "cuisine": "kebab",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: kebab.",
       "tags": [
         "Central Stockholm",
@@ -136937,7 +136963,7 @@
       "name": "Haikky sushibar",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -137823,7 +137849,7 @@
       "name": "Primitivo",
       "kind": "Restaurant",
       "cuisine": "italian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: italian.",
       "tags": [
         "Central Stockholm",
@@ -137970,14 +137996,15 @@
       "name": "YUC!",
       "kind": "Restaurant",
       "cuisine": "mexican",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: mexican.",
       "tags": [
         "Central Stockholm",
         "Mexican",
         "OpenStreetMap",
         "Opening hours",
-        "Restaurant"
+        "Restaurant",
+        "Tacos"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -138128,7 +138155,7 @@
       "name": "Pascal",
       "kind": "Specialty coffee",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -140291,7 +140318,7 @@
       "name": "Eatnam",
       "kind": "Restaurant",
       "cuisine": "vietnamese",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: vietnamese.",
       "tags": [
         "Central Stockholm",
@@ -140501,7 +140528,7 @@
       "name": "Guru",
       "kind": "Restaurant",
       "cuisine": "indian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: indian.",
       "tags": [
         "Central Stockholm",
@@ -140689,7 +140716,7 @@
       "name": "Villa Romana",
       "kind": "Restaurant",
       "cuisine": "italian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: italian.",
       "tags": [
         "Central Stockholm",
@@ -140876,7 +140903,7 @@
       "name": "Primo Ciao Ciao",
       "kind": "Restaurant",
       "cuisine": "italian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: italian.",
       "tags": [
         "Central Stockholm",
@@ -145654,7 +145681,7 @@
       "name": "Günters korvar",
       "kind": "Restaurant",
       "cuisine": "sausages",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sausages.",
       "tags": [
         "Central Stockholm",
@@ -147596,7 +147623,7 @@
       "name": "BodyBuddy",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -148243,7 +148270,7 @@
       "name": "Sushi Yama",
       "kind": "Restaurant",
       "cuisine": "japanese",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: japanese.",
       "tags": [
         "Central Stockholm",
@@ -150984,7 +151011,7 @@
       "name": "Bryggeriet",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -177452,7 +177479,7 @@
       "name": "Melanders",
       "kind": "Restaurant",
       "cuisine": "fish",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: fish.",
       "tags": [
         "Central Stockholm",
@@ -178199,7 +178226,7 @@
       "name": "Teaterbrasseriet",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -178305,7 +178332,7 @@
       "name": "The Meat",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -180029,7 +180056,7 @@
       "name": "Sushi Yama",
       "kind": "Restaurant",
       "cuisine": "japanese",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: japanese.",
       "tags": [
         "Central Stockholm",
@@ -180219,7 +180246,13 @@
         "Curated",
         "Anders Husa",
         "World's 50 Best Discovery",
-        "Visit Stockholm"
+        "Visit Stockholm",
+        "Artisan bakery",
+        "Sourdough",
+        "Surdeg",
+        "Cardamom buns",
+        "Kardemummabulle",
+        "Specialty Coffee"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -181279,7 +181312,7 @@
       "name": "Full Moon Wok",
       "kind": "Restaurant",
       "cuisine": "thai",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: thai.",
       "tags": [
         "Central Stockholm",
@@ -181759,7 +181792,7 @@
       "name": "Ashoka",
       "kind": "Restaurant",
       "cuisine": "indian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: indian.",
       "tags": [
         "Central Stockholm",
@@ -181907,7 +181940,7 @@
       "name": "MGL Sushi",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -184446,7 +184479,7 @@
       "name": "Ni Hao",
       "kind": "Restaurant",
       "cuisine": "sushi;dumplings",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi;dumplings.",
       "tags": [
         "Central Stockholm",
@@ -185361,7 +185394,7 @@
       "name": "Xôi vietnamese street food",
       "kind": "Restaurant",
       "cuisine": "vietnamese",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: vietnamese.",
       "tags": [
         "Central Stockholm",
@@ -185593,7 +185626,7 @@
       "name": "Vallonen",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -186215,7 +186248,7 @@
       "name": "Masters Salladsbar",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -186565,7 +186598,7 @@
       "name": "Bröd & Salt",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -192432,7 +192465,7 @@
       "name": "Restaurang La Fleur",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -193369,7 +193402,7 @@
       "name": "Hawaii Poké",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -193465,7 +193498,7 @@
       "name": "Brillo Pizza",
       "kind": "Restaurant",
       "cuisine": "pizza",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: pizza.",
       "tags": [
         "Central Stockholm",
@@ -194027,7 +194060,7 @@
       "name": "Ethiostar",
       "kind": "Restaurant",
       "cuisine": "ethiopian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: ethiopian.",
       "tags": [
         "Central Stockholm",
@@ -194318,7 +194351,7 @@
       "name": "La Gare",
       "kind": "Restaurant",
       "cuisine": "breakfast;french",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: breakfast;french.",
       "tags": [
         "Breakfast",
@@ -194596,7 +194629,7 @@
       "name": "Gast",
       "kind": "Specialty coffee",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -194982,7 +195015,7 @@
       "name": "Primafila",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -195789,7 +195822,7 @@
       "name": "Buona Sera",
       "kind": "Restaurant",
       "cuisine": "pizza",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: pizza.",
       "tags": [
         "Central Stockholm",
@@ -200828,7 +200861,7 @@
       "name": "Fabrique",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -200924,7 +200957,7 @@
       "name": "Mowglis Kök",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -201030,7 +201063,7 @@
       "name": "Bröd & Salt",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -201316,7 +201349,7 @@
       "name": "Garage del Gusto",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -201579,7 +201612,7 @@
       "name": "Perini",
       "kind": "Restaurant",
       "cuisine": "italian",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: italian.",
       "tags": [
         "Central Stockholm",
@@ -201746,7 +201779,7 @@
       "name": "Holy Monkey",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -202464,7 +202497,7 @@
       "name": "Sthlm Tapas",
       "kind": "Restaurant",
       "cuisine": "tapas",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: tapas.",
       "tags": [
         "Central Stockholm",
@@ -202626,7 +202659,9 @@
         "Curated",
         "Anders Husa",
         "World's 50 Best Discovery",
-        "Visit Stockholm"
+        "Visit Stockholm",
+        "Cardamom buns",
+        "Kardemummabulle"
       ],
       "is_hidden_gem": true,
       "is_structural_anomaly": false,
@@ -203361,7 +203396,7 @@
       "name": "Tusi",
       "kind": "Restaurant",
       "cuisine": "indian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: indian.",
       "tags": [
         "Central Stockholm",
@@ -207977,7 +208012,7 @@
       "name": "Mellow",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -208073,7 +208108,7 @@
       "name": "Brödernas",
       "kind": "Restaurant",
       "cuisine": "burger",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: burger.",
       "tags": [
         "Burger",
@@ -208259,7 +208294,7 @@
       "name": "Felice Café Napolitano",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -208330,7 +208365,7 @@
       "name": "Lundberg",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -208443,7 +208478,7 @@
       "name": "Avec Vinbar",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -208904,7 +208939,7 @@
       "name": "D'Abramo",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -210637,7 +210672,7 @@
       "name": "Lilla Kina",
       "kind": "Restaurant",
       "cuisine": "chinese",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: chinese.",
       "tags": [
         "Central Stockholm",
@@ -213801,7 +213836,8 @@
         "Mexican",
         "OpenStreetMap",
         "Opening hours",
-        "Restaurant"
+        "Restaurant",
+        "Tacos"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -223972,7 +224008,7 @@
       "name": "Hawaii Poke",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -225377,7 +225413,7 @@
       "name": "Reload",
       "kind": "Restaurant",
       "cuisine": "health food",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: health food.",
       "tags": [
         "Central Stockholm",
@@ -227122,7 +227158,7 @@
       "name": "Taco Bar",
       "kind": "Restaurant",
       "cuisine": "tex-mex",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: tex-mex.",
       "tags": [
         "Central Stockholm",
@@ -227789,7 +227825,7 @@
       "name": "Belgobarens bakficka",
       "kind": "Restaurant",
       "cuisine": "belgian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Belgian brasserie & moules-frites.",
       "tags": [
         "Belgian",
@@ -228109,7 +228145,7 @@
       "name": "Saigon Baguette",
       "kind": "Restaurant",
       "cuisine": "sandwich",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sandwich.",
       "tags": [
         "Central Stockholm",
@@ -228483,7 +228519,7 @@
       "name": "Swede Hollow",
       "kind": "Restaurant",
       "cuisine": "scandinavian",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: scandinavian.",
       "tags": [
         "Central Stockholm",
@@ -228621,7 +228657,7 @@
       "name": "Sushi Sho",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -229660,7 +229696,7 @@
       "name": "Café Facile",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -229908,7 +229944,7 @@
       "name": "Caffè Nero",
       "kind": "Café",
       "cuisine": "coffee shop",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Café from OpenStreetMap. Cuisine tag: coffee shop.",
       "tags": [
         "Café",
@@ -232983,7 +233019,7 @@
       "name": "Främmat",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -233786,7 +233822,7 @@
       "name": "Greasy Spoon",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -240251,7 +240287,7 @@
       "name": "Luzette",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -242021,7 +242057,7 @@
       "name": "Espression",
       "kind": "Café",
       "cuisine": "coffee shop",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Café from OpenStreetMap. Cuisine tag: coffee shop.",
       "tags": [
         "Café",
@@ -243736,7 +243772,7 @@
       "name": "Nomad Swedish Food & Bar",
       "kind": "Restaurant",
       "cuisine": "local",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: local.",
       "tags": [
         "Central Stockholm",
@@ -247993,7 +248029,7 @@
       "name": "Brillo Pizza",
       "kind": "Restaurant",
       "cuisine": "pizza",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: pizza.",
       "tags": [
         "Central Stockholm",
@@ -248140,7 +248176,7 @@
       "name": "Wäng Izakaya",
       "kind": "Restaurant",
       "cuisine": "asian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: asian.",
       "tags": [
         "Asian",
@@ -248250,7 +248286,7 @@
       "name": "Indian Street Food & Co",
       "kind": "Restaurant",
       "cuisine": "indian",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: indian.",
       "tags": [
         "Central Stockholm",
@@ -248438,7 +248474,7 @@
       "name": "Namami",
       "kind": "Restaurant",
       "cuisine": "salad",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: salad.",
       "tags": [
         "Central Stockholm",
@@ -251023,7 +251059,7 @@
       "name": "Cha Talk",
       "kind": "Café",
       "cuisine": "bubble tea",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap. Cuisine tag: bubble tea.",
       "tags": [
         "Bubble Tea",
@@ -251734,7 +251770,7 @@
       "name": "Grappa",
       "kind": "Restaurant",
       "cuisine": "italian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: italian.",
       "tags": [
         "Central Stockholm",
@@ -253746,7 +253782,7 @@
       "name": "Portal",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -264174,7 +264210,7 @@
       "name": "Frantzén",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -264359,7 +264395,7 @@
       "name": "Café Koya",
       "kind": "Café",
       "cuisine": "coffee shop;bubble tea;cake;salad",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap. Cuisine tag: coffee shop;bubble tea;cake;salad.",
       "tags": [
         "Bubble Tea",
@@ -265776,7 +265812,7 @@
       "name": "Daisy's Express",
       "kind": "Restaurant",
       "cuisine": "burger",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: burger.",
       "tags": [
         "Burger",
@@ -267198,7 +267234,7 @@
       "name": "Fabrique",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -267314,7 +267350,7 @@
       "name": "Panini Internazionale",
       "kind": "Restaurant",
       "cuisine": "salad",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: salad.",
       "tags": [
         "Central Stockholm",
@@ -267581,7 +267617,7 @@
       "name": "Meze Deli Café",
       "kind": "Restaurant",
       "cuisine": "mediterranean",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: mediterranean.",
       "tags": [
         "Central Stockholm",
@@ -267665,7 +267701,7 @@
       "name": "Wiggo!",
       "kind": "Restaurant",
       "cuisine": "wrap",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: wrap.",
       "tags": [
         "Central Stockholm",
@@ -268691,7 +268727,7 @@
       "name": "Take Ramen",
       "kind": "Restaurant",
       "cuisine": "ramen",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: ramen.",
       "tags": [
         "Central Stockholm",
@@ -268982,7 +269018,7 @@
       "name": "Hawaii Poke",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -269053,7 +269089,7 @@
       "name": "Sushi Express",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -269546,7 +269582,7 @@
       "name": "Thelins konditori",
       "kind": "Café",
       "cuisine": "coffee shop",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap. Cuisine tag: coffee shop.",
       "tags": [
         "Café",
@@ -269685,7 +269721,7 @@
       "name": "Bröd & Salt",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -271029,7 +271065,7 @@
       "name": "Dino Sushi",
       "kind": "Restaurant",
       "cuisine": "sushi",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sushi.",
       "tags": [
         "Central Stockholm",
@@ -271524,7 +271560,7 @@
       "name": "Bröd & Salt",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -272181,7 +272217,7 @@
       "name": "Vasaparkens Parklek",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -272511,7 +272547,7 @@
       "name": "Ok Poké",
       "kind": "Restaurant",
       "cuisine": "hawaiian",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: hawaiian.",
       "tags": [
         "Central Stockholm",
@@ -273309,7 +273345,7 @@
       "name": "Obsans Parklek",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -273657,7 +273693,7 @@
       "name": "Bollos Bakery",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -273823,7 +273859,7 @@
       "name": "La Fleur Café & Bar",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -274512,7 +274548,7 @@
       "name": "Ramen shop",
       "kind": "Restaurant",
       "cuisine": "ramen",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: ramen.",
       "tags": [
         "Central Stockholm",
@@ -274649,7 +274685,7 @@
       "name": "Vi.Na Fresh",
       "kind": "Restaurant",
       "cuisine": "vietnamese",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: vietnamese.",
       "tags": [
         "Central Stockholm",
@@ -274817,7 +274853,7 @@
       "name": "Dog Bakery",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -274933,7 +274969,7 @@
       "name": "Fabrique",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -275059,7 +275095,7 @@
       "name": "Sandhäxan",
       "kind": "Restaurant",
       "cuisine": "sandwich",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sandwich.",
       "tags": [
         "Central Stockholm",
@@ -275144,7 +275180,7 @@
       "name": "Colette",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -275247,7 +275283,7 @@
       "name": "Maiz",
       "kind": "Restaurant",
       "cuisine": "mexican",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: mexican.",
       "tags": [
         "Central Stockholm",
@@ -275256,7 +275292,8 @@
         "Opening hours",
         "Restaurant",
         "Spotted by Locals",
-        "Hidden Gem"
+        "Hidden Gem",
+        "Tacos"
       ],
       "is_hidden_gem": true,
       "is_structural_anomaly": false,
@@ -276211,7 +276248,7 @@
       "name": "Burgers & Beer",
       "kind": "Restaurant",
       "cuisine": "burger",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: burger.",
       "tags": [
         "Burger",
@@ -277627,7 +277664,7 @@
       "name": "Panini",
       "kind": "Restaurant",
       "cuisine": "salad",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: salad.",
       "tags": [
         "Central Stockholm",
@@ -283257,7 +283294,7 @@
       "name": "Nabo",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -290780,7 +290817,7 @@
       "name": "Gnarly Burger",
       "kind": "Restaurant",
       "cuisine": "burger",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: burger.",
       "tags": [
         "Burger",
@@ -297148,7 +297185,7 @@
       "name": "Tribowl Sthlm",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -297588,7 +297625,7 @@
       "name": "Premium",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -299278,7 +299315,7 @@
       "name": "The Border",
       "kind": "Restaurant",
       "cuisine": "american;mexican",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: american;mexican.",
       "tags": [
         "American",
@@ -299288,7 +299325,8 @@
         "Opening hours",
         "Restaurant",
         "Visit Stockholm",
-        "Curated"
+        "Curated",
+        "Tacos"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -299622,7 +299660,7 @@
       "name": "DIN DIN Club",
       "kind": "Restaurant",
       "cuisine": "asian",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: asian.",
       "tags": [
         "Asian",
@@ -299760,7 +299798,7 @@
       "name": "S:t Paul bageri",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -300230,7 +300268,7 @@
       "name": "Más que Tapas",
       "kind": "Restaurant",
       "cuisine": "tapas",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: tapas.",
       "tags": [
         "Central Stockholm",
@@ -303292,7 +303330,7 @@
       "name": "Socker Sucker",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -303651,7 +303689,7 @@
       "name": "Kumo Ramen",
       "kind": "Restaurant",
       "cuisine": "ramen",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: ramen.",
       "tags": [
         "Central Stockholm",
@@ -303958,7 +303996,7 @@
       "name": "Tennstopet Grill",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -309235,7 +309273,7 @@
       "name": "Happy Lamb Hot Pot",
       "kind": "Restaurant",
       "cuisine": "hotpot",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: hotpot.",
       "tags": [
         "Central Stockholm",
@@ -312338,7 +312376,7 @@
       "name": "Tavolino",
       "kind": "Restaurant",
       "cuisine": "italian;pasta",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: italian;pasta.",
       "tags": [
         "Central Stockholm",
@@ -312959,7 +312997,7 @@
       "name": "Fabrique",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -313219,7 +313257,7 @@
       "name": "Keemchi",
       "kind": "Restaurant",
       "cuisine": "korean",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: korean.",
       "tags": [
         "Central Stockholm",
@@ -314672,7 +314710,7 @@
       "name": "Nektar",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -319604,13 +319642,15 @@
       "id": 7352871,
       "name": "La Birreria de Xulo",
       "kind": "Restaurant",
-      "cuisine": "",
-      "area": "Kungsholmen",
+      "cuisine": "mexican",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
         "OpenStreetMap",
-        "Restaurant"
+        "Restaurant",
+        "Mexican",
+        "Tacos"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -320926,7 +320966,7 @@
       "name": "SJ Lounge",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -323320,7 +323360,7 @@
       "name": "Umami",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -326314,7 +326354,7 @@
       "name": "Restore Greens",
       "kind": "Restaurant",
       "cuisine": "salad",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: salad.",
       "tags": [
         "Central Stockholm",
@@ -327060,14 +327100,16 @@
       "id": 2497698698,
       "name": "La Neta",
       "kind": "Restaurant",
-      "cuisine": "",
+      "cuisine": "mexican",
       "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
         "OpenStreetMap",
         "Opening hours",
-        "Restaurant"
+        "Restaurant",
+        "Mexican",
+        "Tacos"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -332974,7 +333016,8 @@
         "Mexican",
         "OpenStreetMap",
         "Opening hours",
-        "Restaurant"
+        "Restaurant",
+        "Tacos"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -343635,7 +343678,7 @@
       "name": "Norrbacka 48",
       "kind": "Restaurant",
       "cuisine": "breakfast;diner;pancake;pizza;sandwich",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: breakfast;diner;pancake;pizza;sandwich.",
       "tags": [
         "Breakfast",
@@ -344200,7 +344243,7 @@
       "name": "Gioia",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -344391,7 +344434,7 @@
       "name": "The Lobby",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -344507,7 +344550,7 @@
       "name": "Fabrique",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -345099,7 +345142,7 @@
       "name": "Hawaii poké",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -345702,7 +345745,7 @@
       "name": "Caffetteria Italiana",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -346778,7 +346821,7 @@
       "name": "Piccolo Panefresco",
       "kind": "Restaurant",
       "cuisine": "italian",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: italian.",
       "tags": [
         "Central Stockholm",
@@ -346901,7 +346944,7 @@
       "name": "Taco Bar",
       "kind": "Restaurant",
       "cuisine": "tex-mex",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: tex-mex.",
       "tags": [
         "Central Stockholm",
@@ -347019,7 +347062,7 @@
       "name": "Mangal BBQ",
       "kind": "Restaurant",
       "cuisine": "barbecue",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: barbecue.",
       "tags": [
         "Barbecue",
@@ -348513,7 +348556,7 @@
       "name": "Malvas glutenfria hantverksbageri",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -349760,7 +349803,7 @@
       "name": "Lakritsroten",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -350340,7 +350383,7 @@
       "name": "Elixir Cuisine",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -350423,7 +350466,7 @@
       "name": "Alegria tapas bar",
       "kind": "Restaurant",
       "cuisine": "spanish",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: spanish.",
       "tags": [
         "Central Stockholm",
@@ -353563,7 +353606,7 @@
       "name": "Mr Cake",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -356201,7 +356244,7 @@
       "name": "Ristorante Nove",
       "kind": "Restaurant",
       "cuisine": "italian;pasta;salad",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: italian;pasta;salad.",
       "tags": [
         "Central Stockholm",
@@ -356350,7 +356393,7 @@
       "name": "Pom & Flora",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -356458,7 +356501,7 @@
       "name": "Rawbata",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -359089,7 +359132,7 @@
       "name": "Bar Schiacciate",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -359195,7 +359238,7 @@
       "name": "Le Bon Plat",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -359291,7 +359334,7 @@
       "name": "Tajrish",
       "kind": "Restaurant",
       "cuisine": "persian",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: persian.",
       "tags": [
         "Central Stockholm",
@@ -360651,7 +360694,7 @@
       "name": "Holy Greens",
       "kind": "Restaurant",
       "cuisine": "salad",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: salad.",
       "tags": [
         "Central Stockholm",
@@ -360914,7 +360957,7 @@
       "name": "Nordic Brew Lab",
       "kind": "Specialty coffee",
       "cuisine": "coffee shop",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap. Cuisine tag: coffee shop.",
       "tags": [
         "Café",
@@ -361558,7 +361601,7 @@
       "name": "Third Place",
       "kind": "Café",
       "cuisine": "salad;soup;pasta",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap. Cuisine tag: salad;soup;pasta.",
       "tags": [
         "Café",
@@ -362133,7 +362176,10 @@
         "Curated",
         "Anders Husa",
         "World's 50 Best Discovery",
-        "Visit Stockholm"
+        "Visit Stockholm",
+        "Specialty Coffee",
+        "Cardamom buns",
+        "Kardemummabulle"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -362650,7 +362696,7 @@
       "name": "Sweets by Camilla",
       "kind": "Bakery",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Bakery from OpenStreetMap.",
       "tags": [
         "Bakery",
@@ -364645,7 +364691,7 @@
       "name": "Bara Caisas",
       "kind": "Restaurant",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap.",
       "tags": [
         "Central Stockholm",
@@ -367535,7 +367581,7 @@
       "name": "Fika 113",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -367721,7 +367767,7 @@
       "name": "Wasagrillen",
       "kind": "Restaurant",
       "cuisine": "grill",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: grill.",
       "tags": [
         "Central Stockholm",
@@ -370177,7 +370223,7 @@
       "name": "Wurren",
       "kind": "Restaurant",
       "cuisine": "sausage",
-      "area": "Kungsholmen",
+      "area": "Norrmalm",
       "note": "Restaurant from OpenStreetMap. Cuisine tag: sausage.",
       "tags": [
         "Central Stockholm",
@@ -371560,7 +371606,7 @@
       "name": "Kaffeestugan",
       "kind": "Café",
       "cuisine": "",
-      "area": "Kungsholmen",
+      "area": "Vasastan",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
@@ -375629,7 +375675,11 @@
         "Visit Stockholm",
         "White Guide Nordic",
         "Curated",
-        "World's 50 Best Discovery"
+        "World's 50 Best Discovery",
+        "Bakery",
+        "Surdeg",
+        "Kardemummabulle",
+        "Specialty Coffee"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -377266,7 +377316,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -377320,7 +377370,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -377376,7 +377426,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -377441,7 +377491,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -377501,7 +377551,7 @@
       "evidence": {
         "specialistGuide": 0.95,
         "independentEditorial": 0.95,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -377584,7 +377634,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -377640,7 +377690,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -377706,7 +377756,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -377772,7 +377822,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -377835,7 +377885,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -377891,7 +377941,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -377956,7 +378006,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378020,7 +378070,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378076,7 +378126,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378140,7 +378190,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378194,7 +378244,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378248,7 +378298,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378304,7 +378354,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378359,7 +378409,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378424,7 +378474,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378489,7 +378539,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378543,7 +378593,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378607,7 +378657,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378667,7 +378717,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378719,7 +378769,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378784,7 +378834,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378846,7 +378896,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378903,7 +378953,7 @@
       "evidence": {
         "specialistGuide": 0.95,
         "independentEditorial": 0.95,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -378994,7 +379044,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -379044,7 +379094,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -379096,7 +379146,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -379150,7 +379200,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -379214,7 +379264,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -379282,7 +379332,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -379349,7 +379399,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -379401,7 +379451,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -379454,7 +379504,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -379504,7 +379554,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -379555,7 +379605,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -379606,7 +379656,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -379662,7 +379712,7 @@
       "evidence": {
         "specialistGuide": 0.35,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.25,
         "recentReviews": 0.25
       },
@@ -379706,7 +379756,7 @@
       "evidence": {
         "specialistGuide": 0.35,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.25,
         "recentReviews": 0.25
       },
@@ -379750,7 +379800,7 @@
       "evidence": {
         "specialistGuide": 0.35,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.25,
         "recentReviews": 0.25
       },
@@ -379796,7 +379846,7 @@
       "evidence": {
         "specialistGuide": 0.35,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.25,
         "recentReviews": 0.25
       },
@@ -379852,7 +379902,7 @@
       "evidence": {
         "specialistGuide": 0.35,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.25,
         "recentReviews": 0.25
       },
@@ -379896,7 +379946,7 @@
       "evidence": {
         "specialistGuide": 0.35,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.25,
         "recentReviews": 0.25
       },
@@ -379942,7 +379992,7 @@
       "evidence": {
         "specialistGuide": 0.3,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.3
       },
@@ -380019,7 +380069,7 @@
       "evidence": {
         "specialistGuide": 0.3,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.3
       },
@@ -380098,7 +380148,7 @@
       "evidence": {
         "specialistGuide": 0.3,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.3
       },
@@ -380167,7 +380217,7 @@
       "evidence": {
         "specialistGuide": 0.3,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.3
       },
@@ -380245,7 +380295,7 @@
       "evidence": {
         "specialistGuide": 0.3,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.3
       },
@@ -380321,7 +380371,7 @@
       "evidence": {
         "specialistGuide": 0.3,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.3
       },
@@ -380386,7 +380436,7 @@
       "evidence": {
         "specialistGuide": 0.3,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.3
       },
@@ -380439,7 +380489,7 @@
       "evidence": {
         "specialistGuide": 0.3,
         "independentEditorial": 0.3,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.3
       },
@@ -380495,7 +380545,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -380546,7 +380596,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -380597,7 +380647,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -380652,7 +380702,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -380704,7 +380754,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -380755,7 +380805,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -380806,7 +380856,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -380861,7 +380911,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -380911,7 +380961,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -380962,7 +381012,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381017,7 +381067,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381068,7 +381118,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381119,7 +381169,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381171,7 +381221,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381223,7 +381273,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381274,7 +381324,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381327,7 +381377,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381388,7 +381438,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381439,7 +381489,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381493,7 +381543,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381544,7 +381594,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381599,7 +381649,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381654,7 +381704,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381704,7 +381754,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381754,7 +381804,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381804,7 +381854,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381855,7 +381905,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381905,7 +381955,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -381956,7 +382006,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382006,7 +382056,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382057,7 +382107,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382108,7 +382158,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382161,7 +382211,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382223,7 +382273,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382275,7 +382325,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382326,7 +382376,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382376,7 +382426,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382427,7 +382477,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382479,7 +382529,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382531,7 +382581,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382582,7 +382632,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382637,7 +382687,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382689,7 +382739,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382744,7 +382794,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382798,7 +382848,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382849,7 +382899,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382900,7 +382950,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -382955,7 +383005,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383010,7 +383060,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383062,7 +383112,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383118,7 +383168,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383172,7 +383222,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383233,7 +383283,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383285,7 +383335,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383340,7 +383390,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383393,7 +383443,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383444,7 +383494,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383498,7 +383548,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383559,7 +383609,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383612,7 +383662,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383677,7 +383727,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383729,7 +383779,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383783,7 +383833,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383835,7 +383885,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383894,7 +383944,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -383955,7 +384005,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -384005,7 +384055,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -384057,7 +384107,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -384109,7 +384159,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -384164,7 +384214,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -384217,7 +384267,7 @@
       "evidence": {
         "specialistGuide": 0.25,
         "independentEditorial": 0.2,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.15,
         "recentReviews": 0.2
       },
@@ -384278,7 +384328,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384328,7 +384378,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384378,7 +384428,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384428,7 +384478,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384478,7 +384528,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384528,7 +384578,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384578,7 +384628,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384628,7 +384678,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384677,7 +384727,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384727,7 +384777,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384777,7 +384827,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384827,7 +384877,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384877,7 +384927,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384926,7 +384976,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -384976,7 +385026,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385025,7 +385075,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385075,7 +385125,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385125,7 +385175,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385175,7 +385225,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385225,7 +385275,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385285,7 +385335,7 @@
       "evidence": {
         "specialistGuide": 0.95,
         "independentEditorial": 0.95,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385395,7 +385445,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385444,7 +385494,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385494,7 +385544,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385546,7 +385596,7 @@
       "evidence": {
         "specialistGuide": 0.95,
         "independentEditorial": 0.95,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385615,7 +385665,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385665,7 +385715,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385715,7 +385765,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385764,7 +385814,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385814,7 +385864,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385864,7 +385914,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385913,7 +385963,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -385962,7 +386012,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386012,7 +386062,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386062,7 +386112,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386095,7 +386145,7 @@
       "idNamespace": "public",
       "name": "Yuc Mexican",
       "kind": "Restaurant",
-      "cuisine": "",
+      "cuisine": "mexican",
       "area": "Vasastan",
       "address": "Norrtullsgatan 15, Stockholm, Sweden, 113 29 Stockholm",
       "latitude": 59.34229730000001,
@@ -386106,13 +386156,15 @@
       "tags": [
         "Visit Stockholm",
         "Curated",
-        "Vasastan"
+        "Vasastan",
+        "Mexican",
+        "Tacos"
       ],
       "evidenceLabel": "Featured in Visit Stockholm Open API (CC BY 4.0)",
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386163,7 +386215,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386212,7 +386264,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386263,7 +386315,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386314,7 +386366,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386365,7 +386417,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386416,7 +386468,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386467,7 +386519,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386518,7 +386570,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386569,7 +386621,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386622,7 +386674,7 @@
       "evidence": {
         "specialistGuide": 0.95,
         "independentEditorial": 0.95,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386695,7 +386747,7 @@
       "evidence": {
         "specialistGuide": 0.95,
         "independentEditorial": 0.95,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386768,7 +386820,7 @@
       "evidence": {
         "specialistGuide": 0.95,
         "independentEditorial": 0.95,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386838,7 +386890,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386888,7 +386940,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386938,7 +386990,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -386988,7 +387040,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387038,7 +387090,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387088,7 +387140,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387138,7 +387190,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387188,7 +387240,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387238,7 +387290,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387288,7 +387340,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387337,7 +387389,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387387,7 +387439,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387437,7 +387489,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387487,7 +387539,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387537,7 +387589,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387586,7 +387638,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387635,7 +387687,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387685,7 +387737,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387735,7 +387787,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387785,7 +387837,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387835,7 +387887,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387887,7 +387939,7 @@
       "evidence": {
         "specialistGuide": 0.95,
         "independentEditorial": 0.95,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -387957,7 +388009,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388007,7 +388059,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388058,7 +388110,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388108,7 +388160,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388158,7 +388210,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388208,7 +388260,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388258,7 +388310,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388308,7 +388360,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388358,7 +388410,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388408,7 +388460,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388459,7 +388511,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388509,7 +388561,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388559,7 +388611,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388609,7 +388661,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388659,7 +388711,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388709,7 +388761,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388759,7 +388811,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388809,7 +388861,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388859,7 +388911,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388909,7 +388961,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -388959,7 +389011,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389009,7 +389061,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389059,7 +389111,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389109,7 +389161,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389159,7 +389211,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389210,7 +389262,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389261,7 +389313,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389312,7 +389364,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389363,7 +389415,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389413,7 +389465,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389463,7 +389515,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389513,7 +389565,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389563,7 +389615,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389613,7 +389665,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389664,7 +389716,7 @@
       "evidence": {
         "specialistGuide": 0.95,
         "independentEditorial": 0.95,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389724,7 +389776,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389774,7 +389826,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389824,7 +389876,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389874,7 +389926,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389924,7 +389976,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -389975,7 +390027,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390025,7 +390077,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390074,7 +390126,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390124,7 +390176,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390174,7 +390226,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390224,7 +390276,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390274,7 +390326,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390324,7 +390376,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390374,7 +390426,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390424,7 +390476,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390474,7 +390526,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390527,7 +390579,7 @@
       "evidence": {
         "specialistGuide": 0.95,
         "independentEditorial": 0.95,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390587,7 +390639,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390637,7 +390689,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390687,7 +390739,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390738,7 +390790,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390789,7 +390841,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390839,7 +390891,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390889,7 +390941,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390940,7 +390992,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -390990,7 +391042,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391040,7 +391092,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391089,7 +391141,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391139,7 +391191,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391188,7 +391240,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391239,7 +391291,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391289,7 +391341,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391338,7 +391390,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391388,7 +391440,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391438,7 +391490,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391488,7 +391540,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391537,7 +391589,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391587,7 +391639,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391637,7 +391689,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391689,7 +391741,7 @@
       "evidence": {
         "specialistGuide": 0.95,
         "independentEditorial": 0.95,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391749,7 +391801,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391799,7 +391851,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391849,7 +391901,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391898,7 +391950,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391947,7 +391999,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -391996,7 +392048,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -392047,7 +392099,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -392098,7 +392150,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -392148,7 +392200,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -392198,7 +392250,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -392249,7 +392301,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -392299,7 +392351,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -392349,7 +392401,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -392399,7 +392451,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -392448,7 +392500,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -392498,7 +392550,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -392547,7 +392599,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -392597,7 +392649,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },
@@ -392646,7 +392698,7 @@
       "evidence": {
         "specialistGuide": 0.45,
         "independentEditorial": 0.4,
-        "verifiedUserRating": 0.0,
+        "verifiedUserRating": 0,
         "repeatVisits": 0.2,
         "recentReviews": 0.25
       },

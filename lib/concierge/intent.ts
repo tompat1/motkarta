@@ -101,9 +101,14 @@ function parseSingleIntent(query: string, context: QueryContext = {}) {
       .filter(([word]) => includesPhrase(positive, word))
       .map(([, dish]) => dish),
   )];
-  const bar = /\b(bar|baren|barer|barerna|cocktail|cocktails|cocktailbar|cocktail bar|cocktailbaren|vinbar|vinbaren|vinbarer|wine bar|pub|puben|pubar|pubarna|olhall|olhallen|olhus|olhuset|olbar|taproom|speakeasy|bodega|drinkar|hantverksol|craft beer|ol|olen|vin|vinet)\b/i.test(normPositive) && !/\b(salad bar|salladsbar|juice bar|espresso bar|glassbar|ice cream bar)\b/i.test(normPositive);
+  const hasFoodVenueQualifier = /\b(bistro|bistron|brasserie|trattoria|trattorian|restaurang|restaurangen|restaurant|krog|krogen|middag|dinner)\b/i.test(normPositive);
+  const bar = (
+    /\b(bar|baren|barer|barerna|cocktail|cocktails|cocktailbar|cocktail bar|cocktailbaren|vinbar|vinbaren|vinbarer|wine bar|pub|puben|pubar|pubarna|olhall|olhallen|olhus|olhuset|olbar|taproom|speakeasy|bodega|drinkar|hantverksol|craft beer|ol|olen)\b/i.test(normPositive)
+    || (/\b(vin|vinet)\b/i.test(normPositive) && !hasFoodVenueQualifier)
+  ) && !/\b(salad bar|salladsbar|juice bar|espresso bar|glassbar|ice cream bar)\b/i.test(normPositive);
   const cocktail = /\b(cocktail|cocktails|cocktailbar|cocktail bar|cocktailbaren|cocktailbarer|drinkar|speakeasy)\b/i.test(normPositive);
-  const wineBar = /\b(vinbar|vinbaren|vinbarer|wine bar|naturvin|natural wine|vin|vinet)\b/i.test(normPositive);
+  const wineBar = /\b(vinbar|vinbaren|vinbarer|wine bar|naturvin|natural wine)\b/i.test(normPositive)
+    || (/\b(vin|vinet)\b/i.test(normPositive) && !hasFoodVenueQualifier);
   const pub = /\b(pub|puben|pubar|pubarna|olhall|olhallen|olhus|olhuset|olbar|taproom|craft beer|hantverksol|ol|olen|beer)\b/i.test(normPositive);
   const specialty = /\b(specialty|specialkaffe|roastery|roaster|rosteri)\b/.test(normPositive);
   const bakery = /\b(bakery|bageri|bageriet|bagerier|bagerierna|hantverksbageri|surdegsbageri|konditori|konditoriet|bullar|kanelbulle|kanelbullar|kardemummabulle|kardemummabullar|surdeg|surdegstbrod)\b/i.test(normPositive);
@@ -123,7 +128,7 @@ function parseSingleIntent(query: string, context: QueryContext = {}) {
   const near = /\b(near me|nearby|nara mig|narmaste|close to me)\b/.test(normalized) && !geoAnchor && !geoExtreme;
   const openNow = /\b(open now|oppet nu|open tonight|oppet ikvall)\b/.test(normalized);
   const exclusions = negative.flatMap((value) => dishExclusionTerms(value));
-  const cuisineKinds = filters.cuisines.filter((c) => !['coffee', 'bakery'].includes(c));
+  const cuisineKinds = filters.cuisines.filter((c) => !['coffee', 'bakery'].includes(c) && (c !== 'wine bar' || wineBar));
   const localityTokens = new Set([
     'soder', 'sodermalm', 'vasastan', 'vasastaden', 'vasan', 'ostermalm', 'oster',
     'kungsholmen', 'gamla', 'stan', 'gamlastan', 'staden', 'stad', 'town', 'city',

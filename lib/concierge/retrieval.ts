@@ -4,6 +4,7 @@ import { includesPhrase, normalize, placeFacts } from './facts.ts';
 import { coordinates, distanceKm, eligiblePlace, specialtyEligible } from './gates.ts';
 import {
   STOCKHOLM_CENTER,
+  findLandmarkAnchor,
   hasProximityCue,
   isNearStockholmShoreline,
   matchesGeoQuadrant,
@@ -47,10 +48,34 @@ const SODERORT_SUB = [
   'telefonplan', 'midsommarkransen',
 ];
 
+const SUB_DISTRICT_PARENT: Record<string, string> = {
+  zinkensdamm: 'sodermalm',
+  zinken: 'sodermalm',
+  sofo: 'sodermalm',
+  hornstull: 'sodermalm',
+  mariatorget: 'sodermalm',
+  nytorget: 'sodermalm',
+  skanstull: 'sodermalm',
+  medborgarplatsen: 'sodermalm',
+  birkastan: 'vasastan',
+  odenplan: 'vasastan',
+  stureplan: 'ostermalm',
+  fridhemsplan: 'kungsholmen',
+};
+
 export function matchesArea(area: string, place: ConciergePlace): boolean {
   if (place.area && includesPhrase(place.area, area)) return true;
   if ((area === 'norrmalm' || area === 'city') && place.area && (includesPhrase(place.area, 'city') || includesPhrase(place.area, 'norrmalm'))) return true;
   if (area === 'soderort' && place.area && includesPhrase(place.area, 'soderort')) return true;
+
+  const normAreaKey = normalize(area);
+  const parentDistrict = SUB_DISTRICT_PARENT[normAreaKey];
+  if (parentDistrict) {
+    const subAnchor = findLandmarkAnchor(normAreaKey);
+    if (subAnchor && coordinates(place) && (!place.area || includesPhrase(place.area, parentDistrict))) {
+      if (distanceKm(place as { latitude: number; longitude: number }, subAnchor) <= 1.0) return true;
+    }
+  }
 
   const isBroad = !place.area || /^(stockholm|central stockholm|north stockholm|south stockholm|east stockholm|west stockholm|sweden|sverige|unspecified|söderort|soderort|västerort|vasterort|norrort)$/i.test(place.area.trim());
   const searchTarget = `${place.address ?? ''} ${place.name ?? ''}`;

@@ -662,9 +662,12 @@ function AppContent({
 
   const scrollToConciergeAnswer = useCallback(() => {
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    if (!isMobile) {
+      setActiveDesktopNav("map");
+    }
     const target = isMobile
       ? (document.getElementById("concierge-answer-mobile") ?? document.getElementById("concierge-answer") ?? workspaceRef.current)
-      : (document.getElementById("concierge-answer") ?? document.getElementById("concierge-answer-mobile"));
+      : (document.getElementById("concierge-answer") ?? workspaceRef.current ?? document.getElementById("concierge-answer-mobile"));
     target?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
@@ -2135,8 +2138,10 @@ function AppContent({
     setConciergeMainListIds([]);
     if (typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches) {
       setMobileViewMode("list");
+    } else if (typeof window !== "undefined") {
+      setActiveDesktopNav("map");
     }
-    window.requestAnimationFrame(scrollToConciergeAnswer);
+    window.requestAnimationFrame(() => window.requestAnimationFrame(scrollToConciergeAnswer));
     let queryLocation = userLocation;
     if (DISTANCE_INTENT_REGEX.test(queryText)) {
       if (!queryLocation) queryLocation = await requestUserLocation();
@@ -2179,7 +2184,7 @@ function AppContent({
       if (window.matchMedia("(max-width: 768px)").matches) {
         setMobileViewMode("list");
       }
-      window.requestAnimationFrame(scrollToConciergeAnswer);
+      window.requestAnimationFrame(() => window.requestAnimationFrame(scrollToConciergeAnswer));
     } catch {
       if (conciergeRequest.current !== controller) return;
       if (!controller.signal.aborted) {
@@ -2205,7 +2210,7 @@ function AppContent({
           if (window.matchMedia("(max-width: 768px)").matches) {
             setMobileViewMode("list");
           }
-          window.requestAnimationFrame(scrollToConciergeAnswer);
+          window.requestAnimationFrame(() => window.requestAnimationFrame(scrollToConciergeAnswer));
         } catch {
           if (conciergeRequest.current === controller) setAnswer(lang === 'sv' ? 'Katalogen är inte tillgänglig just nu.' : 'The catalog is currently unavailable.');
         }
@@ -2715,7 +2720,10 @@ function AppContent({
                   onClick={() => {
                     setQuery(promptText);
                     setConcierge(promptText);
-                    window.requestAnimationFrame(() => searchInputRef.current?.focus());
+                    if (!window.matchMedia("(max-width: 768px)").matches) {
+                      setActiveDesktopNav("map");
+                    }
+                    void askWithQuery(promptText);
                   }}
                 >
                   {promptText}
@@ -4640,7 +4648,10 @@ function AppContent({
                 onClick={() => {
                   setQuery(promptText);
                   setConcierge(promptText);
-                  document.getElementById("map")?.scrollIntoView({ behavior: "smooth" });
+                  if (!window.matchMedia("(max-width: 768px)").matches) {
+                    setActiveDesktopNav("map");
+                  }
+                  workspaceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
                   void askWithQuery(promptText);
                 }}
               >

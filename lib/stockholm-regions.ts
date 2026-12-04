@@ -398,9 +398,9 @@ const REGION_BOXES: Array<{
   { region: "Gärdet", latMin: 59.3400, latMax: 59.3560, lonMin: 18.0920, lonMax: 18.1350 },
   { region: "Norra Djurgården", latMin: 59.3458, latMax: 59.3750, lonMin: 18.0480, lonMax: 18.1020 },
   { region: "Kransen", latMin: 59.2970, latMax: 59.3075, lonMin: 18.0000, lonMax: 18.0200 },
-  { region: "Kungsholmen", latMin: 59.3230, latMax: 59.3440, lonMin: 17.9850, lonMax: 18.0600 },
-  { region: "Vasastan", latMin: 59.3375, latMax: 59.3620, lonMin: 18.0200, lonMax: 18.0660 },
-  { region: "Norrmalm", latMin: 59.3260, latMax: 59.3375, lonMin: 18.0440, lonMax: 18.0720 },
+  { region: "Vasastan", latMin: 59.3385, latMax: 59.3620, lonMin: 18.0240, lonMax: 18.0660 },
+  { region: "Norrmalm", latMin: 59.3295, latMax: 59.3385, lonMin: 18.0515, lonMax: 18.0720 },
+  { region: "Kungsholmen", latMin: 59.3230, latMax: 59.3440, lonMin: 17.9850, lonMax: 18.0565 },
   { region: "Östermalm", latMin: 59.3300, latMax: 59.3455, lonMin: 18.0660, lonMax: 18.1400 },
 ];
 
@@ -459,6 +459,28 @@ export function isMisplacedOstermalmRegion(place: RegionPlace): boolean {
   return false;
 }
 
+export function isMisplacedKungsholmenRegion(place: RegionPlace): boolean {
+  const existingArea = place.area?.trim();
+  if (!existingArea || normalizeRegionText(existingArea) !== "kungsholmen") {
+    return false;
+  }
+  const normalizedName = normalizeRegionText(place.name);
+  if (PLACE_OVERRIDES.has(normalizedName)) {
+    return false;
+  }
+  if (typeof place.latitude === "number" && typeof place.longitude === "number" && place.latitude > 0 && place.longitude > 0) {
+    // North of Karlbergskanalen in Birkastan / Vasastan
+    if (place.latitude >= 59.3385 && place.longitude >= 18.0240) {
+      return true;
+    }
+    // East of Klara Sjö / Barnhusviken in Norrmalm / Vasastan (keeping Stadshuset south of 59.3295)
+    if (place.latitude >= 59.3295 && place.longitude >= 18.0515) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export function resolveStockholmRegion(place: RegionPlace): string {
   const existingArea = place.area?.trim();
   const normalizedName = normalizeRegionText(place.name);
@@ -467,7 +489,10 @@ export function resolveStockholmRegion(place: RegionPlace): string {
     return override;
   }
 
-  const isMisplaced = isMisplacedSodermalmRegion(place) || isMisplacedOstermalmRegion(place);
+  const isMisplaced =
+    isMisplacedSodermalmRegion(place) ||
+    isMisplacedOstermalmRegion(place) ||
+    isMisplacedKungsholmenRegion(place);
   if (existingArea && !isBroadStockholmArea(existingArea) && !isMisplaced) {
     return existingArea;
   }
