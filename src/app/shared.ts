@@ -596,7 +596,6 @@ export const STOCKHOLM_REGION_OPTIONS = [
   { label: "Södermalm (Söder)", value: "Södermalm", aliases: ["söder", "södermalm", "sofo", "zinken", "mariatorget", "nytorget", "hornstull", "skanstull"] },
   { label: "Gamla Stan", value: "Gamla Stan", aliases: ["gamla stan", "gamlastan", "baggensgatan"] },
   { label: "Vasastan", value: "Vasastan", aliases: ["vasastan", "vasastaden", "birkastan", "st eriksplan", "odenplan", "rörstrandsgatan"] },
-  { label: "Birkastan", value: "Birkastan", aliases: ["birkastan", "rörstrandsgatan", "vasastan"] },
   { label: "City / Norrmalm", value: "Norrmalm", aliases: ["city", "norrmalm", "t-centralen", "hötorget", "klara"] },
   { label: "Östermalm", value: "Östermalm", aliases: ["östermalm", "ostermalm", "stureplan", "karlaplan"] },
   { label: "Gärdet", value: "Gärdet", aliases: ["gärdet", "gardet", "frihamnen", "sandhamnsgatan", "tessinparken", "sehlstedtsgatan"] },
