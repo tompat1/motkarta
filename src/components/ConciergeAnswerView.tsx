@@ -5,7 +5,7 @@ import { safeUrl } from "../../lib/concierge/facts";
 import { resolveConciergeMapPlace } from "../../lib/concierge/map-identity";
 import type { PlaceInput } from "../../lib/scoring";
 import type { Language } from "../app/shared";
-import { ArrowSquareOut, CaretUp, CheckCircle, Globe, MagnifyingGlass, MapPin, MapTrifold, PlusCircle, Sliders, Sparkle, ThumbsDown, ThumbsUp } from "@phosphor-icons/react";
+import { ArrowSquareOut, CaretDown, CaretUp, CheckCircle, Globe, MagnifyingGlass, MapPin, MapTrifold, PlusCircle, Sliders, Sparkle, ThumbsDown, ThumbsUp } from "@phosphor-icons/react";
 import { PlaceFeedbackModal } from "./PlaceFeedbackModal";
 
 import { formatChatTimestamp, formatChatTimestampTooltip } from "../../lib/concierge/format";
@@ -45,6 +45,7 @@ export function ConciergeAnswerView({
   onClose,
   messages,
   hidePlaceCards = false,
+  floatingDark = false,
 }: {
   answer: string;
   response?: ConciergeResponse;
@@ -57,6 +58,8 @@ export function ConciergeAnswerView({
   messages?: import("../../lib/concierge/contracts").ChatMessage[];
   /** When true, catalog cards render in the main list instead of here (dock/summary mode). */
   hidePlaceCards?: boolean;
+  /** When true, renders in the unified bottom-sticky black floating panel without the legacy light header. */
+  floatingDark?: boolean;
 }) {
   const parsed = useMemo(() => response ? {
     intro: response.intro, cards: response.cards, charter: [],
@@ -65,6 +68,7 @@ export function ConciergeAnswerView({
   const [feedback, setFeedback] = useState<"up" | "down" | null>(null);
   const [isFeedbackModalOpen, setIsFeedbackModalOpen] = useState(false);
   const [feedbackType, setFeedbackType] = useState<"up" | "down">("up");
+  const [historyOpen, setHistoryOpen] = useState(false);
   const clarification = clarificationCopy(response?.abstentionReason, lang);
   const hasExternalWebResults = Boolean(response?.webSearch?.externalResults?.length);
 
@@ -111,8 +115,8 @@ export function ConciergeAnswerView({
   };
 
   return (
-    <div className={`concierge-results${hidePlaceCards ? " concierge-results-compact" : ""}`}>
-      {onClose ? (
+    <div className={`concierge-results${hidePlaceCards ? " concierge-results-compact" : ""}${floatingDark ? " concierge-results-floating-dark" : ""}`}>
+      {onClose && !floatingDark ? (
         <div className="concierge-results-header">
           <div className="concierge-results-header-title-group">
             <span className="concierge-results-title-badge">
@@ -133,6 +137,54 @@ export function ConciergeAnswerView({
         </div>
       ) : null}
       {messages && messages.length > 0 ? (
+        floatingDark ? (
+          <div className="concierge-chat-history-collapsible">
+            <button
+              type="button"
+              className="concierge-chat-history-toggle"
+              onClick={() => setHistoryOpen((prev) => !prev)}
+              aria-expanded={historyOpen}
+            >
+              <span>
+                {lang === "sv"
+                  ? `Konversationshistorik (${messages.length})`
+                  : `Conversation history (${messages.length})`}
+              </span>
+              {historyOpen ? <CaretUp size={12} weight="bold" aria-hidden="true" /> : <CaretDown size={12} weight="bold" aria-hidden="true" />}
+            </button>
+            {historyOpen ? (
+              <div className="concierge-chat-history">
+                {messages.map((msg, idx) => {
+                  const timeStr = formatChatTimestamp(msg.timestamp, lang);
+                  const dateObj = msg.timestamp ? new Date(msg.timestamp) : null;
+                  const validDate = dateObj && !isNaN(dateObj.getTime()) ? dateObj : null;
+                  const isoTime = validDate ? validDate.toISOString() : undefined;
+                  const tooltip = formatChatTimestampTooltip(msg.timestamp, lang);
+
+                  return (
+                    <div key={idx} className={`concierge-chat-bubble ${msg.role}`}>
+                      <div className="concierge-chat-bubble-header">
+                        <strong className={`concierge-chat-role ${msg.role}`}>
+                          {msg.role === "user" ? (lang === "sv" ? "Du" : "You") : "Concierge"}
+                        </strong>
+                        {timeStr ? (
+                          <time
+                            className="concierge-chat-timestamp"
+                            dateTime={isoTime}
+                            title={tooltip}
+                          >
+                            {timeStr}
+                          </time>
+                        ) : null}
+                      </div>
+                      <div className="concierge-chat-bubble-content">{msg.content}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : null}
+          </div>
+        ) : (
         <div className="concierge-chat-history">
           <div className="concierge-chat-history-title">
             💬 {lang === "sv" ? "Konversationshistorik" : "Conversation History"}
@@ -165,6 +217,7 @@ export function ConciergeAnswerView({
             );
           })}
         </div>
+        )
       ) : null}
       {parsed.clarification ? (
         <div className="concierge-clarification-box">

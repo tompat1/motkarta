@@ -23418,3 +23418,366 @@ button.admin-concourse-pulse-cell:hover:not(.is-next):not(:disabled) {
 .concierge-filter-prompt-btn-secondary:hover {
   border-color: var(--color-ink);
 }
+
+/* Unified bottom-sticky black floating Concierge session panel */
+.concierge-floating-dock {
+  background: #111113;
+  border: 1px solid #2b2b30;
+  border-radius: 14px;
+  bottom: 16px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45), 0 4px 14px rgba(0, 0, 0, 0.25);
+  color: #f4f4f5;
+  display: flex;
+  flex-direction: column;
+  left: 50%;
+  max-width: min(920px, calc(100vw - 32px));
+  position: fixed;
+  transform: translateX(-50%);
+  width: min(920px, calc(100vw - 32px));
+  z-index: 1050;
+  overflow: hidden;
+}
+
+.concierge-floating-dock-header {
+  align-items: center;
+  background: #18181b;
+  border-bottom: 1px solid #27272a;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+
+.concierge-floating-dock.is-minimized .concierge-floating-dock-header {
+  border-bottom: 0;
+}
+
+.concierge-floating-dock-meta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+.concierge-floating-dock-brand {
+  align-items: center;
+  color: #f59e0b;
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  gap: 5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.concierge-floating-dock-mode {
+  color: #a1a1aa;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.concierge-floating-dock-controls {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  max-width: 100%;
+}
+
+.concierge-floating-dock-query {
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 999px;
+  color: #e4e4e7;
+  font-size: 12px;
+  max-width: 260px;
+  overflow: hidden;
+  padding: 4px 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.concierge-floating-dock-btn,
+.concierge-floating-dock-close {
+  align-items: center;
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #f4f4f5;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  gap: 5px;
+  padding: 5px 9px;
+  transition: background var(--motion-fast), border-color var(--motion-fast);
+}
+
+.concierge-floating-dock-btn:hover,
+.concierge-floating-dock-close:hover {
+  background: #3f3f46;
+  border-color: #71717a;
+}
+
+.concierge-floating-dock-body {
+  max-height: min(44vh, 360px);
+  overflow-y: auto;
+  padding: 12px 16px 14px;
+}
+
+.concierge-floating-dock-body .concierge-progress-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 2px 0;
+}
+
+/* Dark theme overrides for ConciergeAnswerView inside the black floating dock */
+.concierge-results-floating-dark {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #f4f4f5;
+  margin: 0;
+  padding: 0;
+}
+
+.concierge-results-floating-dark .concierge-intro {
+  color: #fafafa;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 0 0 6px;
+}
+
+.concierge-results-floating-dark .concierge-list-hint {
+  color: #93c5fd;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  margin: 0 0 10px;
+}
+
+.concierge-results-floating-dark .concierge-chat-history-collapsible {
+  margin-bottom: 10px;
+}
+
+.concierge-results-floating-dark .concierge-chat-history-toggle {
+  align-items: center;
+  background: #1c1c20;
+  border: 1px solid #2e2e34;
+  border-radius: 7px;
+  color: #a1a1aa;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  gap: 6px;
+  padding: 5px 10px;
+}
+
+.concierge-results-floating-dark .concierge-chat-history-toggle:hover {
+  border-color: #52525b;
+  color: #f4f4f5;
+}
+
+.concierge-results-floating-dark .concierge-chat-history {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  margin-top: 8px;
+  padding: 10px;
+}
+
+.concierge-results-floating-dark .concierge-chat-bubble {
+  background: #202024;
+  border: 1px solid #2e2e34;
+  color: #e4e4e7;
+}
+
+.concierge-results-floating-dark .concierge-chat-bubble-content {
+  color: #e4e4e7;
+}
+
+.concierge-results-floating-dark .concierge-chat-role.user {
+  color: #93c5fd;
+}
+
+.concierge-results-floating-dark .concierge-chat-role.assistant {
+  color: #fbbf24;
+}
+
+.concierge-results-floating-dark .concierge-chat-timestamp {
+  color: #71717a;
+}
+
+.concierge-results-floating-dark .concierge-answer-footer {
+  border-top: 1px solid #27272a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.concierge-results-floating-dark .concierge-feedback-bar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.concierge-results-floating-dark .concierge-feedback-label {
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.concierge-results-floating-dark .concierge-feedback-actions .feedback-btn {
+  background: #1f1f23;
+  border: 1px solid #3f3f46;
+  border-radius: 6px;
+  color: #f4f4f5;
+}
+
+.concierge-results-floating-dark .concierge-feedback-actions .feedback-btn:hover {
+  border-color: #71717a;
+  background: #27272a;
+}
+
+.concierge-results-floating-dark .concierge-follow-up-box {
+  background: transparent;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.concierge-results-floating-dark .concierge-follow-up-title {
+  color: #a1a1aa;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.concierge-results-floating-dark .concierge-follow-up-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.concierge-results-floating-dark .concierge-follow-up-chips .concierge-btn {
+  background: #1f1f23;
+  border: 1px solid #3f3f46;
+  border-radius: 999px;
+  color: #e4e4e7;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+
+.concierge-results-floating-dark .concierge-follow-up-chips .concierge-btn:hover {
+  background: #27272a;
+  border-color: #f59e0b;
+  color: #ffffff;
+}
+
+.concierge-results-floating-dark .concierge-follow-up-form {
+  display: flex;
+  gap: 8px;
+}
+
+.concierge-results-floating-dark .concierge-follow-up-input {
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #f4f4f5;
+  flex: 1;
+  font-size: 13px;
+  padding: 7px 10px;
+}
+
+.concierge-results-floating-dark .concierge-follow-up-input::placeholder {
+  color: #71717a;
+}
+
+.concierge-results-floating-dark .concierge-follow-up-form .concierge-btn.primary {
+  background: #f59e0b;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  color: #111113;
+  font-weight: 700;
+  padding: 7px 14px;
+}
+
+.concierge-results-floating-dark .concierge-clarification-box {
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  color: #f4f4f5;
+  padding: 10px 12px;
+}
+
+.concierge-results-floating-dark .concierge-clarification-title,
+.concierge-results-floating-dark .concierge-clarification-question {
+  color: #f4f4f5;
+}
+
+.concierge-results-floating-dark .concierge-clarification-input {
+  background: #111113;
+  border: 1px solid #3f3f46;
+  color: #f4f4f5;
+}
+
+.concierge-filter-prompt-dark {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 2px 0;
+}
+
+.concierge-filter-prompt-dark .concierge-filter-prompt-body {
+  color: #e4e4e7;
+}
+
+.concierge-filter-prompt-dark .concierge-filter-prompt-btn-primary {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #111113;
+}
+
+.concierge-filter-prompt-dark .concierge-filter-prompt-btn-secondary {
+  background: #27272a;
+  border-color: #3f3f46;
+  color: #f4f4f5;
+}
+
+@media (max-width: 768px) {
+  .concierge-floating-dock {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    max-width: none;
+    right: 10px;
+    transform: none;
+    width: auto;
+  }
+
+  .concierge-floating-dock-query {
+    max-width: 140px;
+  }
+
+  .concierge-floating-dock-body {
+    max-height: 40vh;
+    padding: 10px 12px 12px;
+  }
+}

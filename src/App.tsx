@@ -657,15 +657,13 @@ function AppContent({
 
   const dismissConciergeAnswer = useCallback(() => {
     conciergeRequest.current?.abort();
+    setAsking(false);
     setAnswer(null);
     setConciergeAnswerCollapsed(false);
     setConciergeResponse(null);
+    setConciergeMainListIds([]);
     setConciergeChatMessages([]);
     setPendingFilterResetQuery(null);
-  }, []);
-
-  const hideConciergeAnswerPanel = useCallback(() => {
-    setConciergeAnswerCollapsed(true);
   }, []);
 
   const scrollToConciergeAnswer = useCallback(() => {
@@ -673,17 +671,8 @@ function AppContent({
     if (!isMobile) {
       setActiveDesktopNav("map");
     }
-    const target = isMobile
-      ? (document.getElementById("concierge-answer-mobile") ?? document.getElementById("concierge-answer") ?? workspaceRef.current)
-      : (document.getElementById("concierge-answer") ?? workspaceRef.current ?? document.getElementById("concierge-answer-mobile"));
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    workspaceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
-
-  const openConciergeAnswerPanel = useCallback(() => {
-    setConciergeAnswerCollapsed(false);
-    if (mobileViewMode === "map") setMobileViewMode("list");
-    window.requestAnimationFrame(scrollToConciergeAnswer);
-  }, [mobileViewMode, scrollToConciergeAnswer]);
 
   const selectKindFilter = useCallback(
     (newKind: EstablishmentFilter) => {
@@ -2512,107 +2501,138 @@ function AppContent({
     );
   }
 
-  const renderConciergeAnswerPanel = (variant: "desktop" | "mobile") => {
-    if (pendingFilterResetQuery) {
-      const filterSummary = activeFilterLabels.join(", ");
-      return (
-        <div
-          className={`concierge-answer-dock concierge-answer-dock-${variant} concierge-answer-dock-summary concierge-filter-prompt`}
-          id={variant === "desktop" ? "concierge-answer" : "concierge-answer-mobile"}
-          role="alertdialog"
-          aria-label={lang === "sv" ? "Nollställ aktiva filter?" : "Reset active filters?"}
-        >
-          <div className="concierge-filter-prompt-head">
-            <div className="concierge-filter-prompt-title">
-              <Sparkle size={15} weight="fill" aria-hidden="true" />
-              <strong>
-                {lang === "sv"
-                  ? "Aktiva filter kan begränsa svaren"
-                  : "Active filters may limit your results"}
-              </strong>
-            </div>
-            <button
-              type="button"
-              className="concierge-filter-prompt-close"
-              onClick={() => setPendingFilterResetQuery(null)}
-              aria-label={lang === "sv" ? "Stäng" : "Dismiss"}
-            >
-              <X size={15} weight="bold" />
-            </button>
-          </div>
-          <p className="concierge-filter-prompt-body">
-            {lang === "sv"
-              ? `Du har aktiva filter (${filterSummary}). Vill du nollställa dem för att visa all data för ”${pendingFilterResetQuery}”, annars blir svaren begränsade?`
-              : `You have active filters (${filterSummary}). Reset them to show all data for “${pendingFilterResetQuery}”, otherwise the answers will be limited?`}
-          </p>
-          <div className="concierge-filter-prompt-actions">
-            <button
-              type="button"
-              className="concierge-filter-prompt-btn-primary"
-              onClick={() => {
-                const nextQuery = pendingFilterResetQuery;
-                resetLimitingFilters();
-                setPendingFilterResetQuery(null);
-                void askWithQuery(nextQuery, { bypassFilterPrompt: true });
-              }}
-            >
-              {lang === "sv" ? "Nollställ filter & visa alla" : "Reset filters & show all"}
-            </button>
-            <button
-              type="button"
-              className="concierge-filter-prompt-btn-secondary"
-              onClick={() => {
-                const nextQuery = pendingFilterResetQuery;
-                setPendingFilterResetQuery(null);
-                void askWithQuery(nextQuery, { bypassFilterPrompt: true });
-              }}
-            >
-              {lang === "sv" ? "Behåll filter" : "Keep current filter"}
-            </button>
-          </div>
-        </div>
-      );
-    }
-    if (asking) {
-      return (
-        <div
-          className={`concierge-answer-dock concierge-answer-dock-${variant} concierge-answer-dock-summary concierge-answer-dock-loading`}
-          id={variant === "desktop" ? "concierge-answer" : "concierge-answer-mobile"}
-          aria-label={lang === "sv" ? "Concierge arbetar" : "Concierge working"}
-        >
-          <ConciergeProgressIndicator
-            queryText={activeConciergeQuery}
-            lang={lang}
-            stepIndex={conciergeProgress.stepIndex}
-            steps={conciergeProgress.steps}
-            onCancel={cancelConciergeRequest}
-          />
-        </div>
-      );
-    }
-    if (!answer || conciergeAnswerCollapsed) return null;
+  const renderFloatingConciergeDock = () => {
+    if (!asking && !answer && !pendingFilterResetQuery) return null;
+    const displayQuery = (pendingFilterResetQuery || activeConciergeQuery || conciergeResponse?.query || "").trim();
+    const modeLabel = pendingFilterResetQuery
+      ? (lang === "sv" ? "Aktiva filter" : "Active filters")
+      : asking
+        ? (lang === "sv" ? `Arbetar · ${conciergeProgress.stepCount} steg` : `Working · ${conciergeProgress.stepCount} ${conciergeProgress.stepCount === 1 ? "step" : "steps"}`)
+        : conciergeResponse
+          ? conciergeModeLabel(conciergeResponse, lang)
+          : (lang === "sv" ? "Concierge-svar klart" : "Concierge answer ready");
+
     return (
-      <div
-        className={`concierge-answer-dock concierge-answer-dock-${variant} concierge-answer-dock-summary`}
-        id={variant === "desktop" ? "concierge-answer" : "concierge-answer-mobile"}
-        aria-label={lang === "sv" ? "Concierge-svar" : "Concierge answer"}
+      <aside
+        className={`concierge-floating-dock${conciergeAnswerCollapsed ? " is-minimized" : ""}${asking ? " is-loading" : ""}`}
+        id="concierge-answer"
+        aria-label={lang === "sv" ? "Concierge-session" : "Concierge session"}
+        data-testid="concierge-floating-dock"
       >
-        <ConciergeAnswerView
-          answer={answer}
-          response={conciergeResponse ?? undefined}
-          places={places}
-          onSelectPlace={handleSelectPlace}
-          onRefineQuery={handleRefineQuery}
-          onTriggerAction={(action, prefillName) => {
-            setSuperpowerInitialPlaceName(prefillName);
-            setSuperpowerMode(action);
-          }}
-          lang={lang}
-          onClose={hideConciergeAnswerPanel}
-          messages={conciergeChatMessages}
-          hidePlaceCards
-        />
-      </div>
+        <div className="concierge-floating-dock-header">
+          <div className="concierge-floating-dock-meta">
+            <span className="concierge-floating-dock-brand">
+              <Sparkle size={14} weight="fill" aria-hidden="true" />
+              <span>Concierge</span>
+            </span>
+            <span className="concierge-floating-dock-mode">{modeLabel}</span>
+          </div>
+
+          <div className="concierge-floating-dock-controls">
+            {displayQuery ? (
+              <span className="concierge-floating-dock-query" title={displayQuery}>
+                {displayQuery}
+              </span>
+            ) : null}
+            <button
+              type="button"
+              className="concierge-floating-dock-btn"
+              onClick={() => setConciergeAnswerCollapsed((prev) => !prev)}
+              aria-expanded={!conciergeAnswerCollapsed}
+              aria-label={
+                conciergeAnswerCollapsed
+                  ? (lang === "sv" ? "Expandera Concierge-panel" : "Expand Concierge panel")
+                  : (lang === "sv" ? "Minimera Concierge-panel" : "Minimize Concierge panel")
+              }
+              title={
+                conciergeAnswerCollapsed
+                  ? (lang === "sv" ? "Expandera" : "Expand")
+                  : (lang === "sv" ? "Minimera" : "Minimize")
+              }
+            >
+              {conciergeAnswerCollapsed ? <CaretUp size={14} weight="bold" /> : <CaretDown size={14} weight="bold" />}
+            </button>
+            <button
+              type="button"
+              className="concierge-floating-dock-close"
+              onClick={dismissConciergeAnswer}
+              aria-label={lang === "sv" ? "Stäng Concierge-session" : "Close Concierge session"}
+              title={lang === "sv" ? "Stäng" : "Close"}
+              data-testid="concierge-session-close-btn"
+            >
+              <X size={14} weight="bold" />
+              <span>{lang === "sv" ? "Stäng" : "Close"}</span>
+            </button>
+          </div>
+        </div>
+
+        {!conciergeAnswerCollapsed ? (
+          <div className="concierge-floating-dock-body">
+            {pendingFilterResetQuery ? (
+              <div
+                className="concierge-filter-prompt concierge-filter-prompt-dark"
+                role="alertdialog"
+                aria-label={lang === "sv" ? "Nollställ aktiva filter?" : "Reset active filters?"}
+              >
+                <p className="concierge-filter-prompt-body">
+                  {lang === "sv"
+                    ? `Du har aktiva filter (${activeFilterLabels.join(", ")}). Vill du nollställa dem för att visa all data för ”${pendingFilterResetQuery}”, annars blir svaren begränsade?`
+                    : `You have active filters (${activeFilterLabels.join(", ")}). Reset them to show all data for “${pendingFilterResetQuery}”, otherwise the answers will be limited?`}
+                </p>
+                <div className="concierge-filter-prompt-actions">
+                  <button
+                    type="button"
+                    className="concierge-filter-prompt-btn-primary"
+                    onClick={() => {
+                      const nextQuery = pendingFilterResetQuery;
+                      resetLimitingFilters();
+                      setPendingFilterResetQuery(null);
+                      void askWithQuery(nextQuery, { bypassFilterPrompt: true });
+                    }}
+                  >
+                    {lang === "sv" ? "Nollställ filter & visa alla" : "Reset filters & show all"}
+                  </button>
+                  <button
+                    type="button"
+                    className="concierge-filter-prompt-btn-secondary"
+                    onClick={() => {
+                      const nextQuery = pendingFilterResetQuery;
+                      setPendingFilterResetQuery(null);
+                      void askWithQuery(nextQuery, { bypassFilterPrompt: true });
+                    }}
+                  >
+                    {lang === "sv" ? "Behåll filter" : "Keep current filter"}
+                  </button>
+                </div>
+              </div>
+            ) : asking ? (
+              <ConciergeProgressIndicator
+                queryText=""
+                lang={lang}
+                stepIndex={conciergeProgress.stepIndex}
+                steps={conciergeProgress.steps}
+                onCancel={cancelConciergeRequest}
+              />
+            ) : answer ? (
+              <ConciergeAnswerView
+                answer={answer}
+                response={conciergeResponse ?? undefined}
+                places={places}
+                onSelectPlace={handleSelectPlace}
+                onRefineQuery={handleRefineQuery}
+                onTriggerAction={(action, prefillName) => {
+                  setSuperpowerInitialPlaceName(prefillName);
+                  setSuperpowerMode(action);
+                }}
+                lang={lang}
+                messages={conciergeChatMessages}
+                hidePlaceCards
+                floatingDark
+              />
+            ) : null}
+          </div>
+        ) : null}
+      </aside>
     );
   };
 
@@ -2879,37 +2899,6 @@ function AppContent({
       ) : null}
     </div>
   );
-
-  const renderConciergeStickyBanner = () => {
-    if (!answer) return null;
-    const modeLabel = conciergeResponse
-      ? conciergeModeLabel(conciergeResponse, lang)
-      : lang === "sv"
-        ? "Concierge-svar klart"
-        : "Concierge answer ready";
-    return (
-      <div className="concierge-sticky-banner" role="status">
-        <div className="concierge-sticky-banner-copy">
-          <Sparkle size={14} weight="fill" aria-hidden="true" />
-          <span className="concierge-sticky-banner-mode">{modeLabel}</span>
-        </div>
-        <div className="concierge-sticky-banner-actions">
-          <button type="button" className="concierge-sticky-banner-link" onClick={openConciergeAnswerPanel}>
-            {lang === "sv" ? "Visa svar" : "View answer"}
-          </button>
-          <button
-            type="button"
-            className="concierge-sticky-banner-dismiss"
-            onClick={dismissConciergeAnswer}
-            title={lang === "sv" ? "Stäng svar" : "Dismiss answer"}
-          >
-            <X size={13} weight="bold" />
-            <span>{lang === "sv" ? "Stäng" : "Close"}</span>
-          </button>
-        </div>
-      </div>
-    );
-  };
 
   return (
     <main className={mobileTab === "discover" ? "mobile-tab-discover-active" : ""}>
@@ -3895,13 +3884,6 @@ function AppContent({
           </div>
         </div>
         </div>
-
-        {(answer || asking || pendingFilterResetQuery) ? (
-          <div className={`concierge-sticky-stack${conciergeAnswerCollapsed ? " concierge-answer-panel-collapsed" : ""}`}>
-            {renderConciergeStickyBanner()}
-            {renderConciergeAnswerPanel("desktop")}
-          </div>
-        ) : null}
       </section>
 
       <section className="workspace" id="place-workspace" ref={workspaceRef}>
@@ -4090,7 +4072,6 @@ function AppContent({
 
           {mobileViewMode === "list" ? (
             <div className="mobile-bottom-sheet-body">
-              {renderConciergeAnswerPanel("mobile")}
               {isInitialPlacesLoading ? (
                 <div className="mobile-list-loading-state" role="status" aria-live="polite">
                   <CircleNotch size={30} className="animate-spin" aria-hidden="true" />
@@ -5355,6 +5336,8 @@ function AppContent({
           <span>{lang === "sv" ? "Visa lista" : "Show list"}</span>
         </button>
       ) : null}
+
+      {renderFloatingConciergeDock()}
 
       <MobileAppToolbar
         activeTab={mobileTab}
