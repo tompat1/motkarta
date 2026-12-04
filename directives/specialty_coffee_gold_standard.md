@@ -34,10 +34,11 @@ Whenever an establishment matches any pattern in the reference list above (e.g. 
 - **`kind` / `establishment_type`** MUST be assigned to `"Specialty coffee"`.
 - **`specialtyVerified`** MUST be set to `true`.
 - **Tags** MUST include `"Specialty coffee"`, `"Filter"`, `"Single origin"`, and `"Own roastery"` (if roaster).
-- **CRITICAL**: Never use loose 5-letter substring `johan` for matching, as it causes false positive matches on unrelated places like *Johannesfredsgrillen*. Always match the full brand name `johan & nyström` or `johan och nyström`.
+- **CRITICAL**: Always use **word-boundary matching** — never raw substring `.includes()` matching! Short brand names like `gast` or `café blom` cause false positives on unrelated restaurants/cafés such as *Seafood Gastro*, *Gastropol*, *K-Märkt Hagastaden*, and *Café Blomma* (just as loose `johan` previously false-matched *Johannesfredsgrillen*). Always match whole words/brand names (`gast`, `café blom`, `johan & nyström`).
+- **CRITICAL**: Never auto-promote an existing `Restaurant` or Michelin-listed venue to `"Specialty coffee"`.
 
 ### 2. Negative Restaurant, Grill & Gastropub Override Rule
-Any venue whose name, category, or cuisine contains keywords like `grill`, `grillen`, `gastropub`, `pub`, `bar`, `restaurang`, `restaurant`, `burger`, `pizza`, `kebab`, `sushi`, `steakhouse`, `taverna`, or `sportsbar` (e.g. *Johannesfredsgrillen*, *Emils Gastropub & Restaurang*) MUST be classified as `"Restaurant"` and is strictly prohibited from being categorized as `"Specialty coffee"` or `"Bakery"`.
+Any venue whose name, category, tags, or cuisine contains keywords like `grill`, `grillen`, `gastro`, `gastropub`, `seafood`, `pub`, `bar`, `bistro`, `brasserie`, `trattoria`, `osteria`, `restaurang`, `restaurant`, `burger`, `pizza`, `kebab`, `sushi`, `steakhouse`, `taverna`, `sportsbar`, or `michelin` (e.g. *Seafood Gastro*, *Gastropol*, *Johannesfredsgrillen*, *Emils Gastropub & Restaurang*) MUST be classified as `"Restaurant"` and is strictly prohibited from being categorized as `"Specialty coffee"` or `"Bakery"`.
 
 ### 3. Commercial Chain Purge & Exclusion Rule
 Commercial retail coffee chains and mass-market pod stores are strictly barred from receiving specialty coffee classification or being recommended:

@@ -161,6 +161,13 @@ def norm(s: Any) -> str:
     return re.sub(r"[^a-z0-9åäö]+", "", str(s or "").lower())
 
 
+def matches_brand_pattern(name: Any, pattern: str) -> bool:
+    text = str(name or "").lower().strip()
+    if not text:
+        return False
+    return bool(re.search(rf"(?<![a-z0-9åäö]){re.escape(pattern.lower())}(?![a-z0-9åäö])", text))
+
+
 def apply_specialty_coffee_gold_standard(places_file: Path = PLACES_FILE) -> int:
     with open(places_file, encoding="utf-8") as f:
         payload = json.load(f)
@@ -170,12 +177,16 @@ def apply_specialty_coffee_gold_standard(places_file: Path = PLACES_FILE) -> int
     matched_gold = set()
 
     for g in GOLD_STANDARD_SPECIALTY:
-        patterns = [norm(p) for p in g["match_patterns"]]
+        raw_patterns = g["match_patterns"]
         matched_place = None
 
         for p in places:
-            pn = norm(p.get("name"))
-            if any(pat == pn or (len(pat) >= 5 and pat in pn) for pat in patterns):
+            if p.get("kind") == "Restaurant":
+                continue
+            lower_tags = {str(t).lower() for t in p.get("tags", [])}
+            if any("michelin" in t for t in lower_tags):
+                continue
+            if any(matches_brand_pattern(p.get("name"), pat) for pat in raw_patterns):
                 matched_place = p
                 break
 

@@ -62,9 +62,15 @@ const PRIME_SPECIALTY_PATTERNS = [
 const RESTAURANT_GRILL_KEYWORDS = [
   "grill",
   "grillen",
+  "gastro",
   "gastropub",
+  "seafood",
   "pub",
   "bar",
+  "bistro",
+  "brasserie",
+  "trattoria",
+  "osteria",
   "restaurang",
   "restaurant",
   "burger",
@@ -77,6 +83,17 @@ const RESTAURANT_GRILL_KEYWORDS = [
   "taverna",
   "sportsbar",
 ];
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function matchesWholeWordPhrase(text: string, phrase: string): boolean {
+  const re = new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRegex(phrase)}($|[^\\p{L}\\p{N}])`, "iu");
+  return re.test(text);
+}
+
+const ROASTERY_NAME_PATTERN = /(^|[^\p{L}\p{N}])(roaster|roasters|roastery|rosteri|rosteriet|kafferosteri)($|[^\p{L}\p{N}])/iu;
 
 export function sanitizeAndAugmentPlaces(inputPlaces: PlaceInput[]): PlaceInput[] {
   // 1. Purge commercial chains
@@ -118,8 +135,12 @@ export function sanitizeAndAugmentPlaces(inputPlaces: PlaceInput[]): PlaceInput[
     const cu = (p.cuisine ?? "").toLowerCase();
     const fullText = `${n} ${cu}`;
     const baseTags = Array.isArray(p.tags) ? p.tags : [];
+    const lowerTags = baseTags.map((t) => t.toLowerCase());
 
-    const isGrillOrRestaurant = RESTAURANT_GRILL_KEYWORDS.some((kw) => fullText.includes(kw));
+    const isMichelinOrFineDining = lowerTags.some((t) => t.includes("michelin") || t === "fine dining");
+    const isGrillOrRestaurant =
+      isMichelinOrFineDining ||
+      RESTAURANT_GRILL_KEYWORDS.some((kw) => matchesWholeWordPhrase(fullText, kw));
 
     if (isGrillOrRestaurant) {
       return {
@@ -130,11 +151,14 @@ export function sanitizeAndAugmentPlaces(inputPlaces: PlaceInput[]): PlaceInput[
       };
     }
 
+    // Never auto-promote an existing Restaurant to Specialty coffee
+    if (p.kind === "Restaurant") {
+      return p;
+    }
+
     const isPrime =
-      PRIME_SPECIALTY_PATTERNS.some((spec) => n.includes(spec)) ||
-      n.includes("roaster") ||
-      n.includes("roastery") ||
-      n.includes("rosteri");
+      PRIME_SPECIALTY_PATTERNS.some((spec) => matchesWholeWordPhrase(n, spec)) ||
+      ROASTERY_NAME_PATTERN.test(n);
 
     if (isPrime) {
       return {

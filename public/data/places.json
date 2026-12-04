@@ -175584,18 +175584,14 @@
     {
       "id": 3199726192,
       "name": "Café Blomma",
-      "kind": "Specialty coffee",
+      "kind": "Café",
       "cuisine": "",
       "area": "Västerort",
       "note": "Café from OpenStreetMap.",
       "tags": [
         "Café",
         "Central Stockholm",
-        "Filter",
-        "OpenStreetMap",
-        "Single origin",
-        "Specialty Coffee Sweden Registry",
-        "Specialty coffee"
+        "OpenStreetMap"
       ],
       "is_hidden_gem": true,
       "is_structural_anomaly": false,
@@ -175651,23 +175647,6 @@
       "longitude": 17.9269697,
       "x": 35.39,
       "y": 47.57,
-      "specialty": {
-        "specialtyVerified": true,
-        "ownRoastery": false,
-        "traceableCoffee": true,
-        "filterCoffee": true,
-        "espressoBased": true,
-        "rotatingRoasters": true,
-        "singleOrigin": true,
-        "manualBrewMethods": [
-          "V60",
-          "Batch brew",
-          "Kalita Wave"
-        ],
-        "decafAvailable": true,
-        "beansForSale": true,
-        "verificationSources": 3
-      },
       "address": "Central Stockholm, Stockholm",
       "osmIdentity": "node:1831996628",
       "idNamespace": "public",
