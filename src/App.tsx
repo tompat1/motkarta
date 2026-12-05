@@ -2,7 +2,18 @@
 
 import { firstAvailablePhoto } from "../lib/photo-loading";
 
-import { Fragment, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Fragment,
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { OnboardingModal } from "./components/OnboardingModal";
 import { AdminReviewPanel, isAdminRoutePath, readStoredAdminToken, type AdminSessionStatus } from "./admin/AdminReviewPanel";
 import { ConciergeAnswerView } from "./components/ConciergeAnswerView";
@@ -14,6 +25,14 @@ import { FoodMap } from "./components/FoodMap";
 import { PlaceResultList } from "./components/PlaceResultList";
 import { filterRankedPlacesByBounds, type MapBounds } from "./app/map-bounds";
 import { buildConciergeQuerySuccess, conciergeModeLabel } from "./app/concierge-client";
+import {
+  DEFAULT_CONCIERGE_DOCK_SIZES,
+  isConciergeDockPosition,
+  readConciergeDockSizes,
+  resizeConciergeDockFromKeyboard,
+  resizeConciergeDockFromPointer,
+  type ConciergeDockPosition,
+} from "./app/concierge-dock";
 import {
   getActiveFilterLabels,
   shouldPromptFilterReset,
@@ -125,6 +144,8 @@ import {
   DeviceMobile,
   QrCode,
   ArrowRight,
+  ArrowDown,
+  ArrowLeft,
   ArrowUp,
   Info,
   CurrencyCircleDollar,
@@ -615,6 +636,22 @@ function AppContent({
   };
   const [answer, setAnswer] = useState<string | null>(null);
   const [conciergeAnswerCollapsed, setConciergeAnswerCollapsed] = useState(false);
+  const [conciergeDockPosition, setConciergeDockPosition] = useState<ConciergeDockPosition>(() => {
+    if (typeof window === "undefined") return "bottom";
+    const stored = localStorage.getItem("motkarta_concierge_dock_position");
+    return isConciergeDockPosition(stored) ? stored : "bottom";
+  });
+  const [conciergeDockSizes, setConciergeDockSizes] = useState(() => {
+    if (typeof window === "undefined") return DEFAULT_CONCIERGE_DOCK_SIZES;
+    return readConciergeDockSizes(localStorage.getItem("motkarta_concierge_dock_sizes"));
+  });
+  const conciergeDockResizeSession = useRef<{
+    pointerId: number;
+    position: ConciergeDockPosition;
+    startSize: number;
+    startX: number;
+    startY: number;
+  } | null>(null);
   const [conciergeResponse, setConciergeResponse] = useState<ConciergeResponse | null>(null);
   const [conciergeMainListIds, setConciergeMainListIds] = useState<number[]>([]);
   const [pendingFilterResetQuery, setPendingFilterResetQuery] = useState<string | null>(null);
@@ -624,6 +661,68 @@ function AppContent({
   const [activeConciergeQuery, setActiveConciergeQuery] = useState("");
   const conciergeProgress = useConciergeProgressStep(asking, activeConciergeQuery, lang);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem("motkarta_concierge_dock_position", conciergeDockPosition);
+  }, [conciergeDockPosition]);
+
+  useEffect(() => {
+    localStorage.setItem("motkarta_concierge_dock_sizes", JSON.stringify(conciergeDockSizes));
+  }, [conciergeDockSizes]);
+
+  useEffect(() => () => {
+    document.body.classList.remove("is-resizing-concierge-dock");
+  }, []);
+
+  const updateConciergeDockSize = useCallback((position: ConciergeDockPosition, size: number) => {
+    setConciergeDockSizes((current) => ({ ...current, [position]: size }));
+  }, []);
+
+  const handleConciergeDockResizeStart = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+    if (conciergeAnswerCollapsed || event.button !== 0) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    conciergeDockResizeSession.current = {
+      pointerId: event.pointerId,
+      position: conciergeDockPosition,
+      startSize: conciergeDockSizes[conciergeDockPosition],
+      startX: event.clientX,
+      startY: event.clientY,
+    };
+    document.body.classList.add("is-resizing-concierge-dock");
+  }, [conciergeAnswerCollapsed, conciergeDockPosition, conciergeDockSizes]);
+
+  const handleConciergeDockResizeMove = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+    const session = conciergeDockResizeSession.current;
+    if (!session || session.pointerId !== event.pointerId) return;
+    const size = resizeConciergeDockFromPointer(
+      session.position,
+      session.startSize,
+      event.clientX - session.startX,
+      event.clientY - session.startY,
+      { width: window.innerWidth, height: window.innerHeight },
+    );
+    updateConciergeDockSize(session.position, size);
+  }, [updateConciergeDockSize]);
+
+  const handleConciergeDockResizeEnd = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+    if (conciergeDockResizeSession.current?.pointerId !== event.pointerId) return;
+    conciergeDockResizeSession.current = null;
+    document.body.classList.remove("is-resizing-concierge-dock");
+  }, []);
+
+  const handleConciergeDockResizeKeyDown = useCallback((event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (!event.key.startsWith("Arrow")) return;
+    const nextSize = resizeConciergeDockFromKeyboard(
+      conciergeDockPosition,
+      conciergeDockSizes[conciergeDockPosition],
+      event.key,
+      { width: window.innerWidth, height: window.innerHeight },
+    );
+    if (nextSize === conciergeDockSizes[conciergeDockPosition]) return;
+    event.preventDefault();
+    updateConciergeDockSize(conciergeDockPosition, nextSize);
+  }, [conciergeDockPosition, conciergeDockSizes, updateConciergeDockSize]);
 
   const cancelConciergeRequest = useCallback(() => {
     conciergeRequest.current?.abort();
@@ -2511,6 +2610,15 @@ function AppContent({
         : conciergeResponse
           ? conciergeModeLabel(conciergeResponse, lang)
           : (lang === "sv" ? "Concierge-svar klart" : "Concierge answer ready");
+    const dockSize = conciergeDockSizes[conciergeDockPosition];
+    const dockStyle = conciergeAnswerCollapsed
+      ? undefined
+      : conciergeDockPosition === "bottom"
+        ? ({ "--concierge-dock-height": `${dockSize}px` } as CSSProperties)
+        : ({ "--concierge-dock-width": `${dockSize}px` } as CSSProperties);
+    const resizeLabel = conciergeDockPosition === "bottom"
+      ? (lang === "sv" ? "Ändra Concierge-panelens höjd" : "Resize Concierge panel height")
+      : (lang === "sv" ? "Ändra Concierge-panelens bredd" : "Resize Concierge panel width");
 
     return (
       <aside
@@ -2518,7 +2626,26 @@ function AppContent({
         id="concierge-answer"
         aria-label={lang === "sv" ? "Concierge-session" : "Concierge session"}
         data-testid="concierge-floating-dock"
+        data-dock-position={conciergeDockPosition}
+        style={dockStyle}
       >
+        {!conciergeAnswerCollapsed ? (
+          <div
+            className="concierge-floating-dock-resize-handle"
+            role="separator"
+            tabIndex={0}
+            aria-label={resizeLabel}
+            aria-orientation={conciergeDockPosition === "bottom" ? "horizontal" : "vertical"}
+            aria-valuenow={dockSize}
+            onPointerDown={handleConciergeDockResizeStart}
+            onPointerMove={handleConciergeDockResizeMove}
+            onPointerUp={handleConciergeDockResizeEnd}
+            onPointerCancel={handleConciergeDockResizeEnd}
+            onLostPointerCapture={handleConciergeDockResizeEnd}
+            onKeyDown={handleConciergeDockResizeKeyDown}
+            data-testid="concierge-dock-resize-handle"
+          />
+        ) : null}
         <div className="concierge-floating-dock-header">
           <div className="concierge-floating-dock-meta">
             <span className="concierge-floating-dock-brand">
@@ -2534,6 +2661,30 @@ function AppContent({
                 {displayQuery}
               </span>
             ) : null}
+            <div
+              className="concierge-floating-dock-position-controls"
+              role="group"
+              aria-label={lang === "sv" ? "Placera Concierge-panel" : "Dock Concierge panel"}
+            >
+              {([
+                ["left", ArrowLeft, lang === "sv" ? "Fäst till vänster" : "Dock left"],
+                ["bottom", ArrowDown, lang === "sv" ? "Fäst nedtill" : "Dock bottom"],
+                ["right", ArrowRight, lang === "sv" ? "Fäst till höger" : "Dock right"],
+              ] as const).map(([position, Icon, label]) => (
+                <button
+                  key={position}
+                  type="button"
+                  className="concierge-floating-dock-position-btn"
+                  onClick={() => setConciergeDockPosition(position)}
+                  aria-label={label}
+                  aria-pressed={conciergeDockPosition === position}
+                  title={label}
+                  data-testid={`concierge-dock-${position}`}
+                >
+                  <Icon size={14} weight="bold" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               className="concierge-floating-dock-btn"

@@ -23438,6 +23438,119 @@ button.admin-concourse-pulse-cell:hover:not(.is-next):not(:disabled) {
   overflow: hidden;
 }
 
+.concierge-floating-dock[data-dock-position="bottom"]:not(.is-minimized) {
+  height: min(var(--concierge-dock-height, 420px), calc(100vh - 32px));
+}
+
+.concierge-floating-dock[data-dock-position="left"],
+.concierge-floating-dock[data-dock-position="right"] {
+  bottom: 16px;
+  height: calc(100vh - 106px);
+  left: auto;
+  max-width: calc(100vw - 32px);
+  top: 90px;
+  transform: none;
+  width: min(var(--concierge-dock-width, 420px), calc(100vw - 32px));
+}
+
+.concierge-floating-dock[data-dock-position="left"] {
+  left: 16px;
+  right: auto;
+}
+
+.concierge-floating-dock[data-dock-position="right"] {
+  left: auto;
+  right: 16px;
+}
+
+.concierge-floating-dock[data-dock-position="left"].is-minimized,
+.concierge-floating-dock[data-dock-position="right"].is-minimized {
+  bottom: auto;
+  height: auto;
+  top: 90px;
+}
+
+.concierge-floating-dock-resize-handle {
+  position: absolute;
+  touch-action: none;
+  z-index: 2;
+}
+
+.concierge-floating-dock-resize-handle::after {
+  background: #52525b;
+  border-radius: 999px;
+  content: "";
+  position: absolute;
+  transition: background var(--motion-fast);
+}
+
+.concierge-floating-dock-resize-handle:hover::after,
+.concierge-floating-dock-resize-handle:focus-visible::after {
+  background: var(--color-water);
+}
+
+.concierge-floating-dock-resize-handle:focus-visible {
+  outline: 2px solid var(--color-water);
+  outline-offset: -2px;
+}
+
+.concierge-floating-dock[data-dock-position="bottom"] .concierge-floating-dock-resize-handle {
+  cursor: ns-resize;
+  height: 10px;
+  left: 72px;
+  right: 72px;
+  top: 0;
+}
+
+.concierge-floating-dock[data-dock-position="bottom"] .concierge-floating-dock-resize-handle::after {
+  height: 3px;
+  left: 50%;
+  top: 3px;
+  transform: translateX(-50%);
+  width: 56px;
+}
+
+.concierge-floating-dock[data-dock-position="left"] .concierge-floating-dock-resize-handle,
+.concierge-floating-dock[data-dock-position="right"] .concierge-floating-dock-resize-handle {
+  bottom: 72px;
+  cursor: ew-resize;
+  top: 72px;
+  width: 10px;
+}
+
+.concierge-floating-dock[data-dock-position="left"] .concierge-floating-dock-resize-handle {
+  right: 0;
+}
+
+.concierge-floating-dock[data-dock-position="right"] .concierge-floating-dock-resize-handle {
+  left: 0;
+}
+
+.concierge-floating-dock[data-dock-position="left"] .concierge-floating-dock-resize-handle::after,
+.concierge-floating-dock[data-dock-position="right"] .concierge-floating-dock-resize-handle::after {
+  height: 56px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+}
+
+.concierge-floating-dock[data-dock-position="left"] .concierge-floating-dock-resize-handle::after {
+  right: 3px;
+}
+
+.concierge-floating-dock[data-dock-position="right"] .concierge-floating-dock-resize-handle::after {
+  left: 3px;
+}
+
+body.is-resizing-concierge-dock {
+  cursor: ew-resize;
+  user-select: none;
+}
+
+body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position="bottom"]) {
+  cursor: ns-resize;
+}
+
 .concierge-floating-dock-header {
   align-items: center;
   background: #18181b;
@@ -23483,6 +23596,7 @@ button.admin-concourse-pulse-cell:hover:not(.is-next):not(:disabled) {
 .concierge-floating-dock-controls {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-left: auto;
   max-width: 100%;
@@ -23518,6 +23632,50 @@ button.admin-concourse-pulse-cell:hover:not(.is-next):not(:disabled) {
   transition: background var(--motion-fast), border-color var(--motion-fast);
 }
 
+.concierge-floating-dock-position-controls {
+  align-items: center;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.concierge-floating-dock-position-btn {
+  align-items: center;
+  background: #27272a;
+  border: 0;
+  border-right: 1px solid #3f3f46;
+  color: #a1a1aa;
+  cursor: pointer;
+  display: inline-flex;
+  height: 30px;
+  justify-content: center;
+  padding: 0;
+  transition: background var(--motion-fast), color var(--motion-fast);
+  width: 32px;
+}
+
+.concierge-floating-dock-position-btn:last-child {
+  border-right: 0;
+}
+
+.concierge-floating-dock-position-btn:hover {
+  background: #3f3f46;
+  color: #ffffff;
+}
+
+.concierge-floating-dock-position-btn[aria-pressed="true"] {
+  background: var(--color-water);
+  color: #ffffff;
+}
+
+.concierge-floating-dock-position-btn:focus-visible,
+.concierge-floating-dock-btn:focus-visible,
+.concierge-floating-dock-close:focus-visible {
+  outline: 2px solid var(--color-water);
+  outline-offset: 2px;
+}
+
 .concierge-floating-dock-btn:hover,
 .concierge-floating-dock-close:hover {
   background: #3f3f46;
@@ -23525,9 +23683,27 @@ button.admin-concourse-pulse-cell:hover:not(.is-next):not(:disabled) {
 }
 
 .concierge-floating-dock-body {
-  max-height: min(44vh, 360px);
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 12px 16px 14px;
+}
+
+.concierge-floating-dock[data-dock-position="left"] .concierge-floating-dock-header,
+.concierge-floating-dock[data-dock-position="right"] .concierge-floating-dock-header {
+  align-items: flex-start;
+}
+
+.concierge-floating-dock[data-dock-position="left"] .concierge-floating-dock-controls,
+.concierge-floating-dock[data-dock-position="right"] .concierge-floating-dock-controls {
+  margin-left: 0;
+  width: 100%;
+}
+
+.concierge-floating-dock[data-dock-position="left"] .concierge-floating-dock-query,
+.concierge-floating-dock[data-dock-position="right"] .concierge-floating-dock-query {
+  flex: 1 1 160px;
+  max-width: none;
 }
 
 .concierge-floating-dock-body .concierge-progress-card {
@@ -23641,16 +23817,69 @@ button.admin-concourse-pulse-cell:hover:not(.is-next):not(:disabled) {
   font-size: 12px;
 }
 
-.concierge-results-floating-dark .concierge-feedback-actions .feedback-btn {
-  background: #1f1f23;
+.concierge-results-floating-dark .concierge-feedback-actions {
+  align-items: center;
   border: 1px solid #3f3f46;
-  border-radius: 6px;
+  border-radius: 8px;
+  display: inline-flex;
+  gap: 0;
+  overflow: hidden;
+}
+
+.concierge-results-floating-dark .concierge-feedback-actions .feedback-btn {
+  align-items: center;
+  background: #1f1f23;
+  border: 0;
+  border-right: 1px solid #3f3f46;
+  border-radius: 0;
   color: #f4f4f5;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 650;
+  gap: 6px;
+  justify-content: center;
+  line-height: 1;
+  min-height: 34px;
+  min-width: 66px;
+  padding: 7px 11px;
+  transition: background var(--motion-fast), color var(--motion-fast);
+}
+
+.concierge-results-floating-dark .concierge-feedback-actions .feedback-btn:last-child {
+  border-right: 0;
+}
+
+.concierge-results-floating-dark .concierge-feedback-actions .feedback-btn svg {
+  display: block;
+  flex: 0 0 auto;
 }
 
 .concierge-results-floating-dark .concierge-feedback-actions .feedback-btn:hover {
-  border-color: #71717a;
-  background: #27272a;
+  background: #323238;
+}
+
+.concierge-results-floating-dark .concierge-feedback-actions .feedback-btn:focus-visible {
+  outline: 2px solid var(--color-water);
+  outline-offset: -3px;
+}
+
+.concierge-results-floating-dark .concierge-feedback-actions .feedback-btn.active-up {
+  background: var(--color-water);
+  color: #ffffff;
+}
+
+.concierge-results-floating-dark .concierge-feedback-actions .feedback-btn.active-down {
+  background: var(--color-signal);
+  color: var(--color-ink);
+}
+
+.concierge-results-floating-dark .concierge-feedback-thanks {
+  color: #d4d4d8;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .concierge-results-floating-dark .concierge-follow-up-box {
@@ -23772,6 +24001,24 @@ button.admin-concourse-pulse-cell:hover:not(.is-next):not(:disabled) {
     width: auto;
   }
 
+  .concierge-floating-dock[data-dock-position="bottom"],
+  .concierge-floating-dock[data-dock-position="left"],
+  .concierge-floating-dock[data-dock-position="right"] {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    height: auto;
+    left: 10px;
+    max-width: none;
+    right: 10px;
+    top: auto;
+    transform: none;
+    width: auto;
+  }
+
+  .concierge-floating-dock-position-controls,
+  .concierge-floating-dock-resize-handle {
+    display: none;
+  }
+
   .concierge-floating-dock-query {
     max-width: 140px;
   }
@@ -23779,5 +24026,22 @@ button.admin-concourse-pulse-cell:hover:not(.is-next):not(:disabled) {
   .concierge-floating-dock-body {
     max-height: 40vh;
     padding: 10px 12px 12px;
+  }
+
+  .concierge-results-floating-dark .concierge-feedback-actions .feedback-btn {
+    min-height: 44px;
+    min-width: 74px;
+  }
+}
+
+@media (pointer: coarse) {
+  .concierge-floating-dock-position-btn,
+  .concierge-floating-dock-btn,
+  .concierge-floating-dock-close {
+    min-height: 44px;
+  }
+
+  .concierge-floating-dock-position-btn {
+    width: 44px;
   }
 }
