@@ -1,6 +1,7 @@
 import type { ConciergePlace, Coordinates } from './contracts.ts';
 import { includesPhrase, normalize } from './facts.ts';
 import { coordinates, distanceKm } from './gates.ts';
+import slTransitData from '../../data/stockholm-transit-stations.json' with { type: 'json' };
 
 export interface GeoLandmark {
   name: string;
@@ -23,7 +24,7 @@ export interface GeoAnchor {
 
 export const STOCKHOLM_CENTER: Coordinates = { latitude: 59.3326, longitude: 18.0649 };
 
-export const STOCKHOLM_LANDMARKS: readonly GeoLandmark[] = [
+export const CURATED_STOCKHOLM_LANDMARKS: readonly GeoLandmark[] = [
   // Major stations & transit hubs
   { name: 'T-Centralen', latitude: 59.3310, longitude: 18.0604, aliases: ['t-centralen', 't centralen', 'tcentralen', 'centralen', 'stockholm central', 'stockholms central', 'centralstationen', 'central station', 'arlanda express'] },
   { name: 'Slussen', latitude: 59.3204, longitude: 18.0719, aliases: ['slussen'] },
@@ -91,6 +92,67 @@ export const STOCKHOLM_LANDMARKS: readonly GeoLandmark[] = [
   { name: 'Hornsgatan', latitude: 59.3177, longitude: 18.0561, aliases: ['hornsgatan'] },
   { name: 'Odengatan', latitude: 59.3426, longitude: 18.0558, aliases: ['odengatan'] },
 ];
+
+// Merge all official SL Tunnelbana, Pendeltåg, and local rail stations into STOCKHOLM_LANDMARKS
+// without overriding curated landmark entries or introducing overly generic short aliases.
+const AMBIGUOUS_STATION_NAMES = new Set(['universitetet', 'stadion', 'park', 'torg', 'centrum', 'norra', 'sodra', 'vastra', 'ostra', 'hamn']);
+
+function buildMergedStockholmLandmarks(): GeoLandmark[] {
+  const merged: GeoLandmark[] = CURATED_STOCKHOLM_LANDMARKS.map((l) => ({ ...l, aliases: [...l.aliases] }));
+  const byNormName = new Map<string, GeoLandmark>();
+  const allAliases = new Set<string>();
+  for (const l of merged) {
+    byNormName.set(normalize(l.name), l);
+    for (const a of l.aliases) allAliases.add(normalize(a));
+  }
+
+  for (const st of slTransitData.stations) {
+    const rawName = st.name.trim();
+    const norm = normalize(rawName);
+    if (!norm || norm.length < 4) continue;
+    const baseAliases = [rawName.toLowerCase(), norm];
+    if (st.modes.includes('tunnelbana')) {
+      baseAliases.push(`t-bana ${norm}`, `tbana ${norm}`, `tunnelbana ${norm}`);
+    }
+    if (st.modes.includes('pendeltag')) {
+      baseAliases.push(`${norm} pendeltag`, `${norm} pendeltåg`, `pendeltag ${norm}`, `pendeltåg ${norm}`, `${norm} station`);
+    }
+    if (st.modes.includes('lokalbana')) {
+      baseAliases.push(`${norm} station`);
+    }
+
+    const existing = byNormName.get(norm) ?? merged.find((m) => m.aliases.some((a) => normalize(a) === norm));
+    if (existing) {
+      for (const alias of baseAliases) {
+        const na = normalize(alias);
+        if (na && !allAliases.has(na)) {
+          existing.aliases.push(alias);
+          allAliases.add(na);
+        }
+      }
+      continue;
+    }
+
+    if (AMBIGUOUS_STATION_NAMES.has(norm)) continue;
+    const uniqueAliases = Array.from(new Set(baseAliases.filter((a) => {
+      const na = normalize(a);
+      return Boolean(na) && !allAliases.has(na);
+    })));
+    if (!uniqueAliases.length) continue;
+    for (const a of uniqueAliases) allAliases.add(normalize(a));
+    const entry: GeoLandmark = {
+      name: rawName,
+      latitude: st.latitude,
+      longitude: st.longitude,
+      aliases: uniqueAliases,
+    };
+    merged.push(entry);
+    byNormName.set(norm, entry);
+  }
+  return merged;
+}
+
+export const STOCKHOLM_LANDMARKS: readonly GeoLandmark[] = buildMergedStockholmLandmarks();
 
 // Key Stockholm shoreline polylines (lat, lon) for coordinate-based waterfront / sjöutsikt matching.
 const STOCKHOLM_SHORELINE_SEGMENTS: ReadonlyArray<readonly [[number, number], [number, number]]> = [

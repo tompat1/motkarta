@@ -169,6 +169,9 @@ export function enrichD1PlaceFromStatic<T extends Record<string, any>>(d1Place: 
   if (d1Place.is_hidden_gem === undefined && staticPlace.is_hidden_gem !== undefined) {
     (d1Place as any).is_hidden_gem = staticPlace.is_hidden_gem;
   }
+  if ((!Array.isArray(d1Place.nearestTransit) || d1Place.nearestTransit.length === 0) && Array.isArray(staticPlace.nearestTransit) && staticPlace.nearestTransit.length > 0) {
+    (d1Place as any).nearestTransit = staticPlace.nearestTransit;
+  }
   if (d1Place.validationLabel === undefined && staticPlace.validationLabel !== undefined) {
     (d1Place as any).validationLabel = staticPlace.validationLabel;
   }

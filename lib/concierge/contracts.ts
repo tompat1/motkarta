@@ -20,6 +20,11 @@ export type SourceFact = {
   verification: 'listed' | 'verified'; verifiedAt?: string;
 };
 export type EvidenceSource = { id: string; name: string; type: string; url?: string; capturedAt?: string; summary?: string };
+export type NearestTransitStation = {
+  name: string;
+  modes: string[];
+  distanceM: number;
+};
 export type ConciergePlace = PlaceInput & {
   sourceUrl?: string; chainStatus?: 'independent' | 'chain' | 'unknown';
   sourceFacts?: SourceFact[]; evidenceSources?: EvidenceSource[];
@@ -29,6 +34,7 @@ export type ConciergePlace = PlaceInput & {
   priceSEK?: string;
   lastVerified?: string;
   verifiedAt?: string;
+  nearestTransit?: NearestTransitStation[];
   vectorId?: number;
   vectorSourcePlace?: ConciergePlace;
 };

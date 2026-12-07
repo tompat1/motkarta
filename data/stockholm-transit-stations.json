@@ -1,0 +1,2903 @@
+{
+  "version": "sl-transit-stations-v1",
+  "source": "Storstockholms Lokaltrafik (SL) Transport API",
+  "syncedAt": "2026-12-07T15:54:41Z",
+  "count": 318,
+  "byMode": {
+    "tunnelbana": 143,
+    "pendeltag": 72,
+    "lokalbana": 131
+  },
+  "stations": [
+    {
+      "id": 9110,
+      "name": "Abrahamsberg",
+      "latitude": 59.336866,
+      "longitude": 17.952753,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9248,
+      "name": "Aga",
+      "latitude": 59.346865,
+      "longitude": 18.154578,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9300,
+      "name": "Akalla",
+      "latitude": 59.415461,
+      "longitude": 17.913278,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9282,
+      "name": "Alby",
+      "latitude": 59.239188,
+      "longitude": 17.846606,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 7364,
+      "name": "Alby centrum",
+      "latitude": 59.238455,
+      "longitude": 17.84644,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9128,
+      "name": "Alléparken",
+      "latitude": 59.328895,
+      "longitude": 17.973231,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9683,
+      "name": "Altorp",
+      "latitude": 59.409319,
+      "longitude": 18.072447,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9112,
+      "name": "Alvik",
+      "latitude": 59.332938,
+      "longitude": 17.980624,
+      "modes": [
+        "tunnelbana",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9812,
+      "name": "Alviks strand",
+      "latitude": 59.328901,
+      "longitude": 17.982018,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9312,
+      "name": "Arenastaden",
+      "latitude": 59.364685,
+      "longitude": 18.009966,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9511,
+      "name": "Arlanda central",
+      "latitude": 59.650884,
+      "longitude": 17.931362,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 7981,
+      "name": "Arninge",
+      "latitude": 59.458628,
+      "longitude": 18.140942,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 7982,
+      "name": "Arninge station",
+      "latitude": 59.459071,
+      "longitude": 18.139582,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9293,
+      "name": "Aspudden",
+      "latitude": 59.305691,
+      "longitude": 18.002187,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9291,
+      "name": "Axelsberg",
+      "latitude": 59.304032,
+      "longitude": 17.977409,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9141,
+      "name": "Bagarmossen",
+      "latitude": 59.276596,
+      "longitude": 18.133505,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9251,
+      "name": "Baggeby station",
+      "latitude": 59.357113,
+      "longitude": 18.132931,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9163,
+      "name": "Bandhagen",
+      "latitude": 59.270558,
+      "longitude": 18.048272,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9703,
+      "name": "Barkarby",
+      "latitude": 59.404429,
+      "longitude": 17.865944,
+      "modes": [
+        "tunnelbana",
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 5809,
+      "name": "Barkarby station",
+      "latitude": 59.404077,
+      "longitude": 17.866374,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9308,
+      "name": "Barkarbystaden",
+      "latitude": 59.41421,
+      "longitude": 17.877574,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1409,
+      "name": "Bellmansro",
+      "latitude": 59.324043,
+      "longitude": 18.11099,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9202,
+      "name": "Bergshamra",
+      "latitude": 59.380112,
+      "longitude": 18.038325,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 3432,
+      "name": "Bergshamra centrum",
+      "latitude": 59.381845,
+      "longitude": 18.036749,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 3430,
+      "name": "Bergshamra södra",
+      "latitude": 59.379245,
+      "longitude": 18.03913,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9143,
+      "name": "Björkhagen",
+      "latitude": 59.291355,
+      "longitude": 18.116082,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1315,
+      "name": "Björns trädgård",
+      "latitude": 59.315191,
+      "longitude": 18.072912,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9105,
+      "name": "Blackeberg",
+      "latitude": 59.349561,
+      "longitude": 17.88477,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9187,
+      "name": "Blåsut",
+      "latitude": 59.289532,
+      "longitude": 18.091048,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9250,
+      "name": "Bodal",
+      "latitude": 59.352995,
+      "longitude": 18.138224,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9289,
+      "name": "Bredäng",
+      "latitude": 59.294738,
+      "longitude": 17.933386,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9243,
+      "name": "Brevik",
+      "latitude": 59.348298,
+      "longitude": 18.203612,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9711,
+      "name": "Bro",
+      "latitude": 59.511623,
+      "longitude": 17.636309,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 3601,
+      "name": "Bromma Blocks",
+      "latitude": 59.353899,
+      "longitude": 17.956756,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 3600,
+      "name": "Bromma flygplats",
+      "latitude": 59.355498,
+      "longitude": 17.946361,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9109,
+      "name": "Brommaplan",
+      "latitude": 59.338296,
+      "longitude": 17.937867,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9636,
+      "name": "Bråvallavägen",
+      "latitude": 59.405262,
+      "longitude": 18.059864,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9627,
+      "name": "Bällsta",
+      "latitude": 59.522917,
+      "longitude": 18.071672,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 3680,
+      "name": "Bällsta bro",
+      "latitude": 59.360592,
+      "longitude": 17.962649,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9710,
+      "name": "Bålsta",
+      "latitude": 59.568747,
+      "longitude": 17.531592,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 1002,
+      "name": "Centralen",
+      "latitude": 59.331136,
+      "longitude": 18.057658,
+      "modes": [
+        "tunnelbana",
+        "pendeltag",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9002,
+      "name": "Cityterminalen",
+      "latitude": 59.33078,
+      "longitude": 18.058496,
+      "modes": [
+        "tunnelbana",
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9201,
+      "name": "Danderyds sjukhus",
+      "latitude": 59.39006,
+      "longitude": 18.042606,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1100,
+      "name": "Djurgårdsbron",
+      "latitude": 59.332045,
+      "longitude": 18.092587,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1403,
+      "name": "Djurgårdsskolan",
+      "latitude": 59.323234,
+      "longitude": 18.104927,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9635,
+      "name": "Djursholms Ekeby",
+      "latitude": 59.409963,
+      "longitude": 18.057552,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9637,
+      "name": "Djursholms Ösby",
+      "latitude": 59.398156,
+      "longitude": 18.057984,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9324,
+      "name": "Duvbo",
+      "latitude": 59.367802,
+      "longitude": 17.965192,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9621,
+      "name": "Ekskogen",
+      "latitude": 59.638929,
+      "longitude": 18.228591,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9634,
+      "name": "Enebyberg",
+      "latitude": 59.425813,
+      "longitude": 18.051428,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9167,
+      "name": "Enskede gård",
+      "latitude": 59.289635,
+      "longitude": 18.070362,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9631,
+      "name": "Ensta",
+      "latitude": 59.449851,
+      "longitude": 18.066394,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9441,
+      "name": "Erstaviksbadet",
+      "latitude": 59.273045,
+      "longitude": 18.284537,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9181,
+      "name": "Farsta",
+      "latitude": 59.243634,
+      "longitude": 18.093762,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9180,
+      "name": "Farsta strand",
+      "latitude": 59.236061,
+      "longitude": 18.101237,
+      "modes": [
+        "tunnelbana",
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 1565,
+      "name": "Finn Malmgrens plan",
+      "latitude": 59.295408,
+      "longitude": 18.103224,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9424,
+      "name": "Fisksätra",
+      "latitude": 59.293923,
+      "longitude": 18.2547,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9283,
+      "name": "Fittja",
+      "latitude": 59.247955,
+      "longitude": 17.861242,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9526,
+      "name": "Flemingsberg",
+      "latitude": 59.21924,
+      "longitude": 17.947987,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 7006,
+      "name": "Flemingsbergs station",
+      "latitude": 59.21924,
+      "longitude": 17.947987,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9115,
+      "name": "Fridhemsplan",
+      "latitude": 59.332129,
+      "longitude": 18.02913,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9260,
+      "name": "Fruängen",
+      "latitude": 59.285598,
+      "longitude": 17.965458,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9622,
+      "name": "Frösunda",
+      "latitude": 59.624106,
+      "longitude": 18.17019,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9668,
+      "name": "Galoppfältet",
+      "latitude": 59.446655,
+      "longitude": 18.084432,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9193,
+      "name": "Gamla stan",
+      "latitude": 59.323015,
+      "longitude": 18.06819,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9168,
+      "name": "Globen",
+      "latitude": 59.293667,
+      "longitude": 18.076037,
+      "modes": [
+        "tunnelbana",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9540,
+      "name": "Gnesta",
+      "latitude": 59.04825,
+      "longitude": 17.313665,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 1605,
+      "name": "Gröndal",
+      "latitude": 59.315934,
+      "longitude": 18.01116,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9721,
+      "name": "Gröndalsviken",
+      "latitude": 58.898764,
+      "longitude": 17.932322,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9183,
+      "name": "Gubbängen",
+      "latitude": 59.261958,
+      "longitude": 18.082784,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 7956,
+      "name": "Gubbängen T-stn",
+      "latitude": 59.263673,
+      "longitude": 18.08225,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1872,
+      "name": "Gubbängens centrum",
+      "latitude": 59.262351,
+      "longitude": 18.083389,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9189,
+      "name": "Gullmarsplan",
+      "latitude": 59.298422,
+      "longitude": 18.080936,
+      "modes": [
+        "tunnelbana",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9221,
+      "name": "Gärdet",
+      "latitude": 59.348084,
+      "longitude": 18.102281,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9240,
+      "name": "Gåshaga",
+      "latitude": 59.357065,
+      "longitude": 18.229224,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 955,
+      "name": "Gåshaga brygga",
+      "latitude": 59.35701,
+      "longitude": 18.234602,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9311,
+      "name": "Hagalund",
+      "latitude": 59.355701,
+      "longitude": 18.012665,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9310,
+      "name": "Hagastaden",
+      "latitude": 59.344405,
+      "longitude": 18.022512,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9160,
+      "name": "Hagsätra",
+      "latitude": 59.261607,
+      "longitude": 18.016659,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9303,
+      "name": "Hallonbergen",
+      "latitude": 59.375567,
+      "longitude": 17.97019,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9281,
+      "name": "Hallunda",
+      "latitude": 59.243282,
+      "longitude": 17.825941,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 7380,
+      "name": "Hallunda centrum",
+      "latitude": 59.244061,
+      "longitude": 17.8249,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 7385,
+      "name": "Hallunda T-station",
+      "latitude": 59.242512,
+      "longitude": 17.826982,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9144,
+      "name": "Hammarbyhöjden",
+      "latitude": 59.294713,
+      "longitude": 18.107022,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1031,
+      "name": "Handelshögskolan",
+      "latitude": 59.341932,
+      "longitude": 18.057529,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9730,
+      "name": "Handen",
+      "latitude": 59.167555,
+      "longitude": 18.136689,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 8280,
+      "name": "Handens station",
+      "latitude": 59.167399,
+      "longitude": 18.137133,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9507,
+      "name": "Helenelund",
+      "latitude": 59.409462,
+      "longitude": 17.96226,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9725,
+      "name": "Hemfosa",
+      "latitude": 59.068058,
+      "longitude": 17.977049,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9432,
+      "name": "Henriksdal",
+      "latitude": 59.311541,
+      "longitude": 18.107527,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9320,
+      "name": "Hjulsta",
+      "latitude": 59.395826,
+      "longitude": 17.885631,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9295,
+      "name": "Hornstull",
+      "latitude": 59.315537,
+      "longitude": 18.03423,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9527,
+      "name": "Huddinge",
+      "latitude": 59.236437,
+      "longitude": 17.978788,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9301,
+      "name": "Husby",
+      "latitude": 59.410685,
+      "longitude": 17.927055,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9327,
+      "name": "Huvudsta",
+      "latitude": 59.34965,
+      "longitude": 17.98542,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 3490,
+      "name": "Huvudsta centrum",
+      "latitude": 59.34965,
+      "longitude": 17.98542,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9666,
+      "name": "Hägernäs",
+      "latitude": 59.450687,
+      "longitude": 18.125371,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9262,
+      "name": "Hägerstensåsen",
+      "latitude": 59.294464,
+      "longitude": 17.977185,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9505,
+      "name": "Häggvik",
+      "latitude": 59.444569,
+      "longitude": 17.933408,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 7005,
+      "name": "Hälsovägen",
+      "latitude": 59.21924,
+      "longitude": 17.947987,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9101,
+      "name": "Hässelby gård",
+      "latitude": 59.366484,
+      "longitude": 17.84341,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9100,
+      "name": "Hässelby strand",
+      "latitude": 59.360871,
+      "longitude": 17.831395,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9244,
+      "name": "Högberga",
+      "latitude": 59.343084,
+      "longitude": 18.194595,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9162,
+      "name": "Högdalen",
+      "latitude": 59.263119,
+      "longitude": 18.041171,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9123,
+      "name": "Höglandstorget",
+      "latitude": 59.32349,
+      "longitude": 17.941051,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9182,
+      "name": "Hökarängen",
+      "latitude": 59.258429,
+      "longitude": 18.082777,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9179,
+      "name": "Hökarängen T",
+      "latitude": 59.258429,
+      "longitude": 18.082777,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9119,
+      "name": "Hötorget",
+      "latitude": 59.335527,
+      "longitude": 18.063872,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9423,
+      "name": "Igelboda",
+      "latitude": 59.287619,
+      "longitude": 18.280348,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9106,
+      "name": "Islandstorget",
+      "latitude": 59.346415,
+      "longitude": 17.89335,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9702,
+      "name": "Jakobsberg",
+      "latitude": 59.423757,
+      "longitude": 17.832807,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 5873,
+      "name": "Jakobsbergs centrum",
+      "latitude": 59.424168,
+      "longitude": 17.833466,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9102,
+      "name": "Johannelund",
+      "latitude": 59.36767,
+      "longitude": 17.855373,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 3611,
+      "name": "Johannesfred",
+      "latitude": 59.344967,
+      "longitude": 17.970036,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9729,
+      "name": "Jordbro",
+      "latitude": 59.141446,
+      "longitude": 18.125843,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9542,
+      "name": "Järna",
+      "latitude": 59.093013,
+      "longitude": 17.567664,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9701,
+      "name": "Kallhäll",
+      "latitude": 59.45364,
+      "longitude": 17.805954,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 1023,
+      "name": "Karl XII:s torg",
+      "latitude": 59.329665,
+      "longitude": 18.073159,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9222,
+      "name": "Karlaplan",
+      "latitude": 59.339067,
+      "longitude": 18.092092,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1109,
+      "name": "Karlavägen",
+      "latitude": 59.339281,
+      "longitude": 18.081436,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 3685,
+      "name": "Karlsbodavägen",
+      "latitude": 59.356409,
+      "longitude": 17.96125,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1230,
+      "name": "Kellgrensgatan",
+      "latitude": 59.3365,
+      "longitude": 18.018184,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9302,
+      "name": "Kista",
+      "latitude": 59.403472,
+      "longitude": 17.942595,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9127,
+      "name": "Klövervägen",
+      "latitude": 59.324987,
+      "longitude": 17.973878,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 6091,
+      "name": "Knivsta",
+      "latitude": 59.726426,
+      "longitude": 17.787033,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 6092,
+      "name": "Knivsta station",
+      "latitude": 59.725894,
+      "longitude": 17.786859,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9245,
+      "name": "Kottla",
+      "latitude": 59.344485,
+      "longitude": 18.179854,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9628,
+      "name": "Kragstalund",
+      "latitude": 59.510418,
+      "longitude": 18.078343,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9727,
+      "name": "Krigslida",
+      "latitude": 59.109166,
+      "longitude": 18.065896,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9113,
+      "name": "Kristineberg",
+      "latitude": 59.332703,
+      "longitude": 18.005899,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1019,
+      "name": "Kungsgatan / Sveavägen",
+      "latitude": 59.335527,
+      "longitude": 18.063872,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1016,
+      "name": "Kungsträdgården",
+      "latitude": 59.332693,
+      "longitude": 18.070943,
+      "modes": [
+        "tunnelbana",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9700,
+      "name": "Kungsängens station",
+      "latitude": 59.477587,
+      "longitude": 17.750593,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9242,
+      "name": "Käppala",
+      "latitude": 59.352776,
+      "longitude": 18.217874,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9142,
+      "name": "Kärrtorp",
+      "latitude": 59.283728,
+      "longitude": 18.11574,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9620,
+      "name": "Kårsta",
+      "latitude": 59.656938,
+      "longitude": 18.266961,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9682,
+      "name": "Lahäll",
+      "latitude": 59.423021,
+      "longitude": 18.076094,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9249,
+      "name": "Larsberg",
+      "latitude": 59.350279,
+      "longitude": 18.144491,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9294,
+      "name": "Liljeholmen",
+      "latitude": 59.310669,
+      "longitude": 18.024814,
+      "modes": [
+        "tunnelbana",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1406,
+      "name": "Liljevalchs/Gröna Lund",
+      "latitude": 59.32524,
+      "longitude": 18.097137,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9428,
+      "name": "Lillängen",
+      "latitude": 59.305217,
+      "longitude": 18.160942,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1503,
+      "name": "Linde",
+      "latitude": 59.293748,
+      "longitude": 18.063666,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9623,
+      "name": "Lindholmen",
+      "latitude": 59.584397,
+      "longitude": 18.108439,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1552,
+      "name": "Luma",
+      "latitude": 59.304158,
+      "longitude": 18.095895,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 3557,
+      "name": "Mall of Scandinavia",
+      "latitude": 59.369398,
+      "longitude": 18.003976,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9297,
+      "name": "Mariatorget",
+      "latitude": 59.317014,
+      "longitude": 18.062117,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 2230,
+      "name": "Marknadsvägen",
+      "latitude": 59.44494,
+      "longitude": 18.075641,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9284,
+      "name": "Masmo",
+      "latitude": 59.24973,
+      "longitude": 17.878968,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9191,
+      "name": "Medborgarplatsen",
+      "latitude": 59.31429,
+      "longitude": 18.07343,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9264,
+      "name": "Midsommarkransen",
+      "latitude": 59.301871,
+      "longitude": 18.011984,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9624,
+      "name": "Molnby",
+      "latitude": 59.557211,
+      "longitude": 18.084962,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1123,
+      "name": "Musikhögskolan",
+      "latitude": 59.342993,
+      "longitude": 18.081773,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9290,
+      "name": "Mälarhöjden",
+      "latitude": 59.30128,
+      "longitude": 17.95655,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1345,
+      "name": "Mälartorget",
+      "latitude": 59.323015,
+      "longitude": 18.06819,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9500,
+      "name": "Märsta",
+      "latitude": 59.628919,
+      "longitude": 17.860956,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 1555,
+      "name": "Mårtensdal",
+      "latitude": 59.302681,
+      "longitude": 18.087999,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9541,
+      "name": "Mölnbo",
+      "latitude": 59.047494,
+      "longitude": 17.418291,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9638,
+      "name": "Mörby",
+      "latitude": 59.392251,
+      "longitude": 18.046817,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9200,
+      "name": "Mörby centrum",
+      "latitude": 59.398376,
+      "longitude": 18.036269,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9430,
+      "name": "Nacka",
+      "latitude": 59.306806,
+      "longitude": 18.130441,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9422,
+      "name": "Neglinge",
+      "latitude": 59.287888,
+      "longitude": 18.291672,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9120,
+      "name": "Nockeby",
+      "latitude": 59.329661,
+      "longitude": 17.916678,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9121,
+      "name": "Nockeby torg",
+      "latitude": 59.329136,
+      "longitude": 17.928032,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1408,
+      "name": "Nordiska museet/Vasamuseet",
+      "latitude": 59.329282,
+      "longitude": 18.095494,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 3614,
+      "name": "Norra Ulvsunda",
+      "latitude": 59.350915,
+      "longitude": 17.961767,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1015,
+      "name": "Norrmalmstorg",
+      "latitude": 59.333224,
+      "longitude": 18.072929,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9504,
+      "name": "Norrviken",
+      "latitude": 59.458121,
+      "longitude": 17.92387,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9280,
+      "name": "Norsborg",
+      "latitude": 59.244094,
+      "longitude": 17.814087,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1125,
+      "name": "Nybrogatan",
+      "latitude": 59.339281,
+      "longitude": 18.081436,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1105,
+      "name": "Nybroplan",
+      "latitude": 59.332779,
+      "longitude": 18.076801,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9722,
+      "name": "Nynäsgård",
+      "latitude": 58.913458,
+      "longitude": 17.942513,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9720,
+      "name": "Nynäshamn",
+      "latitude": 58.901187,
+      "longitude": 17.950398,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9304,
+      "name": "Näckrosen",
+      "latitude": 59.366443,
+      "longitude": 17.983753,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9681,
+      "name": "Näsby allé",
+      "latitude": 59.42698,
+      "longitude": 18.087022,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 2204,
+      "name": "Näsby slott",
+      "latitude": 59.42698,
+      "longitude": 18.087022,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9680,
+      "name": "Näsbypark",
+      "latitude": 59.4307,
+      "longitude": 18.095574,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1082,
+      "name": "Odengatan/Valhallavägen",
+      "latitude": 59.346618,
+      "longitude": 18.065892,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9117,
+      "name": "Odenplan",
+      "latitude": 59.342903,
+      "longitude": 18.049102,
+      "modes": [
+        "tunnelbana",
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9122,
+      "name": "Olovslund",
+      "latitude": 59.328655,
+      "longitude": 17.936033,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9625,
+      "name": "Ormsta",
+      "latitude": 59.546716,
+      "longitude": 18.079284,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9421,
+      "name": "Ringvägen",
+      "latitude": 59.283127,
+      "longitude": 18.30161,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9322,
+      "name": "Rinkeby",
+      "latitude": 59.389036,
+      "longitude": 17.922041,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 3783,
+      "name": "Rinkeby centrum",
+      "latitude": 59.389036,
+      "longitude": 17.922041,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9323,
+      "name": "Rissne",
+      "latitude": 59.376035,
+      "longitude": 17.941273,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9220,
+      "name": "Ropsten",
+      "latitude": 59.358005,
+      "longitude": 18.103426,
+      "modes": [
+        "tunnelbana",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9501,
+      "name": "Rosersberg",
+      "latitude": 59.583202,
+      "longitude": 17.880085,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9633,
+      "name": "Roslags Näsby",
+      "latitude": 59.435718,
+      "longitude": 18.057448,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9503,
+      "name": "Rotebro",
+      "latitude": 59.47649,
+      "longitude": 17.914007,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9665,
+      "name": "Rydbo",
+      "latitude": 59.464752,
+      "longitude": 18.183027,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9104,
+      "name": "Råcksta",
+      "latitude": 59.355069,
+      "longitude": 17.881132,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9309,
+      "name": "Rådhuset",
+      "latitude": 59.331035,
+      "longitude": 18.044243,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9118,
+      "name": "Rådmansgatan",
+      "latitude": 59.341932,
+      "longitude": 18.057529,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9161,
+      "name": "Rågsved",
+      "latitude": 59.256499,
+      "longitude": 18.026621,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9523,
+      "name": "Rönninge",
+      "latitude": 59.194108,
+      "longitude": 17.749597,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 1219,
+      "name": "S:t Eriksgatan",
+      "latitude": 59.334637,
+      "longitude": 18.031625,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9426,
+      "name": "Saltsjö-Duvnäs",
+      "latitude": 59.300685,
+      "longitude": 18.198715,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9429,
+      "name": "Saltsjö-Järla",
+      "latitude": 59.307511,
+      "longitude": 18.152232,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9420,
+      "name": "Saltsjöbaden",
+      "latitude": 59.278818,
+      "longitude": 18.311806,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9186,
+      "name": "Sandsborg",
+      "latitude": 59.284827,
+      "longitude": 18.089629,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9116,
+      "name": "Sankt Eriksplan",
+      "latitude": 59.339581,
+      "longitude": 18.038635,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9724,
+      "name": "Segersäng",
+      "latitude": 59.028642,
+      "longitude": 17.926784,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 1000,
+      "name": "Sergels torg",
+      "latitude": 59.332969,
+      "longitude": 18.065164,
+      "modes": [
+        "tunnelbana",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9431,
+      "name": "Sickla",
+      "latitude": 59.306599,
+      "longitude": 18.11989,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 4049,
+      "name": "Sickla bro",
+      "latitude": 59.306815,
+      "longitude": 18.122364,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1550,
+      "name": "Sickla kaj",
+      "latitude": 59.302603,
+      "longitude": 18.103674,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 4638,
+      "name": "Sickla köpkvarter",
+      "latitude": 59.304232,
+      "longitude": 18.128738,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9820,
+      "name": "Sickla udde",
+      "latitude": 59.306318,
+      "longitude": 18.108691,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1405,
+      "name": "Skansen",
+      "latitude": 59.323961,
+      "longitude": 18.100899,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1419,
+      "name": "Skansenslingan",
+      "latitude": 59.323996,
+      "longitude": 18.101464,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9190,
+      "name": "Skanstull",
+      "latitude": 59.307943,
+      "longitude": 18.076163,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9140,
+      "name": "Skarpnäck",
+      "latitude": 59.266455,
+      "longitude": 18.13262,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1838,
+      "name": "Skarpnäcksområdet",
+      "latitude": 59.264913,
+      "longitude": 18.128989,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9185,
+      "name": "Skogskyrkogården",
+      "latitude": 59.279825,
+      "longitude": 18.092698,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9731,
+      "name": "Skogås",
+      "latitude": 59.21807,
+      "longitude": 18.154129,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9287,
+      "name": "Skärholmen",
+      "latitude": 59.276754,
+      "longitude": 17.90949,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9188,
+      "name": "Skärmarbrink",
+      "latitude": 59.297494,
+      "longitude": 18.091338,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9219,
+      "name": "Skärsätra",
+      "latitude": 59.343286,
+      "longitude": 18.171208,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9192,
+      "name": "Slussen",
+      "latitude": 59.320318,
+      "longitude": 18.072453,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9126,
+      "name": "Smedslätten",
+      "latitude": 59.320027,
+      "longitude": 17.965938,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9166,
+      "name": "Sockenplan",
+      "latitude": 59.282512,
+      "longitude": 18.071539,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9506,
+      "name": "Sollentuna",
+      "latitude": 59.429592,
+      "longitude": 17.948189,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9509,
+      "name": "Solna",
+      "latitude": 59.364309,
+      "longitude": 18.011868,
+      "modes": [
+        "pendeltag",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 5119,
+      "name": "Solna Business Park",
+      "latitude": 59.359479,
+      "longitude": 17.979719,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9305,
+      "name": "Solna centrum",
+      "latitude": 59.358678,
+      "longitude": 17.997555,
+      "modes": [
+        "tunnelbana",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 3472,
+      "name": "Solna centrum norra",
+      "latitude": 59.361693,
+      "longitude": 17.999772,
+      "modes": [
+        "tunnelbana",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9326,
+      "name": "Solna strand",
+      "latitude": 59.353498,
+      "longitude": 17.974377,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9440,
+      "name": "Solsidan",
+      "latitude": 59.270806,
+      "longitude": 18.296883,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9704,
+      "name": "Spånga",
+      "latitude": 59.382845,
+      "longitude": 17.898933,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9205,
+      "name": "Stadion",
+      "latitude": 59.340518,
+      "longitude": 18.081537,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9307,
+      "name": "Stadshagen",
+      "latitude": 59.335232,
+      "longitude": 18.018295,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1080,
+      "name": "Stockholm City",
+      "latitude": 59.331003,
+      "longitude": 18.059292,
+      "modes": [
+        "tunnelbana",
+        "pendeltag",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1079,
+      "name": "Stockholm Odenplan",
+      "latitude": 59.343118,
+      "longitude": 18.045687,
+      "modes": [
+        "tunnelbana",
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9000,
+      "name": "Stockholms central",
+      "latitude": 59.331136,
+      "longitude": 18.057658,
+      "modes": [
+        "tunnelbana",
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9530,
+      "name": "Stockholms södra",
+      "latitude": 59.31339,
+      "longitude": 18.061403,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9600,
+      "name": "Stockholms östra",
+      "latitude": 59.345548,
+      "longitude": 18.071711,
+      "modes": [
+        "tunnelbana",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9639,
+      "name": "Stocksund",
+      "latitude": 59.385099,
+      "longitude": 18.043916,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 2107,
+      "name": "Stocksunds station",
+      "latitude": 59.384858,
+      "longitude": 18.044375,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9811,
+      "name": "Stora Essingen",
+      "latitude": 59.324107,
+      "longitude": 17.993764,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9111,
+      "name": "Stora mossen",
+      "latitude": 59.334783,
+      "longitude": 17.96742,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9427,
+      "name": "Storängen",
+      "latitude": 59.305629,
+      "longitude": 18.177773,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9450,
+      "name": "Storängens station",
+      "latitude": 59.304856,
+      "longitude": 18.181424,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 301,
+      "name": "Strömkajen",
+      "latitude": 59.329028,
+      "longitude": 18.075839,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9164,
+      "name": "Stureby",
+      "latitude": 59.274416,
+      "longitude": 18.054175,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9528,
+      "name": "Stuvsta",
+      "latitude": 59.252726,
+      "longitude": 17.997007,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 1107,
+      "name": "Styrmansgatan",
+      "latitude": 59.331601,
+      "longitude": 18.084648,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9325,
+      "name": "Sundbyberg",
+      "latitude": 59.360871,
+      "longitude": 17.971492,
+      "modes": [
+        "tunnelbana",
+        "pendeltag",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9165,
+      "name": "Svedmyra",
+      "latitude": 59.278183,
+      "longitude": 18.068988,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9288,
+      "name": "Sätra",
+      "latitude": 59.284483,
+      "longitude": 17.923445,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9520,
+      "name": "Södertälje centrum",
+      "latitude": 59.192065,
+      "longitude": 17.627799,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9521,
+      "name": "Södertälje hamn",
+      "latitude": 59.179442,
+      "longitude": 17.64805,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9543,
+      "name": "Södertälje Syd",
+      "latitude": 59.161005,
+      "longitude": 17.644454,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 1339,
+      "name": "Södra station",
+      "latitude": 59.314099,
+      "longitude": 18.065068,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9001,
+      "name": "T-Centralen",
+      "latitude": 59.331375,
+      "longitude": 18.060433,
+      "modes": [
+        "tunnelbana",
+        "pendeltag",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9184,
+      "name": "Tallkrogen",
+      "latitude": 59.268559,
+      "longitude": 18.08733,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9442,
+      "name": "Tattby",
+      "latitude": 59.279492,
+      "longitude": 18.284093,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9204,
+      "name": "Tekniska högskolan",
+      "latitude": 59.345548,
+      "longitude": 18.071711,
+      "modes": [
+        "tunnelbana",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9263,
+      "name": "Telefonplan",
+      "latitude": 59.298236,
+      "longitude": 17.99751,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9321,
+      "name": "Tensta",
+      "latitude": 59.393959,
+      "longitude": 17.90472,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 3786,
+      "name": "Tensta centrum",
+      "latitude": 59.394446,
+      "longitude": 17.905652,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9114,
+      "name": "Thorildsplan",
+      "latitude": 59.331666,
+      "longitude": 18.017273,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9632,
+      "name": "Tibble",
+      "latitude": 59.443117,
+      "longitude": 18.062995,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9443,
+      "name": "Tippen",
+      "latitude": 59.285848,
+      "longitude": 18.276183,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9252,
+      "name": "Torsvik",
+      "latitude": 59.361908,
+      "longitude": 18.117798,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1603,
+      "name": "Trekanten",
+      "latitude": 59.314168,
+      "longitude": 18.018121,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 3768,
+      "name": "Trondheimsgatan",
+      "latitude": 59.410685,
+      "longitude": 17.927055,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9732,
+      "name": "Trångsund",
+      "latitude": 59.227641,
+      "longitude": 18.132254,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9525,
+      "name": "Tullinge",
+      "latitude": 59.205471,
+      "longitude": 17.904141,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9532,
+      "name": "Tullinge station",
+      "latitude": 59.205862,
+      "longitude": 17.904379,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9533,
+      "name": "Tullinge station södra",
+      "latitude": 59.205943,
+      "longitude": 17.904768,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9524,
+      "name": "Tumba",
+      "latitude": 59.199198,
+      "longitude": 17.836571,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9661,
+      "name": "Tunagård",
+      "latitude": 59.469635,
+      "longitude": 18.307289,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9726,
+      "name": "Tungelsta",
+      "latitude": 59.102579,
+      "longitude": 18.043507,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9669,
+      "name": "Täby centrum",
+      "latitude": 59.443943,
+      "longitude": 18.073685,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9629,
+      "name": "Täby kyrkby",
+      "latitude": 59.492751,
+      "longitude": 18.065518,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9664,
+      "name": "Täljö",
+      "latitude": 59.473102,
+      "longitude": 18.235317,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9508,
+      "name": "Ulriksdal",
+      "latitude": 59.380661,
+      "longitude": 18.000663,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 3398,
+      "name": "Ulriksdals station",
+      "latitude": 59.380313,
+      "longitude": 18.000052,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 3397,
+      "name": "Ulriksdals station östra",
+      "latitude": 59.380713,
+      "longitude": 18.001518,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 3623,
+      "name": "Ulvsundaplan",
+      "latitude": 59.334943,
+      "longitude": 17.967518,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9203,
+      "name": "Universitetet",
+      "latitude": 59.365362,
+      "longitude": 18.053804,
+      "modes": [
+        "tunnelbana",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9502,
+      "name": "Upplands Väsby",
+      "latitude": 59.521482,
+      "longitude": 17.899673,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 6086,
+      "name": "Uppsala centralstation",
+      "latitude": 59.857252,
+      "longitude": 17.648514,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 1525,
+      "name": "Valla torg",
+      "latitude": 59.293982,
+      "longitude": 18.049041,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9626,
+      "name": "Vallentuna",
+      "latitude": 59.53326,
+      "longitude": 18.079509,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1003,
+      "name": "Vattugatan",
+      "latitude": 59.329712,
+      "longitude": 18.061061,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9733,
+      "name": "Vega",
+      "latitude": 59.185651,
+      "longitude": 18.135578,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9685,
+      "name": "Vendevägen",
+      "latitude": 59.39953,
+      "longitude": 18.069891,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9667,
+      "name": "Viggbyholm",
+      "latitude": 59.447532,
+      "longitude": 18.102549,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9630,
+      "name": "Visinge",
+      "latitude": 59.462669,
+      "longitude": 18.063182,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9103,
+      "name": "Vällingby",
+      "latitude": 59.363482,
+      "longitude": 17.871532,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1115,
+      "name": "Värtavägen",
+      "latitude": 59.339067,
+      "longitude": 18.092092,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9728,
+      "name": "Västerhaninge",
+      "latitude": 59.122738,
+      "longitude": 18.103233,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9261,
+      "name": "Västertorp",
+      "latitude": 59.291328,
+      "longitude": 17.966506,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9306,
+      "name": "Västra skogen",
+      "latitude": 59.347585,
+      "longitude": 18.003029,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9286,
+      "name": "Vårberg",
+      "latitude": 59.273598,
+      "longitude": 17.887927,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1796,
+      "name": "Vårbergs centrum",
+      "latitude": 59.275865,
+      "longitude": 17.886592,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9285,
+      "name": "Vårby gård",
+      "latitude": 59.263519,
+      "longitude": 17.886523,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 1400,
+      "name": "Waldemarsudde",
+      "latitude": 59.322707,
+      "longitude": 18.111884,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9296,
+      "name": "Zinkensdamm",
+      "latitude": 59.317578,
+      "longitude": 18.050279,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9529,
+      "name": "Älvsjö",
+      "latitude": 59.278742,
+      "longitude": 18.010351,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9107,
+      "name": "Ängbyplan",
+      "latitude": 59.342568,
+      "longitude": 17.907037,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9663,
+      "name": "Åkers Runö",
+      "latitude": 59.48112,
+      "longitude": 18.269425,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9662,
+      "name": "Åkersberga",
+      "latitude": 59.478784,
+      "longitude": 18.301293,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9982,
+      "name": "Åkersberga station",
+      "latitude": 59.479265,
+      "longitude": 18.299122,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9108,
+      "name": "Åkeshov",
+      "latitude": 59.342313,
+      "longitude": 17.923701,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9124,
+      "name": "Ålstens gård",
+      "latitude": 59.320603,
+      "longitude": 17.952084,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9125,
+      "name": "Ålstensgatan",
+      "latitude": 59.323533,
+      "longitude": 17.956462,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9531,
+      "name": "Årstaberg",
+      "latitude": 59.299235,
+      "longitude": 18.030232,
+      "modes": [
+        "pendeltag",
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9807,
+      "name": "Årstadal",
+      "latitude": 59.306453,
+      "longitude": 18.0277,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 1521,
+      "name": "Årstafältet",
+      "latitude": 59.296559,
+      "longitude": 18.040187,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9292,
+      "name": "Örnsberg",
+      "latitude": 59.305181,
+      "longitude": 17.988211,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9723,
+      "name": "Ösmo",
+      "latitude": 58.983521,
+      "longitude": 17.901256,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 8649,
+      "name": "Ösmo station",
+      "latitude": 58.983521,
+      "longitude": 17.901256,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9684,
+      "name": "Östberga",
+      "latitude": 59.405925,
+      "longitude": 18.073435,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9206,
+      "name": "Östermalmstorg",
+      "latitude": 59.336369,
+      "longitude": 18.080046,
+      "modes": [
+        "tunnelbana"
+      ]
+    },
+    {
+      "id": 9660,
+      "name": "Österskär",
+      "latitude": 59.461542,
+      "longitude": 18.310625,
+      "modes": [
+        "lokalbana"
+      ]
+    },
+    {
+      "id": 9522,
+      "name": "Östertälje",
+      "latitude": 59.184504,
+      "longitude": 17.660833,
+      "modes": [
+        "pendeltag"
+      ]
+    },
+    {
+      "id": 9425,
+      "name": "Östervik",
+      "latitude": 59.294536,
+      "longitude": 18.235888,
+      "modes": [
+        "lokalbana"
+      ]
+    }
+  ]
+}

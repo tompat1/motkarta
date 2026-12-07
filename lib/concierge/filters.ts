@@ -361,9 +361,25 @@ export function extractStructuredFilters(query: string): StructuredFilters {
     (kw) => qLower.includes(kw),
   );
 
-  const nearPublicTransport = ["public transport", "metro", "tunnelbana", "station", "bus", "transit", "train"].some(
-    (kw) => qLower.includes(kw),
-  );
+  const nearPublicTransport = [
+    "public transport",
+    "metro",
+    "subway",
+    "tunnelbana",
+    "tunnelbanan",
+    "t-bana",
+    "tbana",
+    "pendeltåg",
+    "pendeltag",
+    "pendeltåget",
+    "commuter train",
+    "tvärbanan",
+    "tvarbanan",
+    "station",
+    "bus",
+    "transit",
+    "train",
+  ].some((kw) => qLower.includes(kw));
 
   const dogFriendly = ["dog", "dogs", "hund", "hundar", "hundvänlig", "hundvänligt", "tasstipset", "dog-friendly"].some(
     (kw) => qLower.includes(kw),
