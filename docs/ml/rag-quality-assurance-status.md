@@ -3,7 +3,7 @@
 **Governing plan:** [`docs/ml/MOTKARTA_RAG_QUALITY_ASSURANCE.md`](MOTKARTA_RAG_QUALITY_ASSURANCE.md)
 **Working branch:** `main` (merged `fix/rag-quality-assurance-v1` at `5eab7b6`)
 **Production Deployment:** `f409f51d-0c5e-4e2c-89af-571ec32d6ff5` (`https://motkarta.rynell.org`, `5eab7b6`)
-**Isolated Hybrid Preview:** `https://preview-rag-qa-hybrid.motkarta.pages.dev` (`preview/rag-qa-hybrid` at `c0126b1`)
+**Isolated Hybrid Preview:** `https://preview-rag-qa-hybrid.motkarta.pages.dev` (`preview/rag-qa-hybrid` at `2d7f3b9`)
 **Blinded Human Holdout Packet:** [`docs/ml/rag-holdout-human-review-packet.md`](rag-holdout-human-review-packet.md)
 **Release Evidence Summary:** [`docs/ml/rag-release-evidence.md`](rag-release-evidence.md)
 **Updated:** 2026-12-07
