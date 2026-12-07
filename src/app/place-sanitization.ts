@@ -1,5 +1,6 @@
 import type { PlaceInput } from "../../lib/scoring";
 import { isExcludedCatalogPlace } from "../../lib/catalog-exclusions.ts";
+import { reconcilePlaceEvidenceAndSignals } from "../../lib/place-reconcile.ts";
 import { filterPublishedPlaces } from "../../lib/place-visibility.ts";
 import { isBroadStockholmArea, resolveStockholmRegion } from "../../lib/stockholm-regions.ts";
 
@@ -230,7 +231,7 @@ export function sanitizeAndAugmentPlaces(inputPlaces: PlaceInput[]): PlaceInput[
 
     seenIds.add(place.id);
     seenKeys.add(key);
-    deduped.push(place);
+    deduped.push(reconcilePlaceEvidenceAndSignals(place));
   }
 
   return deduped;

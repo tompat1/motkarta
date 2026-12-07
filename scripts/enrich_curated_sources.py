@@ -14,6 +14,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from motkarta.catalog_exclusions import is_excluded_catalog_name  # noqa: E402
+from motkarta.catalog_reconcile import (  # noqa: E402
+    has_specific_street_address,
+    is_generic_osm_note,
+    reconcile_place_evidence_and_signals,
+)
 from motkarta.stockholm_boundary import is_stockholm_municipality_place, passes_map_publication_gate  # noqa: E402
 
 PLACES_FILE = ROOT / "public" / "data" / "places.json"
@@ -403,6 +408,19 @@ def enrich_visit_stockholm_api_places(places: list[dict]) -> tuple[int, int]:
                     tags.append(t)
             if not p.get("website") and item.get("website"):
                 p["website"] = item["website"]
+            vs_note = str(item.get("note") or "").strip()
+            if vs_note and is_generic_osm_note(p.get("note")):
+                p["note"] = vs_note
+            vs_addr = str(item.get("address") or "").strip()
+            cur_addr = str(p.get("address") or "").strip()
+            if vs_addr and has_specific_street_address(vs_addr):
+                if (
+                    not has_specific_street_address(cur_addr)
+                    or (len(vs_addr) > len(cur_addr) + 5 and cur_addr.split(",")[0].strip().lower() in vs_addr.lower())
+                ):
+                    p["address"] = vs_addr
+            ev = p.setdefault("evidence", {})
+            ev["independentEditorial"] = max(float(ev.get("independentEditorial") or 0), 0.65)
             s_facts = p.setdefault("sourceFacts", [])
             pid = p["id"]
             fact_id = f"{pid}:visitstockholmapi:listing"
@@ -935,6 +953,10 @@ def main() -> None:
                 p_tags.append("Sjöutsikt")
             p["tags"] = p_tags
 
+    # 6d. Reconcile evidence.confidence, evidenceLabel, discoverySignals, and discoveryReasons
+    for p in places:
+        reconcile_place_evidence_and_signals(p)
+
     # 7. Apply Stockholms stad polygon + outer-ring corroboration publication gate
     before_gate = len(places)
     places[:] = [p for p in places if passes_map_publication_gate(p)]
@@ -947,6 +969,7 @@ def main() -> None:
     print("Total places now:", len(places))
     with open(PLACES_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
 
 if __name__ == "__main__":

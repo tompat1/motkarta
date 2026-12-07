@@ -1,4 +1,5 @@
 import { normalize } from "./concierge/facts.ts";
+import { hasSpecificStreetAddress, isGenericOsmNote, reconcilePlaceEvidenceAndSignals } from "./place-reconcile.ts";
 import type { PlaceInput } from "./scoring.ts";
 import { samePlaceIdentity } from "./place-visibility.ts";
 
@@ -111,12 +112,29 @@ export function overlayPlaceFromLive(staticPlace: PlaceInput, livePlace: PlaceIn
       ? livePlace.mainstreamExposure
       : (staticPlace.mainstreamExposure ?? livePlace.mainstreamExposure);
 
-  return {
+  const liveNote = (livePlace.note ?? "").trim();
+  const staticNote = (staticPlace.note ?? "").trim();
+  const mergedNote =
+    liveNote && (!isGenericOsmNote(liveNote) || !staticNote || isGenericOsmNote(staticNote))
+      ? livePlace.note
+      : staticNote || livePlace.note;
+  const mergedAddress =
+    staticAddress &&
+    hasSpecificStreetAddress(staticAddress) &&
+    (!liveAddress ||
+      !hasSpecificStreetAddress(liveAddress) ||
+      (staticAddress.length > liveAddress.length + 5 &&
+        staticAddress.toLowerCase().includes(liveAddress.split(",")[0].trim().toLowerCase())))
+      ? staticAddress
+      : liveAddress || staticAddress || livePlace.address;
+
+  return reconcilePlaceEvidenceAndSignals({
     ...staticPlace,
     ...livePlace,
     id: staticPlace.id,
     idNamespace: staticPlace.idNamespace ?? livePlace.idNamespace,
-    address: liveAddress || staticAddress || livePlace.address,
+    address: mergedAddress,
+    note: mergedNote,
     cuisine: mergedOverlayCuisine(staticPlace, livePlace),
     tags: mergedOverlayTags(staticPlace, livePlace),
     specialty: mergedOverlaySpecialty(staticPlace, livePlace),
@@ -130,7 +148,7 @@ export function overlayPlaceFromLive(staticPlace: PlaceInput, livePlace: PlaceIn
     ...(daysSinceFreshEvidence !== undefined ? { daysSinceFreshEvidence } : {}),
     ...(mainstreamExposure !== undefined ? { mainstreamExposure } : {}),
     ...(liveEvidenceSources ? { evidenceSources: liveEvidenceSources } : {}),
-  };
+  });
 }
 
 /** Enriches a live D1 place in-place with curated static fields when D1 has baseline/empty values. */
@@ -157,13 +175,24 @@ export function enrichD1PlaceFromStatic<T extends Record<string, any>>(d1Place: 
   if (d1Place.priceSEK === undefined && staticPlace.priceSEK !== undefined) {
     (d1Place as any).priceSEK = staticPlace.priceSEK;
   }
-  if (!d1Place.address && staticPlace.address) {
-    (d1Place as any).address = staticPlace.address;
+  if (staticPlace.address && hasSpecificStreetAddress(staticPlace.address)) {
+    const curAddr = String(d1Place.address ?? "").trim();
+    const stAddr = String(staticPlace.address).trim();
+    if (
+      !curAddr ||
+      !hasSpecificStreetAddress(curAddr) ||
+      (stAddr.length > curAddr.length + 5 && stAddr.toLowerCase().includes(curAddr.split(",")[0].trim().toLowerCase()))
+    ) {
+      (d1Place as any).address = stAddr;
+    }
+  }
+  if (staticPlace.note && !isGenericOsmNote(staticPlace.note) && isGenericOsmNote(d1Place.note)) {
+    (d1Place as any).note = staticPlace.note;
   }
   if (staticPlace.evidence) {
     (d1Place as any).evidence = mergedOverlayEvidence(staticPlace.evidence, (d1Place as any).evidence);
   }
-  if ((!d1Place.evidenceLabel || d1Place.evidenceLabel === "No source evidence yet") && staticPlace.evidenceLabel) {
+  if ((!d1Place.evidenceLabel || d1Place.evidenceLabel === "No source evidence yet" || d1Place.evidenceLabel === "OpenStreetMap verified open data") && staticPlace.evidenceLabel) {
     (d1Place as any).evidenceLabel = staticPlace.evidenceLabel;
   }
   if (d1Place.is_hidden_gem === undefined && staticPlace.is_hidden_gem !== undefined) {
@@ -181,6 +210,11 @@ export function enrichD1PlaceFromStatic<T extends Record<string, any>>(d1Place: 
   if ((d1Place.mainstreamExposure === undefined || d1Place.mainstreamExposure === 0) && staticPlace.mainstreamExposure !== undefined) {
     (d1Place as any).mainstreamExposure = staticPlace.mainstreamExposure;
   }
+  const reconciled = reconcilePlaceEvidenceAndSignals(d1Place as unknown as PlaceInput);
+  if (reconciled.evidence) (d1Place as any).evidence = reconciled.evidence;
+  if (reconciled.evidenceLabel) (d1Place as any).evidenceLabel = reconciled.evidenceLabel;
+  if (reconciled.discoverySignals) (d1Place as any).discoverySignals = reconciled.discoverySignals;
+  if (reconciled.discoveryReasons) (d1Place as any).discoveryReasons = reconciled.discoveryReasons;
   return d1Place;
 }
 

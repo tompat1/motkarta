@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 from motkarta.catalog_exclusions import is_excluded_catalog_name, is_olearys_name
+from motkarta.catalog_reconcile import reconcile_place_evidence_and_signals
 
 from motkarta.normalize import ESTABLISHMENT_TYPES, is_prime_specialty_coffee, normalize_osm_establishment_type
 from motkarta.outliers import process_motkarta_gems
@@ -753,7 +754,7 @@ def place_input_from_row(row: pd.Series) -> dict:
     }
     if establishment_type == "Specialty coffee":
         place["specialty"] = specialty_attributes(row)
-    return place
+    return reconcile_place_evidence_and_signals(place)
 
 
 def stable_numeric_id(row: pd.Series) -> int:

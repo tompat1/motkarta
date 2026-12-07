@@ -403,4 +403,13 @@ activation; old document hashes are not evidence that removed defaults are true.
   - Normalizes all `evidence.*` fields (`0–1` and `0–100`) uniformly via `signalStrength()`, rewards distinct independent curated sources (`countCuratedSources()`) and explicit admin/user curation (`isAdminOrUserCurated()`), and applies a `-18` relevance adjustment to uncurated outer-suburb baseline OSM nodes when no specific suburb is requested.
 - **Geographic Concierge Contract (`lib/concierge/contracts.ts`, `lib/concierge/geography.ts`)**:
   - `RankedCandidate` carries an optional `geoSummary?: string` (rendered into `ConciergeCard.whyItMatches` alongside `distanceKm`) without breaking `concierge-response-v1`.
-- **Curated Corpus Scale**: **3,301** published Stockholm venues across **18** verified curated sources (including Thatsup Stockholm, Stockholm City Break, and Visit Stockholm Open API CC BY 4.0) with Burgerdudes cuisine hygiene (`scripts/enrich_curated_sources.py`).
+- **Curated Corpus Scale**: **3,219** published Stockholm venues across **18** verified curated sources (including Thatsup Stockholm, Stockholm City Break, and Visit Stockholm Open API CC BY 4.0) with Burgerdudes cuisine hygiene (`scripts/enrich_curated_sources.py`).
+
+## Deterministic Evidence-Confidence & Discovery-Signal Reconciliation (2026-12-08)
+
+- **Shared Reconcilers (`motkarta/catalog_reconcile.py` & `lib/place-reconcile.ts`)**:
+  - Run at the end of OSM baseline builds (`motkarta/pipeline.py`), curated syncs (`scripts/enrich_curated_sources.py`, `scripts/sync_curated_sources.py`), live D1 merges (`lib/place-catalog-merge.ts`), and frontend sanitization (`src/app/place-sanitization.ts`).
+  - **Independent curated source counting**: Deduplicates paired tags from the same publisher (e.g. `Burgerdudes` + `Sveriges Bästa Burgare` = 1 source) and excludes discovery leads (`Thatsup`, `Tasstipset`, `Stockholm City Break`) and `OpenStreetMap` from counting as independent quality corroboration.
+  - **`evidence.confidence` derivation**: Upgrades monotonically to `High` when corroborated by `>= 2` independent curated sources, `>= 1` independent curated source + street address + website/hours, or `>= 0.6` structured profile completeness (preserving `Thatsup`'s separate-corroboration requirement).
+  - **Discovery signals & reasons**: Recomputes `low_local_visibility` (`not has_website and independent_curated_count == 0`), `verified_open`, and `complete_profile` from live venue fields and synchronizes `discoveryReasons` so enriched/curated venues never display stale `"it has lower local visibility"` badges.
+  - **Curated editorial notes & street addresses**: Visit Stockholm Open API (CC BY 4.0) sync and D1/static catalog merges upgrade generic `"from OpenStreetMap"` boilerplate notes and short/area-only addresses while preserving explicit admin edits.

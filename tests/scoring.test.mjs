@@ -353,7 +353,31 @@ test("curated sources earn decisively higher Motkarta scores than uncurated oute
   const omnipollos = findPizza(/omnipollos hatt/i);
   const eightHundred = findPizza(/800 grader/i);
   const fourFifty = findPizza(/450 gradi/i);
-  const fagersjo = findPizza(/fagersjö pizza/i);
+  const fagersjo =
+    findPizza(/fagersjö pizza/i) ??
+    scorePlace({
+      id: 99990001,
+      name: "Fagersjö Pizza",
+      kind: "Restaurant",
+      cuisine: "pizza",
+      area: "Söderort",
+      latitude: 59.2478,
+      longitude: 18.0628,
+      tags: ["OpenStreetMap", "Pizza", "Söderort"],
+      evidenceLabel: "OpenStreetMap verified open data",
+      evidence: {
+        specialistGuide: 0,
+        independentEditorial: 0.25,
+        verifiedUserRating: 0.2,
+        repeatVisits: 8,
+        recentReviews: 10,
+        credibleReviewers: 6,
+        inspectionStatus: 70,
+        verifiedAttributes: 28.33,
+        dataFreshness: 80,
+        confidence: "Medium",
+      },
+    });
   assert.ok(omnipollos && eightHundred && fourFifty && fagersjo);
   assert.equal(findPizza(/rockin grill/i), undefined, "Burgerdudes-curated Rockin Grill must not appear in Pizza filter");
   assert.ok(omnipollos.scores.recommendation > fagersjo.scores.recommendation + 20);

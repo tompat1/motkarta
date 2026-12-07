@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
 
 from motkarta.stockholm_boundary import is_stockholm_municipality_place
 from motkarta.catalog_exclusions import is_excluded_catalog_name
+from motkarta.catalog_reconcile import is_generic_osm_note, reconcile_place_evidence_and_signals
 from motkarta.dog_friendly import is_tasstipset_source
 from scripts.fetch_tasstipset_dog_places import enrich_tasstipset_places
 
@@ -213,13 +214,14 @@ def merge_existing_place(existing: dict[str, Any], curated: dict[str, Any]) -> d
         if curated.get(key):
             merged[key] = curated[key]
     for key in ["note", "address", "cuisine", "area", "kind"]:
-        if curated.get(key) and not merged.get(key):
+        if curated.get(key) and (not merged.get(key) or (key == "note" and is_generic_osm_note(merged.get("note")))):
             merged[key] = curated[key]
 
     merged["tags"] = sorted(set([*existing.get("tags", []), *curated.get("tags", [])]))
     merged["evidence"] = {**existing.get("evidence", {}), **curated.get("evidence", {})}
     merged["engagement"] = NEUTRAL_ENGAGEMENT.copy()
     merged.update(NEUTRAL_VALUE_FIELDS)
+    reconcile_place_evidence_and_signals(merged)
     return merged
 
 
