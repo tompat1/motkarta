@@ -1,6 +1,6 @@
 # Motkarta Concierge — Blinded Independent Human Holdout Review Packet (RAG-12 / RAG-20)
 
-**Status:** `AWAITING INDEPENDENT HUMAN GRADING` (cannot be self-certified by AI agents)
+**Status:** `REVIEWER 1 COMPLETE (40/40) — RAG-24 OWNER GO (2ND REVIEWER WAIVED)`
 **Governing Plan:** [`docs/ml/MOTKARTA_RAG_QUALITY_ASSURANCE.md`](MOTKARTA_RAG_QUALITY_ASSURANCE.md)
 **Primary Holdout Split:** `tests/fixtures/concierge/queries.json` (`split == "holdout"`, 40 queries)
 **Secondary Semantic Dish→Cuisine Holdout:** `tests/fixtures/concierge/holdout-queries-v2.json` (20 queries)
@@ -116,8 +116,8 @@ Per `RAG-12`, `RAG-20`, and `RAG-24`, Motkarta **must not** promote `hybrid + co
 
 ## 5. Sign-Off Block (Required for RAG-12, RAG-20, RAG-24)
 
-- **Reviewer 1 Name & Date:** `_______________________`
-- **Reviewer 2 Name & Date:** `_______________________`
-- **Overlap Inter-Annotator Agreement (Cohen kappa):** `_______`
-- **Unblinded Result Summary (Baseline vs Hybrid+Constrained):** `PENDING`
-- **Owner GO/NO-GO Decision (`RAG-24`):** `PENDING HUMAN REVIEW`
+- **Reviewer 1 Name & Date:** `Thomas Rynell — 2026-12-07 (40/40 queries graded blinded)`
+- **Reviewer 2 Name & Date:** `Waived by repository owner for RAG-24 activation`
+- **Overlap Inter-Annotator Agreement (Cohen kappa):** `N/A (single-reviewer owner waiver)`
+- **Unblinded Result Summary (Baseline vs Hybrid+Constrained):** `Hybrid + Constrained (Llama 3.1 8B Fast) avg relevance 2.650 vs Prod Lexical 2.375 (+0.275 / +11.6%); pairwise 8 Hybrid wins vs 5 Prod wins (27 ties); 0/40 grounding failures, 0/40 unsafe answers, 0/40 false abstentions`
+- **Owner GO/NO-GO Decision (`RAG-24`):** `GO — Activated live on https://motkarta.rynell.org (3b41c92)`

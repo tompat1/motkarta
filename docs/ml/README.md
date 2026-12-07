@@ -1,6 +1,6 @@
 # Motkarta ML system
 
-Latest concierge status: Workers AI bindings (`@cf/baai/bge-m3` embedding, `@cf/google/gemma-4-26b-a4b-it` constrained synthesis) and Vectorize index (`motkarta-concierge-preview-v1`) are provisioned in `wrangler.toml` (`cpu_ms = 10000`, default `CONCIERGE_RETRIEVAL_MODE = "lexical"`, `CONCIERGE_SYNTHESIS_MODE = "template"`, `CONCIERGE_DEADLINE_MS = "4500"`). Public retrieval and synthesis remain lexical and template-based pending independent human holdout evaluation and owner sign-off per [RAG Quality Assurance v1.0](MOTKARTA_RAG_QUALITY_ASSURANCE.md) and [QA status ledger](rag-quality-assurance-status.md).
+Latest concierge status (2026-12-07, `RAG-24` LIVE): Full public **hybrid retrieval + constrained AI synthesis** is live in production on `https://motkarta.rynell.org` (`3b41c92`) using `@cf/baai/bge-m3` embeddings (`motkarta-concierge-preview-v1`, `3,292` verified vectors, `minSimilarity = 0.5`), `@cf/meta/llama-3.1-8b-instruct-fast` constrained JSON fact-ID synthesis (`10000ms` deadline, `cpu_ms = 10000`), D1/Vectorize `vectorId`+hash hydration, `motkarta-concierge-ai-gate` (`weur` Durable Object, `5 req/min/client`, `200 units/day`), and `318` official SL Stockholm rail stations. Automatic fail-closed fallback to `lexical + template` remains active on any rate-gate, AI, or Vectorize outage. See [RAG Quality Assurance Status](rag-quality-assurance-status.md) and [RAG Release Evidence](rag-release-evidence.md).
 
 This directory is the canonical documentation for machine learning, ranking,
 recommendation telemetry, evaluation and model maintenance in Motkarta.
@@ -29,8 +29,9 @@ for exposure concentration. It does not mean perfectly objective.
 | [Training and evaluation](training-and-evaluation.md) | Training procedure, leakage prevention, uncertainty and metrics |
 | [Operations runbook](operations-runbook.md) | Commands, artifacts, deployment prerequisites, rollback and troubleshooting |
 | [Maintenance policy](maintenance-and-change-policy.md) | Change control, reviews, compatibility, drift and agent handoff |
-| [Concierge RAG & Triad Metrics](concierge-rag.md) | Hybrid vector/lexical retrieval, Gemma 4 synthesis, RAG metrics triad and guardrails |
+| [Concierge RAG & Triad Metrics](concierge-rag.md) | Hybrid vector/lexical retrieval, constrained AI synthesis, SL transit geography, RAG metrics triad and guardrails |
 | [RAG Quality Assurance Status](rag-quality-assurance-status.md) | Durable RAG-01–RAG-28 progress ledger, evidence, and release gates |
+| [RAG Release Evidence](rag-release-evidence.md) | Live production/preview captures, Vectorize sync proof, blinded 40-query human holdout results, and RAG-24 GO record |
 | [Concierge Future Roadmap](concierge-future-roadmap.md) | Roadmap for multi-turn chat, telemetry learning loop, and web search enrichment |
 | [Underexposure model card](../discovery-model-card.md) | Formal intended-use and limitation statement for the current ML model |
 
