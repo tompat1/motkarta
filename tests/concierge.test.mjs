@@ -615,7 +615,7 @@ test("all 6 top EN and SV popular Concierge prompts return real Stockholm result
 
   const zinkenBakery = retrieveAndSynthesize("artisan bakery with sourdough bread in Zinkensdamm", livePlaces, { language: "en" });
   assert.ok(zinkenBakery.cards.some((c) => /svedjan bageri/i.test(c.name)), "Expected Svedjan Bageri for Zinkensdamm sourdough bakery");
-  assert.ok(zinkenBakery.cards.some((c) => /bageri petrus/i.test(c.name)), "Expected Bageri Petrus for Zinkensdamm sourdough bakery");
+  assert.equal(zinkenBakery.cards.some((c) => /bageri petrus/i.test(c.name)), false, "Permanently closed Bageri Petrus must not be recommended");
 });
 
 

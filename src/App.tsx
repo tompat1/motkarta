@@ -791,7 +791,7 @@ function AppContent({
       clearConciergeState();
       setSeasonalFilterActive(false);
       setSelectedSourceFilter(null);
-      setCuisine(newCuisine);
+      setCuisine((prev) => (prev === newCuisine ? allCuisines : newCuisine));
     },
     [clearConciergeState],
   );
@@ -3800,8 +3800,7 @@ function AppContent({
                   {(["All places", "Latest"] as const)
                     .filter((item) => visibleEstablishmentTypes.includes(item))
                     .map((item) => {
-                      const hasDrinkTag = selectedTags.some((tag) => ["Wine bar", "Cocktail bar", "Pub & beer"].includes(tag));
-                      const isActive = item === "All places" ? kind === item && !hasDrinkTag : kind === item;
+                      const isActive = item === "All places" ? activeFilterCount === 0 : kind === item;
                       return (
                         <button
                           key={item}
@@ -3809,8 +3808,12 @@ function AppContent({
                           className={`quick-filter-pill ${isActive ? "is-active" : ""}`}
                           aria-pressed={isActive}
                           onClick={() => {
-                            selectKindFilter(item);
-                            setSelectedTags((prev) => prev.filter((tag) => !["Wine bar", "Cocktail bar", "Pub & beer"].includes(tag)));
+                            if (item === "All places") {
+                              handleResetMobileFilters();
+                            } else {
+                              selectKindFilter(item);
+                              setSelectedTags((prev) => prev.filter((tag) => !["Wine bar", "Cocktail bar", "Pub & beer"].includes(tag)));
+                            }
                           }}
                         >
                           {kindFilterLabel(item, lang)}
@@ -3945,12 +3948,14 @@ function AppContent({
         <div className="chips countermap-type-chips" aria-label="Filter typ">
           <span className="filter-label">{t.typeFilterLabel}</span>
           <div className="chip-row">
-            {visibleEstablishmentTypes.map((item) => (
+            {visibleEstablishmentTypes.map((item) => {
+              const isSelected = item === "All places" ? activeFilterCount === 0 : kind === item;
+              return (
               <button
                 key={item}
-                aria-pressed={kind === item}
-                className={kind === item ? "active" : ""}
-                onClick={() => selectKindFilter(item)}
+                aria-pressed={isSelected}
+                className={isSelected ? "active" : ""}
+                onClick={() => (item === "All places" ? handleResetMobileFilters() : selectKindFilter(item))}
                 type="button"
               >
                 {item === "Restaurant" ? <ForkKnife size={18} weight="bold" aria-hidden="true" /> : null}
@@ -3962,13 +3967,14 @@ function AppContent({
                 {item === "Latest" ? <Lightning size={18} weight="bold" aria-hidden="true" /> : null}
                 {kindFilterLabel(item, lang)}
               </button>
-            ))}
+              );
+            })}
           </div>
         </div>
         <div className="chips cuisine-chips" aria-label="Filter kök">
           <span className="filter-label">{t.cuisineFilterLabel}</span>
           <div className="chip-row">
-            {[allCuisines, ...visibleCuisineOptions].map((item) => (
+            {visibleCuisineOptions.map((item) => (
               <button
                 key={item}
                 aria-pressed={cuisine === item}
@@ -3976,7 +3982,7 @@ function AppContent({
                 onClick={() => selectCuisineFilter(item)}
                 type="button"
               >
-                {item === allCuisines ? t.allCuisines : cuisineLabel(item, lang)}
+                {cuisineLabel(item, lang)}
               </button>
             ))}
           </div>

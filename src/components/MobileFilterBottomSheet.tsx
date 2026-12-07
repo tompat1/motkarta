@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { Check, X, ArrowCounterClockwise, ForkKnife, Bread, Coffee, MapTrifold, Star, Sparkle, PawPrint, WifiHigh, Lightning, Wine, Martini, BeerStein } from "@phosphor-icons/react";
 import { SpecialtyCoffeeIcon } from "./SpecialtyCoffeeIcon";
 import {
-  allCuisines,
   cuisineLabel,
   kindFilterLabel,
   translations,
@@ -88,15 +87,17 @@ export function MobileFilterBottomSheet({
           <section className="filter-sheet-section">
             <h3 className="filter-sheet-section-title">{t.typeFilterLabel}</h3>
             <div className="filter-sheet-type-grid" role="group" aria-label={t.typeFilterLabel}>
-              {establishmentTypes.map((item) => (
+              {establishmentTypes.map((item) => {
+                const isSelected = item === "All places" ? !hasActiveFilters : kind === item;
+                return (
                 <button
                   key={item}
                   type="button"
-                  className={`filter-pill-button ${kind === item ? "is-selected" : ""}`}
-                  aria-pressed={kind === item}
-                  onClick={() => onSelectKind(item)}
+                  className={`filter-pill-button ${isSelected ? "is-selected" : ""}`}
+                  aria-pressed={isSelected}
+                  onClick={() => (item === "All places" ? onResetFilters() : onSelectKind(item))}
                 >
-                  {kind === item ? (
+                  {isSelected ? (
                     <Check size={14} weight="bold" className="filter-pill-check" />
                   ) : item === "Restaurant" ? (
                     <ForkKnife size={16} weight="bold" aria-hidden="true" />
@@ -115,19 +116,20 @@ export function MobileFilterBottomSheet({
                   ) : null}
                   <span>{kindFilterLabel(item, lang)}</span>
                 </button>
-              ))}
+                );
+              })}
             </div>
           </section>
 
           <section className="filter-sheet-section">
             <h3 className="filter-sheet-section-title">{t.cuisineFilterLabel}</h3>
             <div className="filter-sheet-grid cuisine-grid" role="group" aria-label={t.cuisineFilterLabel}>
-              {[allCuisines, ...cuisineOptions].map((item) => (
+              {cuisineOptions.map((item) => (
                 <button key={item} type="button"
                   className={`filter-pill-button ${cuisine === item ? "is-selected" : ""}`}
                   aria-pressed={cuisine === item} onClick={() => onSelectCuisine(item)}>
                   {cuisine === item ? <Check size={14} weight="bold" className="filter-pill-check" /> : null}
-                  <span>{item === allCuisines ? t.allCuisines : cuisineLabel(item, lang)}</span>
+                  <span>{cuisineLabel(item, lang)}</span>
                 </button>
               ))}
             </div>

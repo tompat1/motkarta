@@ -114,3 +114,28 @@ test("search autocomplete box and container stack above mobile controls bar", as
   assert.match(css, /\.countermap-concierge-panel\s+\.search-container-relative\s*\{[^}]*z-index:\s*(?:7[0-9]{2}|8[0-9]{2}|9[0-9]{2}|[1-9][0-9]{3,})/);
 });
 
+test("cuisine options exclude Bars & Drinks duplicates (pub, beer, cocktails, wine) and filter sheet only marks All places when unfiltered", async () => {
+  const options = cuisineOptionsFromPlaces([
+    place({ cuisine: "pub;beer;craft beer" }),
+    place({ cuisine: "cocktails;wine;wine bar" }),
+    place({ cuisine: "italian;mexican", tags: ["pub", "craft beer"] }),
+  ]);
+
+  for (const forbidden of ["pub", "beer", "craft beer", "cocktails", "wine", "wine bar"]) {
+    assert.equal(options.includes(forbidden), false, `expected ${forbidden} to be omitted from Cuisine options`);
+  }
+  assert.equal(options.includes("italian"), true);
+  assert.equal(options.includes("mexican"), true);
+
+  const sheetSource = await readFile(new URL("../src/components/MobileFilterBottomSheet.tsx", import.meta.url), "utf8");
+  assert.match(sheetSource, /item === "All places" \? !hasActiveFilters : kind === item/);
+  assert.match(sheetSource, /item === "All places" \? onResetFilters\(\) : onSelectKind\(item\)/);
+  assert.equal(sheetSource.includes("[allCuisines, ...cuisineOptions]"), false);
+
+  const appSource = await readFile(new URL("../src/App.tsx", import.meta.url), "utf8");
+  assert.match(appSource, /setCuisine\(\(prev\) => \(prev === newCuisine \? allCuisines : newCuisine\)\)/);
+  assert.match(appSource, /item === "All places" \? activeFilterCount === 0 : kind === item/);
+  assert.equal(appSource.includes("[allCuisines, ...visibleCuisineOptions]"), false);
+});
+
+

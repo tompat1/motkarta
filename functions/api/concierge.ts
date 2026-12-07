@@ -327,6 +327,8 @@ export async function processConciergeQuery(
             (ap.osmIdentity ? byOsm.get(ap.osmIdentity) : undefined) ??
             (nameArea ? byNameArea.get(nameArea) : undefined);
           if (existing) {
+            existing.vectorId = ap.id;
+            existing.vectorSourcePlace = ap;
             enrichD1PlaceFromStatic(existing, ap as Record<string, any>);
             continue;
           }

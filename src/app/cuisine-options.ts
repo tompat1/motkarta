@@ -2,7 +2,6 @@ import type { PlaceInput } from "../../lib/scoring";
 
 const FEATURED_CUISINES = [
   "husman",
-  "pub",
   "spanish",
   "french",
   "mexican",
@@ -110,12 +109,35 @@ export function cuisineParts(place: Pick<PlaceInput, "cuisine" | "tags"> & { nam
   return parts;
 }
 
+// Bar and drink categories have their own dedicated "Bars & Drinks" filter section
+// (Wine bar, Cocktail bar, Pub & Beer) and must not be duplicated under Cuisine.
+const BAR_AND_DRINK_CUISINE_VALUES = new Set([
+  "pub",
+  "beer",
+  "beer bar",
+  "craft beer",
+  "gastropub",
+  "ölbar",
+  "öl",
+  "brewery",
+  "bryggeri",
+  "cocktail",
+  "cocktails",
+  "cocktail bar",
+  "cocktailbar",
+  "wine",
+  "wine bar",
+  "vinbar",
+  "bar",
+  "drinks",
+]);
+
 export function cuisineOptionsFromPlaces(places: PlaceInput[]) {
   const counts = new Map<string, number>();
 
   places.forEach((place) => {
     cuisineParts(place).forEach((item) => {
-      if (NON_CUISINE_OPTION_VALUES.has(item)) {
+      if (NON_CUISINE_OPTION_VALUES.has(item) || BAR_AND_DRINK_CUISINE_VALUES.has(item)) {
         return;
       }
       counts.set(item, (counts.get(item) ?? 0) + 1);

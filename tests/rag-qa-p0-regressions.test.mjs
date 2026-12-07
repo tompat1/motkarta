@@ -178,3 +178,37 @@ test('RAG-18: failure recovery returns 503 when D1 visibility fails and falls ba
   assert.ok(degradedBody.cards.length > 0);
 });
 
+test('RAG-09/RAG-14: hydrateSemanticMatches resolves D1-ID places via static vectorId and vectorSourcePlace hash', async () => {
+  const staticPlace = {
+    id: 2269050038,
+    name: 'The Border',
+    kind: 'Restaurant',
+    area: 'Vasastan',
+    cuisine: 'mexican',
+    tags: ['tacos', 'mexican'],
+    chainStatus: 'independent',
+    latitude: 59.342,
+    longitude: 18.034,
+  };
+  const staticHash = await documentHash(placeFacts(staticPlace).document);
+  const d1MergedPlace = {
+    ...staticPlace,
+    id: 42, // D1 auto-increment ID differs from static public/Vectorize ID
+    tags: ['tacos', 'mexican', 'd1-extra-tag'], // D1-merged tags alter live facts.document hash
+    vectorId: staticPlace.id,
+    vectorSourcePlace: staticPlace,
+  };
+
+  const hydrated = await hydrateSemanticMatches(
+    'Mexican tacos in Vasastan',
+    [d1MergedPlace],
+    { language: 'en' },
+    { matches: [{ id: String(staticPlace.id), score: 0.82, metadata: { corpusVersion: VERSIONS.corpus, documentHash: staticHash, eligible: true, area: 'vasastan' } }] },
+    0.5,
+  );
+  assert.equal(hydrated.length, 1);
+  assert.equal(hydrated[0].place.id, 42);
+  assert.equal(hydrated[0].place.name, 'The Border');
+});
+
+

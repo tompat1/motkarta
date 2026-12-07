@@ -29,6 +29,8 @@ export type ConciergePlace = PlaceInput & {
   priceSEK?: string;
   lastVerified?: string;
   verifiedAt?: string;
+  vectorId?: number;
+  vectorSourcePlace?: ConciergePlace;
 };
 export type ConciergePlaceFacts = {
   id: number; facts: SourceFact[]; document: string; chainStatus: string;

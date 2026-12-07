@@ -63,14 +63,18 @@ Captured on `2026-12-07T01:59:43Z` against `https://preview-rag-qa-hybrid.motkar
 
 ---
 
-## 4. Before / After Preview Optimization Capture (`dc4ef67` vs `c0126b1`, 2026-12-07)
+## 4. Before / After Preview Optimization Capture (`dc4ef67` vs `c0126b1` vs `2d7f3b9`, 2026-12-07)
 
-| Metric (8 AI-eligible diagnostic queries) | Baseline Preview (`dc4ef67`) | Optimized Preview (`c0126b1`) | Delta |
-| --- | ---: | ---: | --- |
-| Cold `catalog` stage latency | `1,091–2,421ms` | **`142–697ms`** | **~70% faster** |
-| `workerP50Ms` | `2,742ms` | **`1,948ms`** | **-29% (-794ms)** |
-| `control-tokyo-sushi` total worker latency | `5,407ms` | **`1,413ms`** | **-74% (-3,994ms)** |
-| `geo-nordligaste` total worker latency | `6,876ms` | **`4,167ms`** | **-39% (now < 4.5s)** |
-| `synthesis_partial_template_fallback` | `2/2` multi-card | `1/2` multi-card | Improved (`geo-near-drop-coffee` 5/5 grounded) |
-| `ai_rate_gate_unavailable` | `5/8` (`500ms` timeout) | `4/8` (`3/6` after rollout at `1,500ms`) | Short-circuited 2nd call; DO cold-hop root cause isolated |
-| `workerP95Ms` | `6,876ms` | `9,617ms` | Gemma 4 26B tail spike (`7,973ms` synthesis on 1 query) |
+| Metric (8 AI-eligible diagnostic queries) | Baseline (`dc4ef67`, Gemma 4) | Compacted (`c0126b1`, Gemma 4) | Fast Model (`2d7f3b9`, Llama 3.1 8B Fast) |
+| --- | ---: | ---: | ---: |
+| `geo-nordligaste` (5 cards, hybrid + constrained) | `6,876ms` | `4,167ms` | **`2,795ms` (-59%)** |
+| `geo-slussen-500m` (5 cards, constrained) | `3,167ms` (fallback) | `1,642ms` (fallback) | **`3,950ms` (constrained, < 4.5s)** |
+| 1-card constrained synthesis stage | `1,005ms` | `843ms` | **`716–760ms`** |
+| 5-card constrained synthesis stage | `2,936–4,459ms` | `3,473–7,973ms` | **`1,931–2,779ms`** |
+| `constrained` synthesis completions | `3/8` | `3/8` | **`4/8`** |
+| `workerP95Ms` | `6,876ms` | `9,617ms` | **`5,547ms` (warm queries `2.8–3.95s`)** |
+| `ai_rate_gate_unavailable` | `5/8` (`500ms`) | `4/8` (`1,500ms`) | `3/8` (`2,500ms` — awaits `weur` DO deploy) |
+
+### Remaining 2 Infrastructure Actions Before Blinded Holdout Capture
+1. **Redeploy `motkarta-concierge-ai-gate` with `locationHint: 'weur'`** (`npx wrangler login && npx wrangler deploy -c wrangler.concierge-rate-gate.toml`) so the `ConciergeDailyBudget` Durable Object (`global-weur-v2`) runs in Western Europe next to Stockholm instead of timing out at `>2,500ms`.
+2. **Complete independent human holdout review (`RAG-12`, `RAG-20`)** using [`docs/ml/rag-holdout-human-review-packet.md`](rag-holdout-human-review-packet.md) once `ai_rate_gate_unavailable == 0`.

@@ -39,7 +39,13 @@ export async function hydrateSemanticMatches(query: string, places: ConciergePla
   const intent = parseIntent(query, context);
   if (intent.outsideStockholm || intent.excludedBrandRequested || intent.openNow || ((intent.near || context.radiusKm !== undefined) && !coordinates(context.location))) return [];
   const activeAnchor = resolveActiveGeoAnchor(intent, places);
-  const catalog = new Map(places.map((place) => [String(place.id), place]));
+  const catalog = new Map<string, ConciergePlace>();
+  for (const place of places) {
+    catalog.set(String(place.id), place);
+    if (place.vectorId !== undefined && !catalog.has(String(place.vectorId))) {
+      catalog.set(String(place.vectorId), place);
+    }
+  }
   const candidates: RankedCandidate[] = [];
   const namedIds = activeAnchor ? new Set<number>() : exactNameIds(query, places);
   const excludedNames = new Set((intent.excludedPlaceNames ?? []).map(normalize));
@@ -52,7 +58,13 @@ export async function hydrateSemanticMatches(query: string, places: ConciergePla
     if (intent.isPagination && excludedNames.has(normalize(place.name))) continue;
     if (match.metadata?.corpusVersion !== VERSIONS.corpus) continue;
     const facts = placeFacts(place);
-    if (match.metadata.documentHash !== await documentHash(facts.document)) continue;
+    const liveHash = await documentHash(facts.document);
+    let hashMatches = match.metadata.documentHash === liveHash;
+    if (!hashMatches && place.vectorSourcePlace) {
+      const staticHash = await documentHash(placeFacts(place.vectorSourcePlace).document);
+      hashMatches = match.metadata.documentHash === staticHash;
+    }
+    if (!hashMatches) continue;
     seen.add(place.id);
     const candidate: RankedCandidate = { place: scorePlace(place), facts, exact: false, lexicalScore: 0, vectorRank: rank + 1, vectorScore: match.score, fusionScore: 0 };
     if (!satisfiesConstraints(candidate, intent, context)) continue;
