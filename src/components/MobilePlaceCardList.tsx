@@ -146,9 +146,14 @@ export function MobilePlaceCardList({
             ? distanceFromPoint(place, userLocation)
             : null;
 
+        const borough = place.area && place.area !== "Stockholm" ? place.area : "";
         const addressText = place.address
-          ? `Stockholm, ${place.address}`
-          : `Stockholm, ${place.area}`;
+          ? (borough && !place.address.toLowerCase().includes(borough.toLowerCase())
+              ? `${place.address}, ${borough}`
+              : place.address)
+          : borough
+            ? `Stockholm, ${borough}`
+            : "Stockholm";
 
         return (
           <article

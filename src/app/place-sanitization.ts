@@ -95,6 +95,25 @@ function matchesWholeWordPhrase(text: string, phrase: string): boolean {
 
 const ROASTERY_NAME_PATTERN = /(^|[^\p{L}\p{N}])(roaster|roasters|roastery|rosteri|rosteriet|kafferosteri)($|[^\p{L}\p{N}])/iu;
 
+export function cleanStockholmAddress(address: string | undefined, resolvedArea: string): string | undefined {
+  if (!address) return undefined;
+  let cleaned = address.trim();
+  if (!cleaned) return undefined;
+  if (resolvedArea !== "Södermalm" && cleaned.includes("Södermalm")) {
+    cleaned = cleaned.replace(/,\s*Södermalm\b/gi, `, ${resolvedArea}`);
+  }
+  const parts = cleaned
+    .split(",")
+    .map((part) => part.trim())
+    .filter((part) => part.length > 0 && !/^central\s+stockholm$/i.test(part));
+
+  // If only generic "Stockholm" (or empty) remains after removing "Central Stockholm",
+  // return undefined so cards cleanly display Stockholm + the resolved borough.
+  const meaningful = parts.filter((part) => !/^stockholm$/i.test(part));
+  if (meaningful.length === 0) return undefined;
+  return parts.join(", ");
+}
+
 export function sanitizeAndAugmentPlaces(inputPlaces: PlaceInput[]): PlaceInput[] {
   // 1. Purge commercial chains
   const filtered = filterPublishedPlaces(inputPlaces).filter((p) => {
@@ -107,12 +126,10 @@ export function sanitizeAndAugmentPlaces(inputPlaces: PlaceInput[]): PlaceInput[
   const regionResolved = filtered.map((place) => {
     const baseTags = Array.isArray(place.tags) ? place.tags : [];
     const resolvedArea = resolveStockholmRegion(place);
-    let address = place.address;
-    if (address && resolvedArea !== "Södermalm" && address.includes("Södermalm")) {
-      address = address.replace(/,\s*Södermalm\b/gi, `, ${resolvedArea}`);
-    }
+    const address = cleanStockholmAddress(place.address, resolvedArea);
+    const hasCentralStockholmTag = baseTags.some((tag) => /^central\s+stockholm$/i.test(tag.trim()));
 
-    if (resolvedArea === place.area && address === place.address && Array.isArray(place.tags)) {
+    if (resolvedArea === place.area && address === place.address && !hasCentralStockholmTag && Array.isArray(place.tags)) {
       return place;
     }
 
@@ -122,7 +139,12 @@ export function sanitizeAndAugmentPlaces(inputPlaces: PlaceInput[]): PlaceInput[
       address,
       tags: Array.from(
         new Set([
-          ...baseTags.filter((tag) => !isBroadStockholmArea(tag) && (resolvedArea === "Södermalm" || tag !== "Södermalm")),
+          ...baseTags.filter(
+            (tag) =>
+              !isBroadStockholmArea(tag) &&
+              !/^central\s+stockholm$/i.test(tag.trim()) &&
+              (resolvedArea === "Södermalm" || tag !== "Södermalm"),
+          ),
           resolvedArea,
         ]),
       ),

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { sanitizeAndAugmentPlaces } from "../src/app/place-sanitization.ts";
+import { sanitizeAndAugmentPlaces, cleanStockholmAddress } from "../src/app/place-sanitization.ts";
 
 const raw = JSON.parse(fs.readFileSync(new URL("../public/data/places.json", import.meta.url), "utf8"));
 const livePlaces = Array.isArray(raw) ? raw : raw.places;
@@ -52,5 +52,28 @@ test("sanitizeAndAugmentPlaces preserves gold-standard Specialty coffee venues i
     "Johan & Nyström",
   ]) {
     assert.ok(specialtyNames.has(expected), `Expected gold-standard venue "${expected}" in Specialty coffee list`);
+  }
+});
+
+test("sanitizeAndAugmentPlaces removes 'Central Stockholm' from addresses and tags, prioritizing Stockholm and boroughs", () => {
+  assert.equal(cleanStockholmAddress("Central Stockholm, Stockholm", "Södermalm"), undefined);
+  assert.equal(cleanStockholmAddress("Stockholm, Central Stockholm, Stockholm", "Vasastan"), undefined);
+  assert.equal(
+    cleanStockholmAddress("Wollmar Yxkullsgatan 10, Central Stockholm, Stockholm", "Södermalm"),
+    "Wollmar Yxkullsgatan 10, Stockholm",
+  );
+
+  const sanitized = sanitizeAndAugmentPlaces(livePlaces);
+  for (const place of sanitized) {
+    assert.equal(
+      /central\s+stockholm/i.test(place.address ?? ""),
+      false,
+      `Expected no "Central Stockholm" in address for ${place.name}: ${place.address}`,
+    );
+    assert.equal(
+      (place.tags ?? []).some((tag) => /^central\s+stockholm$/i.test(tag.trim())),
+      false,
+      `Expected no "Central Stockholm" tag for ${place.name}`,
+    );
   }
 });
