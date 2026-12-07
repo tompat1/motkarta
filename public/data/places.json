@@ -375792,7 +375792,8 @@
           "value": "Coffee Shop / Café"
         }
       ],
-      "priceSEK": "$$"
+      "priceSEK": "$$",
+      "validationLabel": "closed_wrong_category"
     },
     {
       "id": 4100001005,
