@@ -57,6 +57,20 @@ Captured on `2026-12-07T01:59:43Z` against `https://preview-rag-qa-hybrid.motkar
 - Latency: `workerP50 = 2,742ms`, `workerP95 = 6,876ms` (exceeds `4,500ms` target); `httpP50 = 4,289ms`, `httpP95 = 7,159ms`.
 
 ### Blocking Findings Preventing Public Hybrid Promotion
-1. **`CONCIERGE_RATE_GATE` RPC timeouts (`5/8` queries):** `motkarta-concierge-ai-gate` intermittently timed out (`500ms` per stage / `1,000ms` across both stages) even under `14s` pacing, causing fail-closed `ai_rate_gate_unavailable` fallbacks.
-2. **Latency & partial synthesis fallback (`RAG-15`, `RAG-16`):** Live Gemma 4 multi-card synthesis took `2,936ms–4,459ms` (pushing `workerP95` to `6,876ms`) and omitted per-card rationales on `2/2` multi-card responses (`synthesis_partial_template_fallback`).
+1. **`CONCIERGE_RATE_GATE` RPC timeouts:** Even after raising the RPC timeout from `500ms` to `1,500ms` and short-circuiting redundant synthesis RPCs (`c0126b1`), `motkarta-concierge-ai-gate` still timed out at `1,500ms` on **3/6** post-rollout AI queries (`popular-french-gamla-stan`, `popular-sourdough-zinkensdamm`, `geo-slussen-500m`), indicating cold/cross-region latency on the single global Durable Object (`global-v1`).
+2. **Gemma 4 tail latency (`RAG-15`, `RAG-16`):** Compacting the synthesis prompt (`30 -> 10` prioritized facts/card, `max_tokens: 250`) and parallelizing catalog loads (`1,091–2,421ms -> 142–697ms`) cut `workerP50` from `2,742ms` to **`1,948ms`**, brought `control-tokyo-sushi` down to `1,413ms` and `geo-nordligaste` down to `4,167ms` (under `4.5s`), and eliminated partial fallback on `geo-near-drop-coffee` (`5/5` cards grounded). However, Gemma 4 (`26B` MoE) still exhibits high tail latency (`7,973ms` on `geo-near-drop-coffee`, `workerP95 = 9,617ms`).
 3. **Independent human holdout review pending (`RAG-12`, `RAG-20`):** Blinded review worksheet is ready in [`docs/ml/rag-holdout-human-review-packet.md`](rag-holdout-human-review-packet.md) and must be graded by genuine independent human reviewers before `RAG-24` sign-off.
+
+---
+
+## 4. Before / After Preview Optimization Capture (`dc4ef67` vs `c0126b1`, 2026-12-07)
+
+| Metric (8 AI-eligible diagnostic queries) | Baseline Preview (`dc4ef67`) | Optimized Preview (`c0126b1`) | Delta |
+| --- | ---: | ---: | --- |
+| Cold `catalog` stage latency | `1,091–2,421ms` | **`142–697ms`** | **~70% faster** |
+| `workerP50Ms` | `2,742ms` | **`1,948ms`** | **-29% (-794ms)** |
+| `control-tokyo-sushi` total worker latency | `5,407ms` | **`1,413ms`** | **-74% (-3,994ms)** |
+| `geo-nordligaste` total worker latency | `6,876ms` | **`4,167ms`** | **-39% (now < 4.5s)** |
+| `synthesis_partial_template_fallback` | `2/2` multi-card | `1/2` multi-card | Improved (`geo-near-drop-coffee` 5/5 grounded) |
+| `ai_rate_gate_unavailable` | `5/8` (`500ms` timeout) | `4/8` (`3/6` after rollout at `1,500ms`) | Short-circuited 2nd call; DO cold-hop root cause isolated |
+| `workerP95Ms` | `6,876ms` | `9,617ms` | Gemma 4 26B tail spike (`7,973ms` synthesis on 1 query) |
