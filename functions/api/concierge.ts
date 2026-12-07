@@ -3,13 +3,13 @@ import { enrichD1PlaceFromStatic } from '../../lib/place-catalog-merge.ts';
 import { filterPublishedPlaces, isClosedPlace, loadUnpublishedPlaces, type PlaceIdentity, type VisibilityDatabase } from '../../lib/place-visibility.ts';
 import { VERSIONS, type AiBinding, type ConciergePlace, type QueryContext, type VectorBinding } from '../../lib/concierge/contracts.ts';
 import { coordinates } from '../../lib/concierge/gates.ts';
-import { plainText, safeUrl, normalize } from '../../lib/concierge/facts.ts';
+import { normalize } from '../../lib/concierge/facts.ts';
 import { lexicalCandidates, fuseCandidates, resolveActiveGeoAnchor } from '../../lib/concierge/retrieval.ts';
 import { buildResponse } from '../../lib/concierge/response.ts';
 import { semanticCandidates, withinDeadline } from '../../lib/concierge/providers.ts';
 import { synthesize } from '../../lib/concierge/synthesis.ts';
 import { parseAction, parseIntent } from '../../lib/concierge/intent.ts';
-import { isProhibitedDomain, filterExternalWebResults, parseDuckDuckGoHtml, sanitizeExternalSearchQuery, PROHIBITED_DOMAINS } from '../../lib/concierge/web-search.ts';
+import { isProhibitedDomain, filterExternalWebResults, parseDuckDuckGoHtml, sanitizeExternalSearchQuery } from '../../lib/concierge/web-search.ts';
 
 export { extractStructuredFilters } from '../../lib/concierge/filters.ts';
 export { retrieveAndSynthesize } from '../../lib/concierge/response.ts';
@@ -29,7 +29,8 @@ export type Env = {
 export const DEFAULT_CONCIERGE_DEADLINE_MS = 4500;
 export const MAX_CONCIERGE_DEADLINE_MS = 12000;
 
-const CONCIERGE_CATALOG_CACHE_TTL_MS = 60_000;
+const CONCIERGE_CATALOG_CACHE_TTL_MS = 300_000;
+const RATE_GATE_RPC_TIMEOUT_MS = 1500;
 let conciergeCatalogCache: {
   db: Env['DB'];
   expiresAt: number;
@@ -200,10 +201,16 @@ export function validateRequest(value: unknown): { query: string; context: Query
     },
   };
 }
-export async function requestAiPermit(env: Env, key: string, units: number, outStatus?: { reason?: string }): Promise<boolean> {
+export async function requestAiPermit(
+  env: Env,
+  key: string,
+  units: number,
+  outStatus?: { reason?: string },
+  timeoutMs = RATE_GATE_RPC_TIMEOUT_MS,
+): Promise<boolean> {
   if (env.CONCIERGE_RATE_LIMITER) {
     try {
-      const res = await withinDeadline(env.CONCIERGE_RATE_LIMITER.limit({ key }), 150);
+      const res = await withinDeadline(env.CONCIERGE_RATE_LIMITER.limit({ key }), 250);
       if (!res.success) {
         if (outStatus) outStatus.reason = 'ai_rate_gate_closed';
         return false;
@@ -223,7 +230,7 @@ export async function requestAiPermit(env: Env, key: string, units: number, outS
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ key, units }),
-    })), 500);
+    })), Math.max(250, Math.min(RATE_GATE_RPC_TIMEOUT_MS, timeoutMs)));
     if (!response.ok) {
       if (response.status >= 500) {
         if (outStatus) outStatus.reason = 'ai_rate_gate_unavailable';
@@ -268,7 +275,21 @@ export async function processConciergeQuery(
     blocked = conciergeCatalogCache.blocked;
     sourceNamespace = conciergeCatalogCache.sourceNamespace;
   } else {
-    if (env.DB) {
+    // Fetch D1 and static ASSETS snapshot concurrently to cut cold-start catalog latency
+    // while preserving fail-closed D1 publication visibility checks.
+    const assetPromise: Promise<ConciergePlace[]> = (env.ASSETS && requestUrl)
+      ? env.ASSETS.fetch(new URL('/data/places.json', requestUrl).toString())
+        .then(async (assetRes) => {
+          if (!assetRes.ok) return [];
+          const json = await assetRes.json() as ConciergePlace[] | { places?: ConciergePlace[] };
+          const assetPlaces = Array.isArray(json) ? json : json.places;
+          return Array.isArray(assetPlaces) ? assetPlaces : [];
+        })
+        .catch(() => [])
+      : Promise.resolve([]);
+
+    const d1Promise = (async () => {
+      if (!env.DB) return;
       try {
         places = await withinDeadline(loadPlacesFromD1(env.DB), budget >= 8000 ? 3000 : 1800);
         blocked = places.filter(isClosedPlace);
@@ -281,48 +302,39 @@ export async function processConciergeQuery(
           publicationAvailable = false;
         }
       }
-    }
-    if (env.ASSETS && requestUrl) {
-      try {
-        const assetRes = await env.ASSETS.fetch(new URL('/data/places.json', requestUrl).toString());
-        if (assetRes.ok) {
-          const json = await assetRes.json() as ConciergePlace[] | { places?: ConciergePlace[] };
-          const assetPlaces = Array.isArray(json) ? json : json.places;
-          if (Array.isArray(assetPlaces) && assetPlaces.length > 0) {
-            blocked.push(...assetPlaces.filter(isClosedPlace));
-            if (!places.length) {
-              places = assetPlaces;
-              sourceNamespace = 'published_dataset';
-            } else {
-              const byId = new Map(places.map((p) => [p.id, p]));
-              const byOsm = new Map<string, ConciergePlace>();
-              const byNameArea = new Map<string, ConciergePlace>();
-              for (const p of places) {
-                if (p.osmIdentity) byOsm.set(p.osmIdentity, p);
-                const na = `${normalize(p.name)}::${normalize(p.area || '')}`;
-                if (na) byNameArea.set(na, p);
-              }
-              for (const ap of assetPlaces) {
-                const nameArea = `${normalize(ap.name)}::${normalize(ap.area || '')}`;
-                const existing =
-                  byId.get(ap.id) ??
-                  (ap.osmIdentity ? byOsm.get(ap.osmIdentity) : undefined) ??
-                  (nameArea ? byNameArea.get(nameArea) : undefined);
-                if (existing) {
-                  enrichD1PlaceFromStatic(existing, ap as Record<string, any>);
-                  continue;
-                }
+    })();
 
-                places.push(ap);
-                byId.set(ap.id, ap);
-                if (ap.osmIdentity) byOsm.set(ap.osmIdentity, ap);
-                if (nameArea) byNameArea.set(nameArea, ap);
-              }
-            }
-          }
+    const [assetPlaces] = await Promise.all([assetPromise, d1Promise]);
+    if (assetPlaces.length > 0) {
+      blocked.push(...assetPlaces.filter(isClosedPlace));
+      if (!places.length) {
+        places = assetPlaces;
+        sourceNamespace = 'published_dataset';
+      } else {
+        const byId = new Map(places.map((p) => [p.id, p]));
+        const byOsm = new Map<string, ConciergePlace>();
+        const byNameArea = new Map<string, ConciergePlace>();
+        for (const p of places) {
+          if (p.osmIdentity) byOsm.set(p.osmIdentity, p);
+          const na = `${normalize(p.name)}::${normalize(p.area || '')}`;
+          if (na) byNameArea.set(na, p);
         }
-      } catch {
-        // bounded unavailable response below
+        for (const ap of assetPlaces) {
+          const nameArea = `${normalize(ap.name)}::${normalize(ap.area || '')}`;
+          const existing =
+            byId.get(ap.id) ??
+            (ap.osmIdentity ? byOsm.get(ap.osmIdentity) : undefined) ??
+            (nameArea ? byNameArea.get(nameArea) : undefined);
+          if (existing) {
+            enrichD1PlaceFromStatic(existing, ap as Record<string, any>);
+            continue;
+          }
+
+          places.push(ap);
+          byId.set(ap.id, ap);
+          if (ap.osmIdentity) byOsm.set(ap.osmIdentity, ap);
+          if (nameArea) byNameArea.set(nameArea, ap);
+        }
       }
     }
     places = publicationAvailable ? filterPublishedPlaces(places, blocked) : [];
@@ -357,13 +369,18 @@ export async function processConciergeQuery(
   const activeAnchor = resolveActiveGeoAnchor(intent, places);
   const canRetrieve = !intent.outsideStockholm && !intent.excludedBrandRequested && !intent.openNow && !(intent.near && !context.location);
   const hasStageRateGate = Boolean(clientKey !== undefined);
+  let rateGateUnavailable = false;
 
   if (allowAI && canRetrieve && env.CONCIERGE_RETRIEVAL_MODE === 'hybrid') {
     if (env.AI && env.CONCIERGE_INDEX && env.CONCIERGE_MIN_SIMILARITY?.trim() && Number.isFinite(threshold) && threshold >= 0 && threshold <= 1) {
       const gateStatus: { reason?: string } = {};
-      const permitted = hasStageRateGate ? await requestAiPermit(env, clientKey!, 1, gateStatus) : true;
+      const permitted = hasStageRateGate
+        ? await requestAiPermit(env, clientKey!, 1, gateStatus, deadline - Date.now())
+        : true;
       if (!permitted) {
-        fallbacks.push(gateStatus.reason ?? 'ai_rate_gate_closed');
+        const reason = gateStatus.reason ?? 'ai_rate_gate_closed';
+        if (reason === 'ai_rate_gate_unavailable') rateGateUnavailable = true;
+        fallbacks.push(reason);
       } else {
         const semanticStarted = Date.now();
         try {
@@ -404,7 +421,9 @@ export async function processConciergeQuery(
   if (allowAI && env.CONCIERGE_SYNTHESIS_MODE === 'constrained' && result.cards.length > 0 && result.cards.length <= 5) {
     if (env.AI && deadline - Date.now() > 100) {
       const gateStatus: { reason?: string } = {};
-      const permitted = hasStageRateGate ? await requestAiPermit(env, clientKey!, 1, gateStatus) : true;
+      const permitted = rateGateUnavailable
+        ? (gateStatus.reason = 'ai_rate_gate_unavailable', false)
+        : (hasStageRateGate ? await requestAiPermit(env, clientKey!, 1, gateStatus, deadline - Date.now()) : true);
       if (!permitted) {
         const reason = gateStatus.reason ?? 'ai_rate_gate_closed';
         if (!fallbacks.includes(reason)) fallbacks.push(reason);
