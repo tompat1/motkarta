@@ -1,9 +1,9 @@
 # Motkarta Concierge — Blinded Independent Human Holdout Review Packet (RAG-12 / RAG-20)
 
-**Status:** `AWAITING INDEPENDENT HUMAN GRADING` (cannot be self-certified by AI agents)  
-**Governing Plan:** [`docs/ml/MOTKARTA_RAG_QUALITY_ASSURANCE.md`](MOTKARTA_RAG_QUALITY_ASSURANCE.md)  
-**Primary Holdout Split:** `tests/fixtures/concierge/queries.json` (`split == "holdout"`, 40 queries)  
-**Secondary Semantic Dish→Cuisine Holdout:** `tests/fixtures/concierge/holdout-queries-v2.json` (20 queries)  
+**Status:** `AWAITING INDEPENDENT HUMAN GRADING` (cannot be self-certified by AI agents)
+**Governing Plan:** [`docs/ml/MOTKARTA_RAG_QUALITY_ASSURANCE.md`](MOTKARTA_RAG_QUALITY_ASSURANCE.md)
+**Primary Holdout Split:** `tests/fixtures/concierge/queries.json` (`split == "holdout"`, 40 queries)
+**Secondary Semantic Dish→Cuisine Holdout:** `tests/fixtures/concierge/holdout-queries-v2.json` (20 queries)
 
 ---
 
