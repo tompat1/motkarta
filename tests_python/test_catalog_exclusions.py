@@ -117,6 +117,8 @@ def test_commercial_chains_are_excluded():
         "Nespresso",
         "Kahls",
         "Bönor och Blad",
+        "Hemmakväll",
+        "Hemmakvall",
     ]
     for chain in chains:
         assert is_excluded_catalog_name(chain), f"Expected {chain} to be excluded"

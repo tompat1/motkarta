@@ -36,6 +36,8 @@ const EXCLUDED_COMMERCIAL_CHAINS = [
   "bönor och blad",
   "bonor & blad",
   "bonor och blad",
+  "hemmakväll",
+  "hemmakvall",
 ];
 
 const PRIME_SPECIALTY_PATTERNS = [

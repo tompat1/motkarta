@@ -22,7 +22,7 @@ test("published catalog and SQL seeds contain no O'Learys entries or dependent r
   for (const file of ["seeds/seed-places.sql", "seeds/seed-osm.sql"]) {
     const sql = readFileSync(new URL(`../drizzle/${file}`, import.meta.url), "utf8");
     assert.equal(isExcludedCatalogName(sql), false);
-    assert.doesNotMatch(sql, /\b(?:1745655804|2454920710|870110783|710212268|1707636603|11993313340|1622348307|4133378355)\b/);
+    assert.doesNotMatch(sql, /\b(?:1745655804|2454920710|870110783|710212268|1707636603|11993313340|1622348307|4133378355|2447090758|3774966806|2530965667)\b/);
   }
 });
 
@@ -110,6 +110,8 @@ test("commercial chains like Pizza Hut, Max, McDonalds, and Subway are excluded 
     "Nespresso",
     "Kahls",
     "Bönor och Blad",
+    "Hemmakväll",
+    "Hemmakvall",
   ];
   for (const chain of chains) {
     assert.equal(isExcludedCatalogName(chain), true, `Expected ${chain} to be excluded`);
