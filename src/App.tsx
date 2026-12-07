@@ -2920,7 +2920,7 @@ function AppContent({
                         e.preventDefault();
                         handleSelectAutocompleteItem(item);
                       }}
-                      onMouseEnter={() => setAutocompleteIndex(itemIdx)}
+                      onMouseMove={() => { if (autocompleteIndex !== itemIdx) setAutocompleteIndex(itemIdx); }}
                     >
                       <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                         {item.kind === "cuisine" ? (
@@ -2969,7 +2969,7 @@ function AppContent({
                         e.preventDefault();
                         handleSelectAutocompleteItem({ value: prompt, isPrompt: true });
                       }}
-                      onMouseEnter={() => setAutocompleteIndex(itemIdx)}
+                      onMouseMove={() => { if (autocompleteIndex !== itemIdx) setAutocompleteIndex(itemIdx); }}
                     >
                       <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                         <Sparkle size={13} style={{ color: "var(--color-water)" }} />
@@ -3355,7 +3355,7 @@ function AppContent({
                             e.preventDefault();
                             handleSelectAutocompleteItem(item);
                           }}
-                          onMouseEnter={() => setAutocompleteIndex(itemIdx)}
+                          onMouseMove={() => { if (autocompleteIndex !== itemIdx) setAutocompleteIndex(itemIdx); }}
                         >
                           <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                             {item.kind === "cuisine" ? (
@@ -3404,7 +3404,7 @@ function AppContent({
                             e.preventDefault();
                             handleSelectAutocompleteItem({ value: prompt, isPrompt: true });
                           }}
-                          onMouseEnter={() => setAutocompleteIndex(itemIdx)}
+                          onMouseMove={() => { if (autocompleteIndex !== itemIdx) setAutocompleteIndex(itemIdx); }}
                         >
                           <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                             <Sparkle size={13} style={{ color: "var(--color-water)" }} />

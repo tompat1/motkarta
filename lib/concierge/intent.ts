@@ -161,9 +161,15 @@ function parseSingleIntent(query: string, context: QueryContext = {}) {
     ...(geoExtreme ? ['nordligaste', 'nordligast', 'sydligaste', 'sydligast', 'ostligaste', 'ostligast', 'vastligaste', 'vastligast', 'langst', 'norrut', 'soderut', 'osterut', 'vasterut', 'northernmost', 'southernmost', 'easternmost', 'westernmost', 'furthest', 'farthest', 'north', 'south', 'east', 'west', 'mest', 'centrala', 'central', 'mitt', 'most', 'closest', 'center', 'centrum', 'narmast'] : []),
     ...(geoQuadrant ? ['norra', 'sodra', 'ostra', 'vastra', 'north', 'south', 'east', 'west', 'northern', 'southern', 'eastern', 'western', 'stockholm'] : []),
   ]);
+  const transitTokens = new Set([
+    'tunnelbana', 'tunnelbanan', 'tbana', 'bana', 'pendeltag', 'pendeltaget',
+    'tvarbanan', 'metro', 'subway', 'station', 'stationen', 'transit',
+    'train', 'commuter', 'public', 'transport', 'kollektivtrafik', 'bus', 'buss',
+  ]);
   const terms = queryTerms(positive).filter((token) =>
     !localityTokens.has(token) &&
     !(waterfront && waterfrontTokens.has(token)) &&
+    !(filters.near_public_transport && transitTokens.has(token)) &&
     !geoTokens.has(token) &&
     !isPriceOrCurrencyNumber(token) &&
     !['under', 'below', 'less', 'than', 'max', 'hogst', 'sek', 'kr', 'kronor'].includes(token)

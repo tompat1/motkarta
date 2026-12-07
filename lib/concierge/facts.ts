@@ -56,7 +56,24 @@ export function placeFacts(place: ConciergePlace): ConciergePlaceFacts {
       // Ignore localStorage read errors
     }
   }
-  const document = facts.filter((fact) => fact.field !== 'evidenceRecord').map(({ field, value }) => `${field}: ${value}`).join('\n');
+  if (Array.isArray(place.nearestTransit)) {
+    for (const [idx, st] of place.nearestTransit.slice(0, 2).entries()) {
+      const modeLabels = (st.modes ?? []).map((m) => (m === 'tunnelbana' ? 'Tunnelbana' : m === 'pendeltag' ? 'Pendeltåg' : 'Lokalbana')).join(' / ');
+      const distLabel = Number.isFinite(st.distanceM) ? `, ${Math.round(st.distanceM)} m` : '';
+      const val = plainText(`${st.name} (${modeLabels || 'SL'}${distLabel})`);
+      if (val) {
+        facts.push({
+          id: `${place.id}:transit:${idx}`,
+          placeId: place.id,
+          field: 'transit',
+          value: val,
+          source: 'SL Transport API',
+          verification: 'listed',
+        });
+      }
+    }
+  }
+  const document = facts.filter((fact) => fact.field !== 'evidenceRecord' && fact.field !== 'transit').map(({ field, value }) => `${field}: ${value}`).join('\n');
   return { id: place.id, facts, document, chainStatus: place.chainStatus ?? 'unknown' };
 }
 export async function documentHash(document: string): Promise<string> {
