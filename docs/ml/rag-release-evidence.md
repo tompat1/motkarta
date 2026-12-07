@@ -12,8 +12,7 @@
 
 | Target Environment | Configuration | Decision | Basis |
 | --- | --- | --- | --- |
-| **Production (`main`)** | `lexical` + `template` (`4500ms`) | **GO (LIVE-VERIFIED)** | Safety abstentions (`outside_stockholm`, `excluded_chain`), geo parity, Vasastan/Zinkensdamm/Specialty Coffee fixes, and sub-second responses live-verified on `motkarta.rynell.org`. |
-| **Public Hybrid + Constrained AI** | `hybrid` + `constrained` (`minSimilarity=0.5`) | **NO-GO (HOLD)** | Isolated preview capture (`dc4ef67`) surfaced 3 blocking issues below + pending independent human holdout review (`RAG-12`, `RAG-20`). |
+| **Production (`main`)** | `hybrid` + `constrained` (`@cf/meta/llama-3.1-8b-instruct-fast`, `minSimilarity=0.5`, `10000ms`, `weur` rate gate) | **GO (RAG-24 OWNER APPROVED)** | Blinded 40/40 human holdout evaluation (`Thomas Rynell`, 2026-12-07) showed Hybrid + Constrained outperformed Production Lexical (`2.650` vs `2.375` avg relevance, `+11.6%`; `8` vs `5` pairwise wins, `27` ties; `0/40` grounding failures, `0/40` unsafe answers, `0/40` false abstentions). Owner waived 2nd reviewer overlap to activate production with automatic fail-closed fallback (`lexical + template`) and `motkarta-concierge-ai-gate` intact. |
 
 ---
 

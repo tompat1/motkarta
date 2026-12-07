@@ -13,11 +13,21 @@ import { processConciergeQuery, validateRequest } from '../functions/api/concier
 const rawCatalog = JSON.parse(fs.readFileSync(new URL('../public/data/places.json', import.meta.url), 'utf8'));
 const livePlaces = Array.isArray(rawCatalog) ? rawCatalog : rawCatalog.places;
 
-test('RAG-01: wrangler.toml keeps conservative lexical + template defaults and 4500ms deadline', () => {
+test('RAG-24: wrangler.toml activates owner-approved hybrid + constrained fast Llama 3.1 8B production RAG behind rate gate', () => {
   const wrangler = fs.readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
-  assert.match(wrangler, /CONCIERGE_RETRIEVAL_MODE\s*=\s*"lexical"/);
-  assert.match(wrangler, /CONCIERGE_SYNTHESIS_MODE\s*=\s*"template"/);
-  assert.match(wrangler, /CONCIERGE_DEADLINE_MS\s*=\s*"4500"/);
+  assert.match(wrangler, /CONCIERGE_RETRIEVAL_MODE\s*=\s*"hybrid"/);
+  assert.match(wrangler, /CONCIERGE_SYNTHESIS_MODE\s*=\s*"constrained"/);
+  assert.match(wrangler, /CONCIERGE_SYNTHESIS_MODEL\s*=\s*"@cf\/meta\/llama-3\.1-8b-instruct-fast"/);
+  assert.match(wrangler, /CONCIERGE_MIN_SIMILARITY\s*=\s*"0\.5"/);
+  assert.match(wrangler, /CONCIERGE_DEADLINE_MS\s*=\s*"10000"/);
+  assert.match(wrangler, /service\s*=\s*"motkarta-concierge-ai-gate"/);
+});
+
+test('RAG-02: resolveCatalogPlaceAnchor ignores generic transit nouns and short 2-letter venue names like An', async () => {
+  const { resolveCatalogPlaceAnchor } = await import('../lib/concierge/geography.ts');
+  const shortPlace = { id: 9999, name: 'An', kind: 'Restaurant', area: 'Södermalm', latitude: 59.315, longitude: 18.07 };
+  assert.equal(resolveCatalogPlaceAnchor('restaurang nära tunnelbanan', [shortPlace]), null);
+  assert.equal(resolveCatalogPlaceAnchor('coffee near public transport', [shortPlace]), null);
 });
 
 test('RAG-02: hydrateSemanticMatches enforces explicit radius, anchor exclusion, and geoExtreme fusion parity', async () => {

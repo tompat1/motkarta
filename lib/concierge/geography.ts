@@ -317,14 +317,21 @@ export function resolveCatalogPlaceAnchor(query: string, places: ConciergePlace[
   const afterCue = norm.match(/\b(?:nara|vid|intill|bredvid|runt|kring|fran|near|close to|next to|around|by|from|of)\s+([a-z0-9 ]{3,40})$/);
   if (!afterCue) return null;
   const target = afterCue[1].trim();
-  if (!target || target === 'mig' || target === 'me' || target === 'stockholm') return null;
+  const GENERIC_PLACE_ANCHOR_TARGETS = new Set([
+    'mig', 'me', 'stockholm', 'tunnelbanan', 'tunnelbana', 't bana', 'tbana',
+    'pendeltag', 'pendeltaget', 'public transport', 'subway', 'metro', 'station', 'stationen', 'transit', 'train',
+  ]);
+  if (!target || GENERIC_PLACE_ANCHOR_TARGETS.has(target)) return null;
 
   let best: ConciergePlace | null = null;
   for (const place of places) {
     if (!coordinates(place) || !place.name) continue;
     const pNorm = normalize(place.name);
-    if (pNorm === target || (target.length >= 5 && (pNorm.includes(target) || target.includes(pNorm)))) {
-      if (!best || pNorm.length < normalize(best.name).length) {
+    if (pNorm.length < 3) continue;
+    const exactMatch = pNorm === target;
+    const phraseMatch = target.length >= 5 && pNorm.length >= 4 && (includesPhrase(pNorm, target) || includesPhrase(target, pNorm));
+    if (exactMatch || phraseMatch) {
+      if (!best || pNorm.length > normalize(best.name).length) {
         best = place;
       }
     }

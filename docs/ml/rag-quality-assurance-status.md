@@ -7,10 +7,7 @@
 **Blinded Human Holdout Packet:** [`docs/ml/rag-holdout-human-review-packet.md`](rag-holdout-human-review-packet.md)
 **Release Evidence Summary:** [`docs/ml/rag-release-evidence.md`](rag-release-evidence.md)
 **Updated:** 2026-12-07
-**Overall release decision:** **GO (LIVE-VERIFIED)** for conservative **lexical + template (`4500ms`)** in production; **NO-GO (HOLD)** for public hybrid + constrained AI until:
-1. `CONCIERGE_RATE_GATE` (`motkarta-concierge-ai-gate`) intermittent `500ms`/`1000ms` timeouts (`ai_rate_gate_unavailable` on 5/8 paced preview queries) are diagnosed and fixed;
-2. Gemma 4 multi-card latency (`2,936ms`–`4,459ms` synthesis alone; `workerP95 = 6,876ms` > `4,500ms` target) and `synthesis_partial_template_fallback` (2/2 multi-card constrained responses) are improved;
-3. Genuine independent human relevance grading on the untouched 40-query holdout set (`RAG-12`, `RAG-20`) passes and owner signs off (`RAG-24`).
+**Overall release decision:** **GO (RAG-24 OWNER APPROVED, 2026-12-07)** for full public **hybrid + constrained (`@cf/meta/llama-3.1-8b-instruct-fast`, `minSimilarity=0.5`, `10000ms`)** in production (`https://motkarta.rynell.org`), backed by `3,292` verified Vectorize vectors, D1/Vectorize `vectorId`+hash hydration, `weur` rate-gate Durable Object, 318 SL rail stations, and a completed **40/40 blinded human holdout review** (`2.650` vs `2.375` avg relevance, `+11.6%`; `8` vs `5` wins; `0` grounding failures, `0` unsafe answers, `0` false abstentions; owner waived 2nd reviewer overlap). Automatic fail-closed fallback to `lexical + template` remains active on any rate-gate, AI, or Vectorize outage.
 
 ---
 
