@@ -47,9 +47,18 @@ def test_stockholm_polygon_and_map_publication_gate():
         }
     )
 
-    # Energikällan (Älta/Tyresö) is outside the polygon and uncurated -> blocked even with "Stockholm" text
-    assert not point_in_stockholm_polygon(59.2369, 18.1922)
-    assert not is_stockholm_municipality_place(59.2369, 18.1922, area="Söderort", address="Söderort, Stockholm")
+    # Solna (outside official Stockholms kommun polygon) & Energikällan (Älta/Tyresö > 7.5km) are blocked when uncurated
+    assert not point_in_stockholm_polygon(59.3587, 17.9988)
+    assert not passes_map_publication_gate(
+        {
+            "name": "Uncurated Solna Place",
+            "latitude": 59.3587,
+            "longitude": 17.9988,
+            "area": "Solna",
+            "sourceFacts": [{"source": "OpenStreetMap"}],
+            "cuisine": "Swedish",
+        }
+    )
     assert not passes_map_publication_gate(
         {
             "name": "Energikällan",
@@ -102,24 +111,32 @@ def test_stockholm_polygon_and_map_publication_gate():
         }
     )
 
-    # Outer Stockholms stad (>9 km, e.g. Kista/Farsta): bare OSM node blocked, structured/curated allowed
+    # Outer Stockholms stad (>7.5 km, e.g. Kista/Farsta): uncurated OSM blocked, curated or admin/visitor-confirmed allowed
     assert not passes_map_publication_gate(
         {
-            "name": "Bare Outer Node",
-            "latitude": 59.403,
-            "longitude": 17.944,
-            "area": "Kista",
-            "sourceFacts": [],
-            "cuisine": "",
-        }
-    )
-    assert passes_map_publication_gate(
-        {
-            "name": "Structured Outer Place",
+            "name": "Uncurated Outer OSM Place",
             "latitude": 59.403,
             "longitude": 17.944,
             "area": "Kista",
             "sourceFacts": [{"source": "OpenStreetMap"}],
             "cuisine": "Swedish",
+        }
+    )
+    assert passes_map_publication_gate(
+        {
+            "name": "Admin Confirmed Outer Place",
+            "latitude": 59.403,
+            "longitude": 17.944,
+            "area": "Kista",
+            "candidateSourceType": "admin_entry",
+        }
+    )
+    assert passes_map_publication_gate(
+        {
+            "name": "Visitor Confirmed Outer Place",
+            "latitude": 59.403,
+            "longitude": 17.944,
+            "area": "Kista",
+            "tags": ["User Approved"],
         }
     )
