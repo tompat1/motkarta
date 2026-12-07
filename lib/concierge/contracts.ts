@@ -3,7 +3,7 @@ import type { PlaceInput, ScoredPlace } from '../scoring.ts';
 export const VERSIONS = {
   schema: 'concierge-response-v1', corpus: 'concierge-facts-v1',
   lexical: 'concierge-lexical-v3', hybrid: 'concierge-hybrid-v3',
-  prompt: 'concierge-synthesis-v3', scorer: 'transparent-scorer-v1.1',
+  prompt: 'concierge-synthesis-v3', scorer: 'transparent-scorer-v1.2',
 } as const;
 export const EMBEDDING_MODEL = '@cf/baai/bge-m3';
 export const EMBEDDING_DIMENSIONS = 1024;
@@ -11,7 +11,7 @@ export const SYNTHESIS_MODEL = '@cf/google/gemma-4-26b-a4b-it';
 export type Locale = 'sv' | 'en';
 export type Coordinates = { latitude: number; longitude: number };
 export type ChatMessage = { role: 'user' | 'assistant'; content: string; timestamp?: number | string };
-export type QueryContext = { language?: Locale; location?: Coordinates; radiusKm?: number; messages?: ChatMessage[] };
+export type QueryContext = { language?: Locale; location?: Coordinates; radiusKm?: number; messages?: ChatMessage[]; allowWebSearch?: boolean };
 export type SourceFact = {
   id: string; placeId: number; field: string; value: string;
   source: string; url?: string; license?: string; capturedAt?: string;

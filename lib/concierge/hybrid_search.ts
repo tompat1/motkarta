@@ -16,6 +16,14 @@ export interface FusionOptions {
    * Whether this search is for an entire district/region (disables whole-district name suppression).
    */
   isDistrictQuery?: boolean;
+  /**
+   * Preserve geographic extreme ordering (northernmost, southernmost, etc.) after RRF fusion.
+   */
+  geoExtreme?: import('./geography.ts').GeoExtreme | null;
+  /**
+   * Preserve proximity-anchor ordering after RRF fusion.
+   */
+  hasGeoAnchor?: boolean;
 }
 
 /**
@@ -66,11 +74,23 @@ export function reciprocalRankFusion(
   });
 
   // Sort candidates by priority:
+  // 0. Geographic extreme or proximity anchor ordering (parity with lexical path)
   // 1. Exact matches first
   // 2. Highest fusion score
   // 3. Recommendation score + data completeness bonus
   // 4. Stable place ID
   candidates.sort((a, b) => {
+    if (options.geoExtreme) {
+      if (options.geoExtreme === 'northernmost') return (b.place.latitude ?? 0) - (a.place.latitude ?? 0);
+      if (options.geoExtreme === 'southernmost') return (a.place.latitude ?? 0) - (b.place.latitude ?? 0);
+      if (options.geoExtreme === 'easternmost') return (b.place.longitude ?? 0) - (a.place.longitude ?? 0);
+      if (options.geoExtreme === 'westernmost') return (a.place.longitude ?? 0) - (b.place.longitude ?? 0);
+      if (options.geoExtreme === 'most_central') return (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity);
+    }
+    if (options.hasGeoAnchor) {
+      const distDiff = (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity);
+      if (Math.abs(distDiff) > 0.08) return distDiff;
+    }
     if (Number(b.exact) !== Number(a.exact)) {
       return Number(b.exact) - Number(a.exact);
     }

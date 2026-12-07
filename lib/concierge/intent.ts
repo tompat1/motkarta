@@ -94,8 +94,16 @@ function parseSingleIntent(query: string, context: QueryContext = {}) {
   }
   const area = rawArea;
   const excludedBrandRequested = policy.excludedChains.some((name) => includesPhrase(positive, name));
-  const outsideStockholm = policy.excludedLocalities.some((value) => includesPhrase(positive, value));
   const normPositive = normalize(positive);
+  const foreignLocalities = (policy as { foreignLocalities?: string[] }).foreignLocalities ?? [];
+  const hasExplicitStockholmCue = Boolean(area) || includesPhrase(positive, 'stockholm') || includesPhrase(positive, 'sthlm');
+  const foreignLocalityIntent = !hasExplicitStockholmCue && foreignLocalities.some((loc) => {
+    const normLoc = normalize(loc);
+    if (!normLoc) return false;
+    const escaped = normLoc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`\\b(in|i|pa|near|nara|around|vid|fran|to|till)\\s+${escaped}\\b`, 'i').test(normPositive);
+  });
+  const outsideStockholm = policy.excludedLocalities.some((value) => includesPhrase(positive, value)) || foreignLocalityIntent;
   const dishes = [...new Set(
     dishIntentMatchers()
       .filter(([word]) => includesPhrase(positive, word))

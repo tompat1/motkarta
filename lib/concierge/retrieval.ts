@@ -295,6 +295,73 @@ export function dataCompletenessBonus(candidate: RankedCandidate): number {
   return 0;
 }
 
+export function resolveActiveGeoAnchor(intent: Intent, places: ConciergePlace[]): GeoAnchor | null {
+  if (intent.geoAnchor) return intent.geoAnchor;
+  if (hasProximityCue(intent.positive)) {
+    return resolveCatalogPlaceAnchor(intent.positive, places);
+  }
+  return null;
+}
+
+export function applyGeoCandidateAnnotations(
+  candidate: RankedCandidate,
+  intent: Intent,
+  activeAnchor: GeoAnchor | null,
+): boolean {
+  const place = candidate.place;
+  const sv = intent.language === 'sv';
+  if (activeAnchor) {
+    if (activeAnchor.excludePlaceId === place.id) return false;
+    if (!coordinates(place)) return false;
+    const dist = distanceKm(activeAnchor, place);
+    candidate.distanceKm = dist;
+    const distLabel = dist < 1 ? `${Math.round(dist * 1000)} m` : `${dist.toFixed(1)} km`;
+    candidate.geoSummary = sv
+      ? `${distLabel} från ${activeAnchor.name}`
+      : `${distLabel} from ${activeAnchor.name}`;
+    return true;
+  }
+  if (intent.geoExtreme === 'most_central') {
+    if (!coordinates(place)) return false;
+    const dist = distanceKm(STOCKHOLM_CENTER, place);
+    candidate.distanceKm = dist;
+    const distLabel = dist < 1 ? `${Math.round(dist * 1000)} m` : `${dist.toFixed(1)} km`;
+    candidate.geoSummary = sv
+      ? `${distLabel} från Sergels Torg`
+      : `${distLabel} from Sergels Torg`;
+    return true;
+  }
+  if (intent.geoExtreme) {
+    if (!coordinates(place)) return false;
+    if (intent.geoExtreme === 'northernmost') {
+      candidate.geoSummary = sv ? `Långt norrut (${place.latitude.toFixed(3)}°N)` : `Northern Stockholm (${place.latitude.toFixed(3)}°N)`;
+    } else if (intent.geoExtreme === 'southernmost') {
+      candidate.geoSummary = sv ? `Långt söderut (${place.latitude.toFixed(3)}°N)` : `Southern Stockholm (${place.latitude.toFixed(3)}°N)`;
+    } else if (intent.geoExtreme === 'easternmost') {
+      candidate.geoSummary = sv ? `Långt österut (${place.longitude.toFixed(3)}°E)` : `Eastern Stockholm (${place.longitude.toFixed(3)}°E)`;
+    } else if (intent.geoExtreme === 'westernmost') {
+      candidate.geoSummary = sv ? `Långt västerut (${place.longitude.toFixed(3)}°E)` : `Western Stockholm (${place.longitude.toFixed(3)}°E)`;
+    }
+    return true;
+  }
+  return true;
+}
+
+export function filterCandidatesByAnchorRadius(
+  candidates: RankedCandidate[],
+  intent: Intent,
+  activeAnchor: GeoAnchor | null,
+): RankedCandidate[] {
+  if (!activeAnchor) return candidates;
+  const primaryRadius = intent.geoRadiusKm ?? 1.2;
+  const withinPrimary = candidates.filter((c) => (c.distanceKm ?? Infinity) <= primaryRadius);
+  if (withinPrimary.length >= 3 || intent.geoRadiusKm !== null) {
+    return withinPrimary;
+  }
+  const withinFallback = candidates.filter((c) => (c.distanceKm ?? Infinity) <= 2.5);
+  return withinFallback.length > 0 ? withinFallback : withinPrimary;
+}
+
 export function lexicalCandidates(query: string, places: ConciergePlace[], context: QueryContext = {}): RankedCandidate[] {
   const intent = parseIntent(query, context);
   if (intent.outsideStockholm || intent.excludedBrandRequested || intent.openNow || ((intent.near || context.radiusKm !== undefined) && !coordinates(context.location))) return [];
@@ -311,7 +378,6 @@ export function lexicalCandidates(query: string, places: ConciergePlace[], conte
   const excludedNames = new Set((intent.excludedPlaceNames ?? []).map(normalize));
   const candidates: RankedCandidate[] = [];
   const seen = new Set<number>();
-  const sv = intent.language === 'sv';
   for (const place of places) {
     if (seen.has(place.id) || (namedIds.size && !namedIds.has(place.id)) || !eligiblePlace(place)) continue;
     if (activeAnchor?.excludePlaceId === place.id) continue;
@@ -394,49 +460,11 @@ export function lexicalCandidates(query: string, places: ConciergePlace[], conte
     };
     const candidate: RankedCandidate = { place: scorePlace(place, preferences), facts, exact, lexicalScore, fusionScore: 0 };
     if (!satisfiesConstraints(candidate, intent, context)) continue;
-
-    if (activeAnchor) {
-      if (!coordinates(place)) continue;
-      const dist = distanceKm(activeAnchor, place);
-      candidate.distanceKm = dist;
-      const distLabel = dist < 1 ? `${Math.round(dist * 1000)} m` : `${dist.toFixed(1)} km`;
-      candidate.geoSummary = sv
-        ? `${distLabel} från ${activeAnchor.name}`
-        : `${distLabel} from ${activeAnchor.name}`;
-    } else if (intent.geoExtreme === 'most_central') {
-      if (!coordinates(place)) continue;
-      const dist = distanceKm(STOCKHOLM_CENTER, place);
-      candidate.distanceKm = dist;
-      const distLabel = dist < 1 ? `${Math.round(dist * 1000)} m` : `${dist.toFixed(1)} km`;
-      candidate.geoSummary = sv
-        ? `${distLabel} från Sergels Torg`
-        : `${distLabel} from Sergels Torg`;
-    } else if (intent.geoExtreme) {
-      if (!coordinates(place)) continue;
-      if (intent.geoExtreme === 'northernmost') {
-        candidate.geoSummary = sv ? `Långt norrut (${place.latitude.toFixed(3)}°N)` : `Northern Stockholm (${place.latitude.toFixed(3)}°N)`;
-      } else if (intent.geoExtreme === 'southernmost') {
-        candidate.geoSummary = sv ? `Långt söderut (${place.latitude.toFixed(3)}°N)` : `Southern Stockholm (${place.latitude.toFixed(3)}°N)`;
-      } else if (intent.geoExtreme === 'easternmost') {
-        candidate.geoSummary = sv ? `Långt österut (${place.longitude.toFixed(3)}°E)` : `Eastern Stockholm (${place.longitude.toFixed(3)}°E)`;
-      } else if (intent.geoExtreme === 'westernmost') {
-        candidate.geoSummary = sv ? `Långt västerut (${place.longitude.toFixed(3)}°E)` : `Western Stockholm (${place.longitude.toFixed(3)}°E)`;
-      }
-    }
+    if (!applyGeoCandidateAnnotations(candidate, intent, activeAnchor)) continue;
     candidates.push(candidate);
   }
 
-  let filteredCandidates = candidates;
-  if (activeAnchor) {
-    const primaryRadius = intent.geoRadiusKm ?? 1.2;
-    const withinPrimary = candidates.filter((c) => (c.distanceKm ?? Infinity) <= primaryRadius);
-    if (withinPrimary.length >= 3 || intent.geoRadiusKm !== null) {
-      filteredCandidates = withinPrimary;
-    } else {
-      const withinFallback = candidates.filter((c) => (c.distanceKm ?? Infinity) <= 2.5);
-      filteredCandidates = withinFallback.length > 0 ? withinFallback : withinPrimary;
-    }
-  }
+  const filteredCandidates = filterCandidatesByAnchorRadius(candidates, intent, activeAnchor);
 
   filteredCandidates.sort((a, b) => {
     if (intent.geoExtreme) {
@@ -548,8 +576,13 @@ export function lexicalCandidates(query: string, places: ConciergePlace[], conte
 
   return deduplicated.map((candidate, index) => ({ ...candidate, lexicalRank: index + 1, fusionScore: 1 / (60 + index + 1) }));
 }
-export function fuseCandidates(lexical: RankedCandidate[], semantic: RankedCandidate[], isDistrictQuery = false): RankedCandidate[] {
-  return reciprocalRankFusion(lexical, semantic, { isDistrictQuery });
+export function fuseCandidates(
+  lexical: RankedCandidate[],
+  semantic: RankedCandidate[],
+  options: boolean | import('./hybrid_search.ts').FusionOptions = false,
+): RankedCandidate[] {
+  const normalizedOptions = typeof options === 'boolean' ? { isDistrictQuery: options } : options;
+  return reciprocalRankFusion(lexical, semantic, normalizedOptions);
 }
 
 export { reciprocalRankFusion } from './hybrid_search.ts';

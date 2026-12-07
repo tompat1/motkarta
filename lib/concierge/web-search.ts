@@ -43,9 +43,25 @@ export const PROHIBITED_DOMAINS = [
   'kfc.com',
 ];
 
+export function sanitizeExternalSearchQuery(query: string): string {
+  if (!query) return '';
+  return query
+    // Strip control chars, emails, URLs, coordinates, and phone-like sequences
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, ' ')
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(/\b-?\d{1,2}\.\d{3,}\s*[,;\s]\s*-?\d{1,3}\.\d{3,}\b/g, ' ')
+    .replace(/\+?\d[\d\s-]{7,}\d/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 120);
+}
+
 export function isProhibitedDomain(url: string): boolean {
   try {
-    const hostname = new URL(url).hostname.toLowerCase();
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return true;
+    const hostname = parsed.hostname.toLowerCase();
     return PROHIBITED_DOMAINS.some((p) => {
       if (p.endsWith('.')) {
         return hostname === p.slice(0, -1) || hostname.includes(p);

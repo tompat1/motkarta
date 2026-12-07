@@ -4,12 +4,12 @@ import { filterPublishedPlaces, isClosedPlace, loadUnpublishedPlaces, type Place
 import { VERSIONS, type AiBinding, type ConciergePlace, type QueryContext, type VectorBinding } from '../../lib/concierge/contracts.ts';
 import { coordinates } from '../../lib/concierge/gates.ts';
 import { plainText, safeUrl, normalize } from '../../lib/concierge/facts.ts';
-import { lexicalCandidates, fuseCandidates } from '../../lib/concierge/retrieval.ts';
+import { lexicalCandidates, fuseCandidates, resolveActiveGeoAnchor } from '../../lib/concierge/retrieval.ts';
 import { buildResponse } from '../../lib/concierge/response.ts';
 import { semanticCandidates, withinDeadline } from '../../lib/concierge/providers.ts';
 import { synthesize } from '../../lib/concierge/synthesis.ts';
 import { parseAction, parseIntent } from '../../lib/concierge/intent.ts';
-import { isProhibitedDomain, filterExternalWebResults, parseDuckDuckGoHtml, PROHIBITED_DOMAINS } from '../../lib/concierge/web-search.ts';
+import { isProhibitedDomain, filterExternalWebResults, parseDuckDuckGoHtml, sanitizeExternalSearchQuery, PROHIBITED_DOMAINS } from '../../lib/concierge/web-search.ts';
 
 export { extractStructuredFilters } from '../../lib/concierge/filters.ts';
 export { retrieveAndSynthesize } from '../../lib/concierge/response.ts';
@@ -161,11 +161,12 @@ async function readBody(request: Request): Promise<unknown> {
 export function validateRequest(value: unknown): { query: string; context: QueryContext } {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('invalid_body');
   const body = value as Record<string, unknown>;
-  if (Object.keys(body).some((key) => !['query', 'language', 'location', 'radiusKm', 'messages'].includes(key))) throw new Error('unsupported_field');
+  if (Object.keys(body).some((key) => !['query', 'language', 'location', 'radiusKm', 'messages', 'allowWebSearch'].includes(key))) throw new Error('unsupported_field');
   if (typeof body.query !== 'string' || !body.query.trim() || body.query.length > 1000) throw new Error('invalid_query');
   if (body.language !== undefined && !['sv', 'en'].includes(String(body.language))) throw new Error('invalid_language');
   if (body.location !== undefined && !coordinates(body.location)) throw new Error('invalid_location');
   if (body.radiusKm !== undefined && (typeof body.radiusKm !== 'number' || !Number.isFinite(body.radiusKm) || body.radiusKm <= 0 || body.radiusKm > 25)) throw new Error('invalid_radius');
+  if (body.allowWebSearch !== undefined && typeof body.allowWebSearch !== 'boolean') throw new Error('invalid_allow_web_search');
   let validMessages: import('../../lib/concierge/contracts.ts').ChatMessage[] | undefined = undefined;
   if (body.messages !== undefined) {
     if (!Array.isArray(body.messages) || body.messages.length > 10) throw new Error('invalid_messages');
@@ -195,6 +196,7 @@ export function validateRequest(value: unknown): { query: string; context: Query
       location: body.location as QueryContext['location'],
       radiusKm: body.radiusKm as number | undefined,
       messages: validMessages,
+      allowWebSearch: body.allowWebSearch as boolean | undefined,
     },
   };
 }
@@ -239,13 +241,21 @@ export async function requestAiPermit(env: Env, key: string, units: number, outS
     return false;
   }
 }
-export async function processConciergeQuery(query: string, env: Env = {}, context: QueryContext = {}, allowAI = false, requestUrl?: string) {
+export async function processConciergeQuery(
+  query: string,
+  env: Env = {},
+  context: QueryContext = {},
+  allowAI = false,
+  requestUrl?: string,
+  clientKey?: string,
+) {
   const started = Date.now(), budget = processingDeadlineMs(env), deadline = started + budget;
   let places: ConciergePlace[] = [];
   let blocked: PlaceIdentity[] = [];
   let publicationAvailable = true;
   let sourceNamespace = 'd1';
   if (parseAction(query)) return Response.json(buildResponse(query, [], 0, context, 'action'), { headers });
+  const catalogStarted = Date.now();
   const now = Date.now();
   const useCachedCatalog = Boolean(
     env.DB &&
@@ -334,43 +344,89 @@ export async function processConciergeQuery(query: string, env: Env = {}, contex
     result.answer = result.intro;
     return Response.json(result, { headers, status: 503 });
   }
+  const catalogMs = Date.now() - catalogStarted;
   const lexicalStarted = Date.now();
   let candidates = lexicalCandidates(query, places, context);
   const lexicalMs = Date.now() - lexicalStarted;
+  let semanticMs = 0;
+  let synthesisMs = 0;
   let hybrid = false;
   const fallbacks: string[] = [];
   const threshold = Number(env.CONCIERGE_MIN_SIMILARITY);
   const intent = parseIntent(query, context);
+  const activeAnchor = resolveActiveGeoAnchor(intent, places);
   const canRetrieve = !intent.outsideStockholm && !intent.excludedBrandRequested && !intent.openNow && !(intent.near && !context.location);
+  const hasStageRateGate = Boolean(clientKey !== undefined);
+
   if (allowAI && canRetrieve && env.CONCIERGE_RETRIEVAL_MODE === 'hybrid') {
     if (env.AI && env.CONCIERGE_INDEX && env.CONCIERGE_MIN_SIMILARITY?.trim() && Number.isFinite(threshold) && threshold >= 0 && threshold <= 1) {
-      try {
-        const semantic = await semanticCandidates(query, places, context, env.AI, env.CONCIERGE_INDEX, threshold, deadline);
-        if (semantic.length) { candidates = fuseCandidates(candidates, semantic, Boolean(intent.area)); hybrid = true; }
-        else fallbacks.push('no_current_semantic_matches');
-      } catch { fallbacks.push('semantic_unavailable'); }
+      const gateStatus: { reason?: string } = {};
+      const permitted = hasStageRateGate ? await requestAiPermit(env, clientKey!, 1, gateStatus) : true;
+      if (!permitted) {
+        fallbacks.push(gateStatus.reason ?? 'ai_rate_gate_closed');
+      } else {
+        const semanticStarted = Date.now();
+        try {
+          const semantic = await semanticCandidates(query, places, context, env.AI, env.CONCIERGE_INDEX, threshold, deadline);
+          if (semantic.length) {
+            candidates = fuseCandidates(candidates, semantic, {
+              isDistrictQuery: Boolean(intent.area),
+              geoExtreme: intent.geoExtreme,
+              hasGeoAnchor: Boolean(activeAnchor),
+            });
+            hybrid = true;
+          } else {
+            fallbacks.push('no_current_semantic_matches');
+          }
+        } catch {
+          fallbacks.push('semantic_unavailable');
+        }
+        semanticMs = Date.now() - semanticStarted;
+      }
     } else fallbacks.push('semantic_not_configured');
   }
   let result = buildResponse(query, candidates, places.length, context, sourceNamespace);
-  if (!result.cards.length && result.webSearch && deadline - Date.now() > 150) {
-    try {
-      const externalResults = await fetchExternalWebResults(query, env, deadline);
-      if (externalResults.length) {
-        result.webSearch.externalResults = externalResults;
+  // External web lookup is explicit opt-in only (allowWebSearch: true) and never runs on safety abstentions.
+  if (context.allowWebSearch === true && canRetrieve && !result.cards.length && result.webSearch && deadline - Date.now() > 150) {
+    const safeExternalQuery = sanitizeExternalSearchQuery(query);
+    if (safeExternalQuery) {
+      try {
+        const externalResults = await fetchExternalWebResults(safeExternalQuery, env, deadline);
+        if (externalResults.length) {
+          result.webSearch.externalResults = externalResults;
+        }
+      } catch {
+        fallbacks.push('external_search_failed');
       }
-    } catch {
-      fallbacks.push('external_search_failed');
     }
   }
   if (hybrid) { result.modelVersion = VERSIONS.hybrid; result.retrievalMode = 'hybrid'; }
   if (allowAI && env.CONCIERGE_SYNTHESIS_MODE === 'constrained' && result.cards.length > 0 && result.cards.length <= 5) {
     if (env.AI && deadline - Date.now() > 100) {
-      try { result = await synthesize(result, env.AI, intent.language, deadline, context); }
-      catch { fallbacks.push('synthesis_rejected_or_unavailable'); }
+      const gateStatus: { reason?: string } = {};
+      const permitted = hasStageRateGate ? await requestAiPermit(env, clientKey!, 1, gateStatus) : true;
+      if (!permitted) {
+        const reason = gateStatus.reason ?? 'ai_rate_gate_closed';
+        if (!fallbacks.includes(reason)) fallbacks.push(reason);
+      } else {
+        const synthesisStarted = Date.now();
+        try {
+          result = await synthesize(result, env.AI, intent.language, deadline, context);
+        } catch {
+          fallbacks.push('synthesis_rejected_or_unavailable');
+        }
+        synthesisMs = Date.now() - synthesisStarted;
+      }
     } else fallbacks.push('synthesis_not_available');
   }
-  result.diagnostics.fallbackReasons = fallbacks;
-  result.diagnostics.timingsMs = { lexical: lexicalMs, total: Date.now() - started };
+  result.diagnostics.fallbackReasons = [...new Set([...result.diagnostics.fallbackReasons, ...fallbacks])];
+  result.diagnostics.timingsMs = {
+    catalog: catalogMs,
+    lexical: lexicalMs,
+    ...(semanticMs > 0 ? { semantic: semanticMs } : {}),
+    ...(synthesisMs > 0 ? { synthesis: synthesisMs } : {}),
+    total: Date.now() - started,
+  };
   return Response.json(result, { headers });
 }
 export async function onRequestPost({ request, env }: EventContext) {
@@ -380,34 +436,8 @@ export async function onRequestPost({ request, env }: EventContext) {
   try { input = validateRequest(await withinDeadline(readBody(request), 1000)); }
   catch { return Response.json({ error: 'invalid_request', answer: 'Send a query (1–1000 characters) and optional language/location. Venue data is not accepted.' }, { headers, status: 400 }); }
 
-  const action = parseAction(input.query);
-  const intent = parseIntent(input.query, input.context);
-  const canRetrieve = !action && !intent.outsideStockholm && !intent.excludedBrandRequested && !intent.openNow && !(intent.near && !input.context.location);
-
-  const hybridConfigured = env.CONCIERGE_RETRIEVAL_MODE === 'hybrid';
-  const synthesisConfigured = env.CONCIERGE_SYNTHESIS_MODE === 'constrained';
-  const aiRequested = hybridConfigured || synthesisConfigured;
-
-  // Charge the gate only for AI stages that the request will actually invoke.
-  // Actions, out-of-scope, or unretrievable requests never invoke retrieval or synthesis.
-  const aiUnits = (!action && canRetrieve)
-    ? (hybridConfigured ? 1 : 0) + (synthesisConfigured ? 1 : 0)
-    : 0;
-
-  let allowAI = false;
-  const gateStatus: { reason?: string } = {};
-  if (aiUnits > 0) {
-    allowAI = await requestAiPermit(env, request.headers.get('cf-connecting-ip') ?? 'unknown', aiUnits, gateStatus);
-  }
-
-  const response = await processConciergeQuery(input.query, env, input.context, allowAI, request.url);
-  if (!allowAI && aiRequested && response.ok) {
-    const body = await response.json() as { diagnostics: { fallbackReasons: string[] } };
-    const reason = gateStatus.reason ?? 'ai_rate_gate_closed';
-    body.diagnostics.fallbackReasons.push(reason);
-    return Response.json(body, { headers });
-  }
-  return response;
+  const clientKey = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  return processConciergeQuery(input.query, env, input.context, true, request.url, clientKey);
 }
 export async function onRequestGet({ request, env }: EventContext) {
   const url = new URL(request.url);

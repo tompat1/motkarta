@@ -30,26 +30,32 @@ test('Pages service-binding gate fails closed and reports requested units', asyn
   assert.equal(await requestAiPermit({}, 'x', 1), false);
 });
 
-test('endpoint requests two units for hybrid plus synthesis and falls back when denied', async () => {
-  let requestedUnits;
+test('endpoint requests stage-specific atomic permits for hybrid and synthesis and falls back when denied', async () => {
+  const requestedUnits = [];
   const env = {
     DB: { prepare: (sql) => ({ bind() { return this; }, all: async () => ({ results: sql.includes('FROM establishments') ? [{ id: 1, name: 'Magari', type: 'Restaurant', district: 'Södermalm', description: '', chain_status: 'independent' }] : sql.includes('FROM establishment_tags') ? [{ establishment_id: 1, tag: 'pizza' }] : [] }) }) },
+    AI: { run: async () => ({ data: [new Array(1024).fill(0.1)] }) },
+    CONCIERGE_INDEX: { query: async () => ({ matches: [] }) },
+    CONCIERGE_MIN_SIMILARITY: '0.5',
     CONCIERGE_RETRIEVAL_MODE: 'hybrid',
     CONCIERGE_SYNTHESIS_MODE: 'constrained',
-    CONCIERGE_RATE_GATE: { fetch: async (request) => { requestedUnits = (await request.json()).units; return new Response(null, { status: 429 }); } },
+    CONCIERGE_RATE_GATE: { fetch: async (request) => { requestedUnits.push((await request.json()).units); return new Response(null, { status: 429 }); } },
   };
   const request = new Request('https://example.test/api/concierge', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: 'pizza' }) });
   const response = await onRequestPost({ request, env });
   const result = await response.json();
-  assert.equal(requestedUnits, 2);
+  assert.deepEqual(requestedUnits, [1, 1]);
   assert.equal(result.retrievalMode, 'lexical');
   assert.equal(result.synthesisMode, 'template');
   assert.ok(result.diagnostics.fallbackReasons.includes('ai_rate_gate_closed'));
 });
 
-test('endpoint distinguishes gate outage from quota denial', async () => {
+test('endpoint distinguishes gate outage from quota denial and skips charging unconfigured stages', async () => {
   const env = {
     DB: { prepare: (sql) => ({ bind() { return this; }, all: async () => ({ results: sql.includes('FROM establishments') ? [{ id: 1, name: 'Magari', type: 'Restaurant', district: 'Södermalm', description: '', chain_status: 'independent' }] : sql.includes('FROM establishment_tags') ? [{ establishment_id: 1, tag: 'pizza' }] : [] }) }) },
+    AI: { run: async () => ({ data: [new Array(1024).fill(0.1)] }) },
+    CONCIERGE_INDEX: { query: async () => ({ matches: [] }) },
+    CONCIERGE_MIN_SIMILARITY: '0.5',
     CONCIERGE_RETRIEVAL_MODE: 'hybrid',
     CONCIERGE_SYNTHESIS_MODE: 'constrained',
     CONCIERGE_RATE_GATE: { fetch: async () => new Response(null, { status: 503 }) },
@@ -60,6 +66,20 @@ test('endpoint distinguishes gate outage from quota denial', async () => {
   assert.equal(result.retrievalMode, 'lexical');
   assert.ok(result.diagnostics.fallbackReasons.includes('ai_rate_gate_unavailable'));
   assert.equal(result.diagnostics.fallbackReasons.includes('ai_rate_gate_closed'), false);
+
+  // When AI/index bindings are missing, never consume rate-gate units
+  let unconfiguredCalls = 0;
+  const unconfiguredRes = await onRequestPost({
+    request: new Request('https://example.test/api/concierge', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: 'pizza' }) }),
+    env: {
+      DB: env.DB,
+      CONCIERGE_RETRIEVAL_MODE: 'hybrid',
+      CONCIERGE_SYNTHESIS_MODE: 'constrained',
+      CONCIERGE_RATE_GATE: { fetch: async () => { unconfiguredCalls++; return Response.json({ success: true }); } },
+    },
+  });
+  assert.equal(unconfiguredRes.status, 200);
+  assert.equal(unconfiguredCalls, 0);
 });
 
 test('action and unretrievable requests do not charge the rate gate', async () => {

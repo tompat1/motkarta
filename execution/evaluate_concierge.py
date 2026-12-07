@@ -17,8 +17,13 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
+EVALUATOR_VERSION = 'concierge-eval-v2'
+
+
 def metrics(rows: list[dict], queries: dict, method: str, catalog: dict) -> dict:
-    recalls, ndcgs, abstentions, exacts = [], [], [], []
+    recalls, ndcgs, mrrs, abstentions, exacts = [], [], [], [], []
+    false_abstentions = 0
+    answer_expected_count = 0
     exposure = Counter()
     for row in rows:
         q = queries[row['id']]
@@ -26,10 +31,15 @@ def metrics(rows: list[dict], queries: dict, method: str, catalog: dict) -> dict
         labels = q['relevance']
         relevant = {key for key, grade in labels.items() if grade > 0}
         if relevant:
+            answer_expected_count += 1
+            if not ids:
+                false_abstentions += 1
             recalls.append(len(set(ids[:50]) & relevant) / len(relevant))
             dcg = sum((2 ** labels.get(key, 0) - 1) / math.log2(i + 2) for i, key in enumerate(ids[:5]))
             ideal = sum((2 ** grade - 1) / math.log2(i + 2) for i, grade in enumerate(sorted(labels.values(), reverse=True)[:5]))
             ndcgs.append(dcg / ideal if ideal else 0)
+            rr = next((1.0 / (i + 1) for i, key in enumerate(ids[:5]) if key in relevant), 0.0)
+            mrrs.append(rr)
         else:
             abstentions.append(not ids)
         if q.get('exactName'):
@@ -41,7 +51,11 @@ def metrics(rows: list[dict], queries: dict, method: str, catalog: dict) -> dict
     total = sum(counts)
     gini = sum((2 * i - len(counts) - 1) * count for i, count in enumerate(counts, 1)) / (len(counts) * total) if total else 0
     independent = sum(count for key, count in exposure.items() if catalog.get(key, {}).get('chainStatus') == 'independent')
-    return {'queryCount': len(rows), 'recallAt50': mean(recalls), 'ndcgAt5': mean(ndcgs),
+    return {'queryCount': len(rows), 'answerExpectedCount': answer_expected_count,
+            'expectedAbstentionCount': len(abstentions),
+            'falseAbstentionCount': false_abstentions,
+            'falseAbstentionRate': false_abstentions / answer_expected_count if answer_expected_count else None,
+            'recallAt50': mean(recalls), 'ndcgAt5': mean(ndcgs), 'mrrAt5': mean(mrrs),
             'unsupportedAbstention': mean(abstentions), 'exactNameSuccess': mean(exacts),
             'catalogCoverage': len(exposure) / len(catalog), 'exposureGini': gini,
             'independentExposureShare': independent / total if total else None,
@@ -70,7 +84,7 @@ def report(results: dict, query_data: dict, catalog: dict) -> dict:
                 slices[f'{key}:{query.get(key, "unknown")}'].append(row)
         methods[method] = {'aggregate': metrics(results['results'], queries, method, catalog),
                            'slices': {key: metrics(rows, queries, method, catalog) for key, rows in slices.items()}}
-    return {'fixtureVersion': query_data['version'], 'labelProvenance': query_data['labelProvenance'],
+    return {'evaluatorVersion': EVALUATOR_VERSION, 'fixtureVersion': query_data['version'], 'labelProvenance': query_data['labelProvenance'],
             'corpusHash': results['corpusHash'], 'semanticMeasured': results['semanticMeasured'],
             'methods': methods, 'productionReady': False,
             'limitations': ['Synthetic source-based judgments; no independent human outcomes.',

@@ -1,9 +1,15 @@
 import { scorePlace } from '../scoring.ts';
 import { EMBEDDING_MODEL, EMBEDDING_DIMENSIONS, VERSIONS, type AiBinding, type VectorBinding, type VectorMatch, type ConciergePlace, type QueryContext, type RankedCandidate } from './contracts.ts';
 import { documentHash, placeFacts, normalize } from './facts.ts';
-import { eligiblePlace } from './gates.ts';
+import { coordinates, eligiblePlace } from './gates.ts';
 import { parseIntent } from './intent.ts';
-import { exactNameIds, satisfiesConstraints } from './retrieval.ts';
+import {
+  applyGeoCandidateAnnotations,
+  exactNameIds,
+  filterCandidatesByAnchorRadius,
+  resolveActiveGeoAnchor,
+  satisfiesConstraints,
+} from './retrieval.ts';
 
 export async function withinDeadline<T>(operation: Promise<T>, timeoutMs: number): Promise<T> {
   if (timeoutMs <= 0) throw new Error('deadline');
@@ -31,22 +37,27 @@ export async function semanticCandidates(query: string, places: ConciergePlace[]
 export async function hydrateSemanticMatches(query: string, places: ConciergePlace[], context: QueryContext, result: { matches: VectorMatch[] }, threshold: number): Promise<RankedCandidate[]> {
   if (!Array.isArray(result.matches)) throw new Error('invalid_vector_result');
   const intent = parseIntent(query, context);
+  if (intent.outsideStockholm || intent.excludedBrandRequested || intent.openNow || ((intent.near || context.radiusKm !== undefined) && !coordinates(context.location))) return [];
+  const activeAnchor = resolveActiveGeoAnchor(intent, places);
   const catalog = new Map(places.map((place) => [String(place.id), place]));
   const candidates: RankedCandidate[] = [];
-  const namedIds = exactNameIds(query, places);
+  const namedIds = activeAnchor ? new Set<number>() : exactNameIds(query, places);
   const excludedNames = new Set((intent.excludedPlaceNames ?? []).map(normalize));
   const seen = new Set<number>();
   const matches = result.matches.slice(0, 50).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
   for (const [rank, match] of matches.entries()) {
     const place = catalog.get(match.id);
     if (!place || (namedIds.size && !namedIds.has(place.id)) || seen.has(place.id) || !eligiblePlace(place) || typeof match.score !== 'number' || !Number.isFinite(match.score) || match.score < threshold || match.score > 1) continue;
+    if (activeAnchor?.excludePlaceId === place.id) continue;
     if (intent.isPagination && excludedNames.has(normalize(place.name))) continue;
     if (match.metadata?.corpusVersion !== VERSIONS.corpus) continue;
     const facts = placeFacts(place);
     if (match.metadata.documentHash !== await documentHash(facts.document)) continue;
     seen.add(place.id);
-    const candidate: RankedCandidate = { place: scorePlace(place), facts, exact: false, lexicalScore: 0, vectorRank: rank + 1, fusionScore: 0 };
-    if (satisfiesConstraints(candidate, intent, context)) candidates.push(candidate);
+    const candidate: RankedCandidate = { place: scorePlace(place), facts, exact: false, lexicalScore: 0, vectorRank: rank + 1, vectorScore: match.score, fusionScore: 0 };
+    if (!satisfiesConstraints(candidate, intent, context)) continue;
+    if (!applyGeoCandidateAnnotations(candidate, intent, activeAnchor)) continue;
+    candidates.push(candidate);
   }
-  return candidates;
+  return filterCandidatesByAnchorRadius(candidates, intent, activeAnchor);
 }

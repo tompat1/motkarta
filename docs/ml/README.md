@@ -1,6 +1,6 @@
 # Motkarta ML system
 
-Latest concierge status: Workers AI bindings (`@cf/baai/bge-m3` embedding, `@cf/google/gemma-4-26b-a4b-it` constrained synthesis) and Vectorize index (`motkarta-concierge-preview-v1`) are provisioned in `wrangler.toml` (`cpu_ms = 10000`). Public retrieval and synthesis remain lexical and template-based pending independent evaluation and sign-off on the holdout suite per [holdout v2](concierge-holdout-v2.md).
+Latest concierge status: Workers AI bindings (`@cf/baai/bge-m3` embedding, `@cf/google/gemma-4-26b-a4b-it` constrained synthesis) and Vectorize index (`motkarta-concierge-preview-v1`) are provisioned in `wrangler.toml` (`cpu_ms = 10000`, default `CONCIERGE_RETRIEVAL_MODE = "lexical"`, `CONCIERGE_SYNTHESIS_MODE = "template"`, `CONCIERGE_DEADLINE_MS = "4500"`). Public retrieval and synthesis remain lexical and template-based pending independent human holdout evaluation and owner sign-off per [RAG Quality Assurance v1.0](MOTKARTA_RAG_QUALITY_ASSURANCE.md) and [QA status ledger](rag-quality-assurance-status.md).
 
 This directory is the canonical documentation for machine learning, ranking,
 recommendation telemetry, evaluation and model maintenance in Motkarta.
@@ -30,6 +30,7 @@ for exposure concentration. It does not mean perfectly objective.
 | [Operations runbook](operations-runbook.md) | Commands, artifacts, deployment prerequisites, rollback and troubleshooting |
 | [Maintenance policy](maintenance-and-change-policy.md) | Change control, reviews, compatibility, drift and agent handoff |
 | [Concierge RAG & Triad Metrics](concierge-rag.md) | Hybrid vector/lexical retrieval, Gemma 4 synthesis, RAG metrics triad and guardrails |
+| [RAG Quality Assurance Status](rag-quality-assurance-status.md) | Durable RAG-01–RAG-28 progress ledger, evidence, and release gates |
 | [Concierge Future Roadmap](concierge-future-roadmap.md) | Roadmap for multi-turn chat, telemetry learning loop, and web search enrichment |
 | [Underexposure model card](../discovery-model-card.md) | Formal intended-use and limitation statement for the current ML model |
 
@@ -105,7 +106,7 @@ the public ranking path directly.
 
 The application collects recommendation events in shadow mode only. Events are
 validated through controlled vocabularies, carry zero-based result positions for
-impressions, include `transparent-scorer-v1.1` as the deterministic scorer version,
+impressions, include `transparent-scorer-v1.2` as the deterministic scorer version,
 and store idempotency, receipt, expiry, schema-version and privacy-version
 metadata. Query context is minimized to structured buckets; raw free-text search
 queries are not accepted by the ingestion contract.

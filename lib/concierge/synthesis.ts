@@ -54,12 +54,24 @@ export function applySynthesisOutput(raw: unknown, response: ConciergeResponse, 
   }
   const selections = validateSynthesis(payload, response);
   if (!selections.some((selection) => selection.factIds.length)) throw new Error('unsupported_synthesis');
+  let emptySelections = 0;
   const cards = response.cards.map((card, i) => {
     const selected = selections[i].factIds.map((id) => card.citations.find((f) => f.id === id)!);
-    if (!selected.length) return card;
+    if (!selected.length) {
+      emptySelections += 1;
+      return card;
+    }
     const prefix = language === 'sv' ? 'Listade uppgifter' : 'Listed attributes';
     return { ...card, whyItMatches: `${prefix}: ${selected.map((f) => f.value).join('; ')}.` };
   });
-  const result = { ...response, cards, synthesisMode: 'constrained' as const };
+  const fallbackReasons = emptySelections > 0
+    ? [...response.diagnostics.fallbackReasons, 'synthesis_partial_template_fallback']
+    : response.diagnostics.fallbackReasons;
+  const result = {
+    ...response,
+    cards,
+    synthesisMode: 'constrained' as const,
+    diagnostics: { ...response.diagnostics, fallbackReasons },
+  };
   return { ...result, answer: renderAnswer(result) };
 }
