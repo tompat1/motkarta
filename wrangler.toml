@@ -31,5 +31,31 @@ CONCIERGE_DEADLINE_MS = "4500"
 MOTKARTA_PUBLIC_SITE_URL = "https://motkarta.rynell.org"
 MOTKARTA_CLOUDFLARE_ACCOUNT_ID = "16891d0ac7f5c5aad70c7b2dd0f7f032"
 
+[env.preview.vars]
+CONCIERGE_RETRIEVAL_MODE = "hybrid"
+CONCIERGE_SYNTHESIS_MODE = "constrained"
+CONCIERGE_SYNTHESIS_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast"
+CONCIERGE_MIN_SIMILARITY = "0.5"
+CONCIERGE_DEADLINE_MS = "10000"
+MOTKARTA_PUBLIC_SITE_URL = "https://motkarta.rynell.org"
+MOTKARTA_CLOUDFLARE_ACCOUNT_ID = "16891d0ac7f5c5aad70c7b2dd0f7f032"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "motkarta-prod"
+database_id = "e9affd7c-51fb-4b73-8cfc-c105a0d136bd"
+migrations_dir = "drizzle"
+
+[env.preview.ai]
+binding = "AI"
+
+[[env.preview.vectorize]]
+binding = "CONCIERGE_INDEX"
+index_name = "motkarta-concierge-preview-v1"
+
+[[env.preview.services]]
+binding = "CONCIERGE_RATE_GATE"
+service = "motkarta-concierge-ai-gate"
+
 # Pages does not support [triggers] in wrangler.toml. Schedule weekly digest via
 # Cloudflare dashboard (Cron Triggers on a Worker) or POST /api/cron/weekly-admin-digest.
