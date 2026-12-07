@@ -41,8 +41,8 @@ export default {
     if (!clientDecision.success) return json({ success: false, reason: 'client_rate_limit' }, 429);
 
     try {
-      const id = env.CONCIERGE_DAILY_BUDGET.idFromName('global-v1');
-      const budget = await env.CONCIERGE_DAILY_BUDGET.get(id).consume(input.units);
+      const id = env.CONCIERGE_DAILY_BUDGET.idFromName('global-weur-v2');
+      const budget = await env.CONCIERGE_DAILY_BUDGET.get(id, { locationHint: 'weur' }).consume(input.units);
       return json({ success: budget.allowed, reason: budget.allowed ? 'allowed' : 'daily_budget_exhausted', remaining: budget.remaining }, budget.allowed ? 200 : 429);
     } catch {
       return json({ success: false, reason: 'daily_budget_unavailable' }, 503);

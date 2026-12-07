@@ -17,6 +17,7 @@ export { isProhibitedDomain };
 export type Env = {
   DB?: Parameters<typeof loadPlacesFromD1>[0]; AI?: AiBinding; CONCIERGE_INDEX?: VectorBinding;
   CONCIERGE_RETRIEVAL_MODE?: string; CONCIERGE_SYNTHESIS_MODE?: string;
+  CONCIERGE_SYNTHESIS_MODEL?: string;
   CONCIERGE_MIN_SIMILARITY?: string;
   CONCIERGE_DEADLINE_MS?: string;
   CONCIERGE_RATE_LIMITER?: { limit(input: { key: string }): Promise<{ success: boolean }> };
@@ -30,7 +31,7 @@ export const DEFAULT_CONCIERGE_DEADLINE_MS = 4500;
 export const MAX_CONCIERGE_DEADLINE_MS = 12000;
 
 const CONCIERGE_CATALOG_CACHE_TTL_MS = 300_000;
-const RATE_GATE_RPC_TIMEOUT_MS = 1500;
+const RATE_GATE_RPC_TIMEOUT_MS = 2500;
 let conciergeCatalogCache: {
   db: Env['DB'];
   expiresAt: number;
@@ -430,7 +431,7 @@ export async function processConciergeQuery(
       } else {
         const synthesisStarted = Date.now();
         try {
-          result = await synthesize(result, env.AI, intent.language, deadline, context);
+          result = await synthesize(result, env.AI, intent.language, deadline, context, env.CONCIERGE_SYNTHESIS_MODEL);
         } catch {
           fallbacks.push('synthesis_rejected_or_unavailable');
         }
