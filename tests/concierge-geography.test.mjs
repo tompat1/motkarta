@@ -62,6 +62,16 @@ test("RAG handles landmark proximity queries with real distance sorting and cros
       `Non-pizzeria "${place.name}" must not appear in pizza nära centralstationen`,
     );
   }
+
+  const stureplanPubs = retrieveAndSynthesize("best pub close to Stureplan", livePlaces, { language: "en" });
+  assert.equal(stureplanPubs.status, "ok");
+  assert.ok(stureplanPubs.recommendedPlaces.length >= 5);
+  assert.match(stureplanPubs.intro, /near Stureplan/i);
+  for (const place of stureplanPubs.recommendedPlaces) {
+    assert.ok(typeof place.distanceKm === "number" && place.distanceKm <= 0.9, `${place.name} should be within 900 m of Stureplan`);
+    assert.match(place.geoSummary ?? "", /from Stureplan/i);
+    assert.notEqual(place.area, "Södermalm", `Södermalm venue ${place.name} must not appear in pub close to Stureplan`);
+  }
 });
 
 test("RAG handles proximity to another catalog venue ('bar nära Drop Coffee') and excludes the anchor venue", () => {

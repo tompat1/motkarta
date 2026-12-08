@@ -4,7 +4,7 @@ import { filterPublishedPlaces, isClosedPlace, loadUnpublishedPlaces, type Place
 import { VERSIONS, type AiBinding, type ConciergePlace, type QueryContext, type VectorBinding } from '../../lib/concierge/contracts.ts';
 import { coordinates } from '../../lib/concierge/gates.ts';
 import { normalize } from '../../lib/concierge/facts.ts';
-import { lexicalCandidates, fuseCandidates, resolveActiveGeoAnchor } from '../../lib/concierge/retrieval.ts';
+import { lexicalCandidates, fuseCandidates, filterCandidatesByAnchorRadius, resolveActiveGeoAnchor } from '../../lib/concierge/retrieval.ts';
 import { buildResponse } from '../../lib/concierge/response.ts';
 import { semanticCandidates, withinDeadline } from '../../lib/concierge/providers.ts';
 import { synthesize } from '../../lib/concierge/synthesis.ts';
@@ -389,11 +389,15 @@ export async function processConciergeQuery(
         try {
           const semantic = await semanticCandidates(query, places, context, env.AI, env.CONCIERGE_INDEX, threshold, deadline);
           if (semantic.length) {
-            candidates = fuseCandidates(candidates, semantic, {
-              isDistrictQuery: Boolean(intent.area),
-              geoExtreme: intent.geoExtreme,
-              hasGeoAnchor: Boolean(activeAnchor),
-            });
+            candidates = filterCandidatesByAnchorRadius(
+              fuseCandidates(candidates, semantic, {
+                isDistrictQuery: Boolean(intent.area),
+                geoExtreme: intent.geoExtreme,
+                hasGeoAnchor: Boolean(activeAnchor),
+              }),
+              intent,
+              activeAnchor,
+            );
             hybrid = true;
           } else {
             fallbacks.push('no_current_semantic_matches');
