@@ -245,7 +245,7 @@ export function ConciergeAnswerView({
               : `${parsed.cards.length} place${parsed.cards.length === 1 ? "" : "s"} shown in the list.`}
           </p>
           {response?.cards?.some((c) => typeof c.distanceKm === "number") ? (
-            <ul className="concierge-compact-distance-list" style={{ margin: "6px 0 10px", paddingLeft: "16px", fontSize: "12px", lineHeight: 1.5, opacity: 0.9 }}>
+            <ul className="concierge-compact-distance-list">
               {response.cards.slice(0, 5).map((card) => {
                 const distMatch = card.whyItMatches?.match(/^(\d+(?:[.,]\d+)?\s*(?:m|km)\s+(?:från|from)\s+[^.]+)/i);
                 const distText = distMatch?.[1] ?? (typeof card.distanceKm === "number"
@@ -253,8 +253,14 @@ export function ConciergeAnswerView({
                   : null);
                 return (
                   <li key={card.id}>
-                    <strong>{card.name}</strong>
-                    {distText ? ` — ${distText}` : ""}
+                    <button
+                      type="button"
+                      className="concierge-compact-distance-btn"
+                      onClick={() => handleSelect(card.name, card.id)}
+                    >
+                      <span className="concierge-compact-distance-name">{card.name}</span>
+                      {distText ? <span className="concierge-compact-distance-meta"> — {distText}</span> : null}
+                    </button>
                   </li>
                 );
               })}
