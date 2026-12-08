@@ -72,6 +72,16 @@ test("RAG handles landmark proximity queries with real distance sorting and cros
     assert.match(place.geoSummary ?? "", /from Stureplan/i);
     assert.notEqual(place.area, "Södermalm", `Södermalm venue ${place.name} must not appear in pub close to Stureplan`);
   }
+
+  const odenplanPubs = retrieveAndSynthesize("bästa puben i odenplan", livePlaces, { language: "sv" });
+  assert.equal(odenplanPubs.status, "ok");
+  const odenplanNames = odenplanPubs.recommendedPlaces.map((p) => p.name);
+  assert.ok(odenplanNames.includes("Molly Malone's Odenplan"), "Odenplan pubs should include Molly Malone's Odenplan");
+  assert.ok(odenplanNames.includes("The Flying Horse"), "Odenplan pubs should include The Flying Horse");
+  assert.ok(odenplanNames.includes("The Old Brewer Vasastan"), "Odenplan pubs should include The Old Brewer Vasastan");
+  const molly = odenplanPubs.recommendedPlaces.find((p) => p.name === "Molly Malone's Odenplan");
+  assert.ok(molly && typeof molly.distanceKm === "number" && molly.distanceKm <= 0.2, "Molly Malone's Odenplan should be within 200 m of Odenplan");
+  assert.match(molly?.geoSummary ?? "", /från Odenplan/i);
 });
 
 test("RAG handles proximity to another catalog venue ('bar nära Drop Coffee') and excludes the anchor venue", () => {

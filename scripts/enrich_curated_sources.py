@@ -411,6 +411,12 @@ def enrich_visit_stockholm_api_places(places: list[dict]) -> tuple[int, int]:
             vs_note = str(item.get("note") or "").strip()
             if vs_note and is_generic_osm_note(p.get("note")):
                 p["note"] = vs_note
+            if vs_note and re.search(r"\b(irish pub|british pub|gastropub|the pub|pub dishes|tap beer)\b", vs_note, re.IGNORECASE):
+                for t in ("Pub", "Beer"):
+                    if t not in tags:
+                        tags.append(t)
+                if not p.get("cuisine"):
+                    p["cuisine"] = "pub"
             vs_addr = str(item.get("address") or "").strip()
             cur_addr = str(p.get("address") or "").strip()
             if vs_addr and has_specific_street_address(vs_addr):
@@ -830,6 +836,43 @@ NEW_CURATED_PUB_PLACES = [
         "engagement": {"views": 180, "saves": 18, "shares": 6, "searches": 50},
         "discoveryReasons": ["Brittisk gastropub med stort öl- och whiskysortiment på Odengatan"],
         "sourceFacts": [],
+    },
+    {
+        "id": 3829300007,
+        "idNamespace": "public",
+        "osmIdentity": "node:503503209",
+        "name": "Molly Malone's Odenplan",
+        "kind": "Restaurant",
+        "cuisine": "pub;irish",
+        "area": "Vasastan",
+        "address": "Odengatan 83, 113 22 Stockholm",
+        "latitude": 59.3419318,
+        "longitude": 18.0478221,
+        "x": 59.3419318,
+        "y": 18.0478221,
+        "website": "https://mollymalone.se",
+        "openingHours": "Tu-Sa 13:00-01:00; Su,Mo 13:00-24:00",
+        "note": "Klassisk irländsk pub vid Odenplan på Odengatan 83 med Guinness på fat, sport, livemusik och pubmat.",
+        "tags": ["Pub", "Irish", "Beer", "Vasastan", "Odenplan", "OpenStreetMap", "Opening hours", "Website"],
+        "evidenceLabel": "OpenStreetMap verified open data",
+        "evidence": {"specialistGuide": 0.35, "independentEditorial": 0.45, "verifiedUserRating": 0.0, "repeatVisits": 0.25, "recentReviews": 0.25, "confidence": "High"},
+        "engagement": {"views": 180, "saves": 18, "shares": 6, "searches": 50},
+        "discoveryReasons": ["Irländsk pub 156 m från Odenplan på Odengatan 83", "opening hours are listed"],
+        "nearestTransit": [
+            {"name": "Odenplan", "modes": ["tunnelbana", "pendeltag"], "distanceM": 156},
+        ],
+        "sourceFacts": [
+            {
+                "placeId": 3829300007,
+                "source": "OpenStreetMap",
+                "url": "https://www.openstreetmap.org/node/503503209",
+                "verification": "listed",
+                "capturedAt": "2026-12-08T00:00:00Z",
+                "id": "3829300007:osm:openingHours",
+                "field": "openingHours",
+                "value": "Tu-Sa 13:00-01:00; Su,Mo 13:00-24:00",
+            },
+        ],
     },
 ]
 

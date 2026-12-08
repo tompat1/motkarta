@@ -130,6 +130,9 @@ export function isBarVenue(place: ConciergePlace | import('../scoring.ts').Place
   if (/\bbar\b/i.test(name) && !kind.includes('coffee') && !name.includes('sallad') && !name.includes('juice') && !name.includes('kaffe') && !name.includes('sushi') && !name.includes('taco bar')) {
     return true;
   }
+  if (kind === 'restaurant' && /\b(irish pub|british pub|gastropub|the pub|pub dishes|tap beer)\b/i.test(place.note || '')) {
+    return true;
+  }
 
   return false;
 }
@@ -165,6 +168,7 @@ export function isPubVenue(place: ConciergePlace | import('../scoring.ts').Place
   if (tags.some((t) => ['pub', 'beer', 'öl & pub', 'craft beer', 'taproom', 'starköl'].includes(t))) return true;
   if (tags.includes('gastropub') && !name.includes('sushi')) return true;
   if (/\b(pub|ölhall|ölhus|taproom|bryggeri|brygghus)\b/i.test(name)) return true;
+  if ((place.kind || '').toLowerCase() === 'restaurant' && /\b(irish pub|british pub|gastropub|the pub|pub dishes|tap beer)\b/i.test(place.note || '')) return true;
   return false;
 }
 
@@ -345,6 +349,17 @@ export function applyGeoCandidateAnnotations(
       ? `${distLabel} från ${activeAnchor.name}`
       : `${distLabel} from ${activeAnchor.name}`;
     return true;
+  }
+  if (intent.area && SUB_DISTRICT_PARENT[normalize(intent.area)] && coordinates(place)) {
+    const subAnchor = findLandmarkAnchor(normalize(intent.area));
+    if (subAnchor) {
+      const dist = distanceKm(subAnchor, place);
+      candidate.distanceKm = dist;
+      const distLabel = dist < 1 ? `${Math.round(dist * 1000)} m` : `${dist.toFixed(1)} km`;
+      candidate.geoSummary = sv
+        ? `${distLabel} från ${subAnchor.name}`
+        : `${distLabel} from ${subAnchor.name}`;
+    }
   }
   if (intent.geoExtreme === 'most_central') {
     if (!coordinates(place)) return false;

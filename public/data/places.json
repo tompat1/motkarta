@@ -895,7 +895,9 @@
         "Curated",
         "Gamla Stan",
         "White Guide Nordic",
-        "Visit Stockholm"
+        "Visit Stockholm",
+        "Pub",
+        "Beer"
       ],
       "sourceName": "White Guide Nordic",
       "sourceUrl": "https://whiteguide.com/",
@@ -97268,7 +97270,7 @@
       "id": 3157782399,
       "name": "Glada Stinsen",
       "kind": "Restaurant",
-      "cuisine": "",
+      "cuisine": "pub",
       "area": "Södermalm",
       "note": "Glada Stinsen is a neighborhood pub, with a friendly atmosphere, located at the Södra Station commuter train station. The kitchen serves classic Swedish pub dishes and a selection of Balkan specialties, and Glada Stinsen also has a popular pub quiz every Sunday.",
       "tags": [
@@ -97277,7 +97279,9 @@
         "Opening hours",
         "Restaurant",
         "Visit Stockholm",
-        "Curated"
+        "Curated",
+        "Pub",
+        "Beer"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -191338,7 +191342,7 @@
       "id": 387159448,
       "name": "Pharmarium",
       "kind": "Restaurant",
-      "cuisine": "",
+      "cuisine": "pub",
       "area": "Gamla Stan",
       "note": "At Pharmarium, right on Stortorget in the Old Town, the choice of cocktails determines the choice of food. Signature cocktails are served along with well prepared medium-sized dishes composed of seasonal ingredients and traditional medicinal herbs. The bar is inspired by Sweden's first pharmacy, which opened to the pub",
       "tags": [
@@ -191350,7 +191354,9 @@
         "Restaurant",
         "Tasstipset",
         "Visit Stockholm",
-        "Curated"
+        "Curated",
+        "Pub",
+        "Beer"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -421967,7 +421973,7 @@
       "idNamespace": "public",
       "name": "Goma",
       "kind": "Restaurant",
-      "cuisine": "",
+      "cuisine": "pub",
       "area": "Östermalm",
       "address": "Linnégatan 1, 114 47 Stockholm",
       "latitude": 59.3383764,
@@ -421978,7 +421984,9 @@
       "tags": [
         "Visit Stockholm",
         "Curated",
-        "Östermalm"
+        "Östermalm",
+        "Pub",
+        "Beer"
       ],
       "evidenceLabel": "Featured in Visit Stockholm Open API (CC BY 4.0)",
       "evidence": {
@@ -429475,7 +429483,7 @@
       "idNamespace": "public",
       "name": "The Flying Horse",
       "kind": "Restaurant",
-      "cuisine": "",
+      "cuisine": "pub",
       "area": "Vasastan",
       "address": "Odengatan 44, 113 51 Stockholm",
       "latitude": 59.3445885,
@@ -429486,7 +429494,9 @@
       "tags": [
         "Visit Stockholm",
         "Curated",
-        "Vasastan"
+        "Vasastan",
+        "Pub",
+        "Beer"
       ],
       "evidenceLabel": "Featured in Visit Stockholm Open API (CC BY 4.0)",
       "evidence": {
@@ -432439,7 +432449,77 @@
       ],
       "website": "https://www.rodavillan.nu/",
       "lastUpdated": "2026-11-26T22:54:00.000Z"
+    },
+    {
+      "id": 3829300007,
+      "idNamespace": "public",
+      "osmIdentity": "node:503503209",
+      "name": "Molly Malone's Odenplan",
+      "kind": "Restaurant",
+      "cuisine": "pub;irish",
+      "area": "Vasastan",
+      "address": "Odengatan 83, 113 22 Stockholm",
+      "latitude": 59.3419318,
+      "longitude": 18.0478221,
+      "x": 59.3419318,
+      "y": 18.0478221,
+      "website": "https://mollymalone.se",
+      "openingHours": "Tu-Sa 13:00-01:00; Su,Mo 13:00-24:00",
+      "note": "Klassisk irländsk pub vid Odenplan på Odengatan 83 med Guinness på fat, sport, livemusik och pubmat.",
+      "tags": [
+        "Pub",
+        "Irish",
+        "Beer",
+        "Vasastan",
+        "Odenplan",
+        "OpenStreetMap",
+        "Opening hours",
+        "Website"
+      ],
+      "evidenceLabel": "OpenStreetMap verified open data",
+      "evidence": {
+        "specialistGuide": 0.35,
+        "independentEditorial": 0.45,
+        "verifiedUserRating": 0.0,
+        "repeatVisits": 0.25,
+        "recentReviews": 0.25,
+        "confidence": "High",
+        "verifiedAttributes": 85.0
+      },
+      "engagement": {
+        "views": 180,
+        "saves": 18,
+        "shares": 6,
+        "searches": 50
+      },
+      "discoveryReasons": [
+        "Irländsk pub 156 m från Odenplan på Odengatan 83",
+        "opening hours are listed",
+        "address, opening hours, website and coordinates are present"
+      ],
+      "nearestTransit": [
+        {
+          "name": "Odenplan",
+          "modes": [
+            "tunnelbana",
+            "pendeltag"
+          ],
+          "distanceM": 156
+        }
+      ],
+      "sourceFacts": [
+        {
+          "placeId": 3829300007,
+          "source": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/node/503503209",
+          "verification": "listed",
+          "capturedAt": "2026-12-08T00:00:00Z",
+          "id": "3829300007:osm:openingHours",
+          "field": "openingHours",
+          "value": "Tu-Sa 13:00-01:00; Su,Mo 13:00-24:00"
+        }
+      ]
     }
   ],
-  "totalPlaces": 3219
+  "totalPlaces": 3220
 }

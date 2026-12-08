@@ -1420,42 +1420,60 @@ function AppContent({
     return counts;
   }, [scoredPlaces]);
 
-  const conciergeGeoById = useMemo(() => {
-    const map = new Map<number, string>();
-    if (!conciergeResponse) return map;
+  const { conciergeGeoById, conciergeDistanceById } = useMemo(() => {
+    const geoMap = new Map<number, string>();
+    const distMap = new Map<number, number>();
+    if (!conciergeResponse) return { conciergeGeoById: geoMap, conciergeDistanceById: distMap };
     for (const rec of conciergeResponse.recommendedPlaces ?? []) {
-      if (rec.geoSummary) {
-        map.set(rec.id, rec.geoSummary);
+      if (rec.geoSummary) geoMap.set(rec.id, rec.geoSummary);
+      if (typeof rec.distanceKm === "number" && Number.isFinite(rec.distanceKm)) {
+        distMap.set(rec.id, rec.distanceKm);
       }
     }
     for (const card of conciergeResponse.cards ?? []) {
-      if (!map.has(card.id) && card.whyItMatches) {
+      if (typeof card.distanceKm === "number" && Number.isFinite(card.distanceKm) && !distMap.has(card.id)) {
+        distMap.set(card.id, card.distanceKm);
+      }
+      if (!geoMap.has(card.id) && card.whyItMatches) {
         const match = card.whyItMatches.match(/^(\d+(?:[.,]\d+)?\s*(?:m|km)\s+(?:från|from)\s+[^.]+)/i);
         if (match) {
-          map.set(card.id, match[1]);
+          geoMap.set(card.id, match[1]);
         }
       }
     }
-    return map;
+    return { conciergeGeoById: geoMap, conciergeDistanceById: distMap };
   }, [conciergeResponse]);
 
   const ranked = useMemo(() => {
+    const applyConciergeSort = (list: ScoredPlace[]) => {
+      if (sortMode === "Motkarta score") return list;
+      return [...list].sort((a, b) => {
+        if (sortMode === "Distance") {
+          const dA = conciergeDistanceById.get(a.id);
+          const dB = conciergeDistanceById.get(b.id);
+          if (dA !== undefined && dB !== undefined && dA !== dB) return dA - dB;
+        }
+        return comparePlaces(a, b, mode, sortMode, randomSeed, userLocation ?? stockholmCenter);
+      });
+    };
+
     if (conciergeMainListIds.length > 0) {
       const byId = new Map(scoredPlaces.map((place) => [place.id, place]));
       const conciergeList = conciergeMainListIds.flatMap((id) => {
         const place = byId.get(id);
         return place ? [place] : [];
       });
-      if (cuisine === allCuisines) {
-        return conciergeList;
-      }
-      return conciergeList.filter((place) => cuisineParts(place).includes(cuisine));
+      const filtered =
+        cuisine === allCuisines
+          ? conciergeList
+          : conciergeList.filter((place) => cuisineParts(place).includes(cuisine));
+      return applyConciergeSort(filtered);
     }
     if (conciergeResponse?.cards.length && conciergePlaces.length > 0) {
-      return conciergePlaces;
+      return applyConciergeSort(conciergePlaces);
     }
     if (conciergePlaces.length > 0) {
-      return conciergePlaces;
+      return applyConciergeSort(conciergePlaces);
     }
     const baseFilteredPlaces = scoredPlaces
       .filter((place) => !seasonalFilterActive || seasonalPlaceIds.has(place.id))
@@ -1589,6 +1607,7 @@ function AppContent({
       allCuisines,
       conciergePlaces,
       conciergeMainListIds,
+      conciergeDistanceById,
       conciergeResponse,
       cuisine,
       kind,
