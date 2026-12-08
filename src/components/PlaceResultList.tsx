@@ -8,6 +8,7 @@ import {
 } from "../app/map-bounds";
 import { useWindowedList } from "../app/use-windowed-list";
 import { getPlaceVerifiedSources } from "../app/verified-sources";
+import { formatTransitDistance, getNearestTransit, primaryTransitModeStyle } from "../app/transit-format";
 import { VerifiedSourceBadgeList } from "./VerifiedSourceBadge";
 import {
   distanceFromPoint,
@@ -82,6 +83,8 @@ export function PlaceResultList({
             const index = startIndex + visibleIndex;
             const isActive = activePlace?.id === place.id;
             const verifiedSources = getPlaceVerifiedSources(place);
+            const nearestStation = getNearestTransit(place, 1)[0];
+            const nearestStationStyle = nearestStation ? primaryTransitModeStyle(nearestStation.modes) : null;
 
             return (
               <div
@@ -106,7 +109,33 @@ export function PlaceResultList({
                       ? ` · 📍 ${conciergeGeoById.get(place.id)}`
                       : userLocation && hasCoordinates(place)
                         ? ` · 📍 ${formatDistance(distanceFromPoint(place, userLocation), lang)}`
-                        : ""}
+                        : nearestStation && nearestStationStyle
+                          ? (
+                            <>
+                              {" · "}
+                              <span
+                                className="sl-transit-inline-badge"
+                                style={{
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  width: "14px",
+                                  height: "14px",
+                                  borderRadius: "3px",
+                                  background: nearestStationStyle.color,
+                                  color: "#fff",
+                                  fontSize: "9px",
+                                  fontWeight: 800,
+                                  marginRight: "3px",
+                                  verticalAlign: "middle",
+                                }}
+                              >
+                                {nearestStationStyle.code}
+                              </span>
+                              {nearestStation.name} {formatTransitDistance(nearestStation.distanceM)}
+                            </>
+                          )
+                          : ""}
                   </small>
                   <strong>{place.name}</strong>
                   {verifiedSources.length > 0 ? (

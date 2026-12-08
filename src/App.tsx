@@ -190,6 +190,12 @@ import { fetchPlacesPayload, type DataSource } from "../lib/place-payload";
 import { CatalogDebugChip } from "./components/CatalogDebugChip";
 import { filterPublishedPlaces } from "../lib/place-visibility";
 import { curatedAttributeTags, openingHoursFact, priceFact, wifiFact } from "./app/place-card-facts";
+import {
+  formatTransitDistance,
+  formatTransitModesLabel,
+  getNearestTransit,
+  primaryTransitModeStyle,
+} from "./app/transit-format";
 import { getPlaceVerifiedSources, type VerifiedSourceInfo } from "./app/verified-sources";
 import { VerifiedSourceBadgeList } from "./components/VerifiedSourceBadge";
 import {
@@ -4510,6 +4516,7 @@ function AppContent({
                     const hours = openingHoursFact(active, lang);
                     const price = priceFact(active, lang);
                     const wifi = wifiFact(active, lang);
+                    const nearestStations = getNearestTransit(active, 2);
                     return (
                       <>
                         <span className={`place-fact-chip ${hours.isPlaceholder ? "is-placeholder" : ""}`} title={hours.title}>
@@ -4524,6 +4531,38 @@ function AppContent({
                           <WifiHigh size={13} weight="bold" aria-hidden="true" />
                           <span>{wifi.label}</span>
                         </span>
+                        {nearestStations.map((st) => {
+                          const style = primaryTransitModeStyle(st.modes);
+                          const modeLabel = formatTransitModesLabel(st.modes, lang);
+                          return (
+                            <span
+                              key={`transit-${st.name}`}
+                              className="place-fact-chip place-transit-chip"
+                              title={`${lang === "sv" ? "Närmaste SL-station" : "Nearest SL station"}: ${st.name} (${modeLabel}, ${formatTransitDistance(st.distanceM)})`}
+                            >
+                              <span
+                                style={{
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  width: "15px",
+                                  height: "15px",
+                                  borderRadius: "3px",
+                                  background: style.color,
+                                  color: "#fff",
+                                  fontSize: "10px",
+                                  fontWeight: 800,
+                                  lineHeight: 1,
+                                  flexShrink: 0,
+                                }}
+                                aria-hidden="true"
+                              >
+                                {style.code}
+                              </span>
+                              <span>{st.name} · {formatTransitDistance(st.distanceM)}</span>
+                            </span>
+                          );
+                        })}
                       </>
                     );
                   })()}

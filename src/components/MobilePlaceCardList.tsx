@@ -16,6 +16,12 @@ import { DUMMY_PLACE_IMAGE_URL, fetchPlacePhotos } from "../../lib/lazy-media";
 import { formatDistance, distanceFromPoint, hasCoordinates } from "../app/shared";
 import { PlaceFeedbackModal } from "./PlaceFeedbackModal";
 import { openingHoursFact, priceFact, wifiFact } from "../app/place-card-facts";
+import {
+  formatTransitDistance,
+  formatTransitModesLabel,
+  getNearestTransit,
+  primaryTransitModeStyle,
+} from "../app/transit-format";
 import { getPlaceVerifiedSources } from "../app/verified-sources";
 import { VerifiedSourceBadgeList } from "./VerifiedSourceBadge";
 
@@ -244,6 +250,8 @@ export function MobilePlaceCardList({
                     const hours = openingHoursFact(place, lang);
                     const price = priceFact(place, lang);
                     const wifi = wifiFact(place, lang);
+                    const nearestStation = getNearestTransit(place, 1)[0];
+                    const stationStyle = nearestStation ? primaryTransitModeStyle(nearestStation.modes) : null;
                     return (
                       <>
                         <span className={hours.isPlaceholder ? "is-placeholder" : ""} title={hours.title}>
@@ -258,6 +266,31 @@ export function MobilePlaceCardList({
                           <WifiHigh size={13} weight="bold" aria-hidden="true" />
                           <span>{wifi.label}</span>
                         </span>
+                        {nearestStation && stationStyle ? (
+                          <span
+                            title={`${nearestStation.name} (${formatTransitModesLabel(nearestStation.modes, lang)}, ${formatTransitDistance(nearestStation.distanceM)})`}
+                          >
+                            <b
+                              style={{
+                                display: "inline-flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                width: "13px",
+                                height: "13px",
+                                borderRadius: "3px",
+                                background: stationStyle.color,
+                                color: "#fff",
+                                fontSize: "9px",
+                                fontWeight: 800,
+                                lineHeight: 1,
+                              }}
+                              aria-hidden="true"
+                            >
+                              {stationStyle.code}
+                            </b>
+                            <span>{nearestStation.name} · {formatTransitDistance(nearestStation.distanceM)}</span>
+                          </span>
+                        ) : null}
                       </>
                     );
                   })()}

@@ -65,6 +65,11 @@ export type PlaceInput = {
   cuisine?: string;
   area: string;
   address?: string;
+  nearestTransit?: Array<{
+    name: string;
+    modes: Array<"tunnelbana" | "pendeltag" | "lokalbana">;
+    distanceM: number;
+  }>;
   note: string;
   tags: string[];
   discoveryReasons?: string[];

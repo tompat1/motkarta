@@ -16,11 +16,23 @@ import { requestPosition, locationFailureMessage, type LocationResult } from '..
 import { ArrowsIn, ArrowsOut, Check, Crosshair, FrameCorners, Minus, Plus, Stack } from "@phosphor-icons/react";
 import { SPECIALTY_COFFEE_SVG_CONTENT } from "./SpecialtyCoffeeIcon";
 import { BAR_MARTINI_SVG_CONTENT, PUB_BEER_STEIN_SVG_CONTENT, getPlaceDrinkCategory } from "./BarAndPubIcons";
+import { formatTransitModesLabel, primaryTransitModeStyle } from "../app/transit-format";
+import slTransitData from "../../data/stockholm-transit-stations.json";
 
 export type MapLayerMode = "default" | "satellite" | "hybrid";
 
 const MAP_LAYER_STORAGE_KEY = "motkarta_map_layer";
+const SL_STATIONS_STORAGE_KEY = "motkarta_sl_stations_layer";
 const CARTO_API_KEY = "cb1_3lj2_1_a3e8aa97d669a225931f55fe";
+
+function readInitialSlStations(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(SL_STATIONS_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
 
 function readInitialMapLayer(): MapLayerMode {
   if (typeof window === "undefined") return "default";
@@ -62,11 +74,13 @@ export function FoodMap({
   const overlayLayersRef = useRef<L.TileLayer[]>([]);
   const clusterGroupRef = useRef<L.MarkerClusterGroup | null>(null);
   const markersRef = useRef<Map<number, L.Marker>>(new Map());
+  const slLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const userMarkerRef = useRef<L.Marker | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [locating, setLocating] = useState(false);
   const [locationFailure, setLocationFailure] = useState<Exclude<LocationResult['status'], 'acquired'> | null>(null);
   const [mapLayer, setMapLayer] = useState<MapLayerMode>(readInitialMapLayer);
+  const [showSlStations, setShowSlStations] = useState<boolean>(readInitialSlStations);
   const [isLayerMenuOpen, setIsLayerMenuOpen] = useState(false);
   const lastFitKeyRef = useRef<string>("");
   const fitBoundsTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -401,6 +415,63 @@ export function FoodMap({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isLayerMenuOpen]);
 
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!mapReady || !map) return;
+
+    if (slLayerGroupRef.current) {
+      map.removeLayer(slLayerGroupRef.current);
+      slLayerGroupRef.current = null;
+    }
+    if (!showSlStations) return;
+
+    const group = L.layerGroup();
+    for (const station of slTransitData.stations) {
+      if (typeof station.latitude !== "number" || typeof station.longitude !== "number") continue;
+      const style = primaryTransitModeStyle(station.modes);
+      const modeText = formatTransitModesLabel(station.modes, lang);
+      const icon = L.divIcon({
+        className: "sl-station-marker",
+        html: `<span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:${style.color};color:#fff;font-family:var(--font-mono,monospace);font-size:11px;font-weight:800;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.35);line-height:1;">${style.code}</span>`,
+        iconSize: [20, 20],
+        iconAnchor: [10, 10],
+      });
+      const marker = L.marker([station.latitude, station.longitude], {
+        icon,
+        zIndexOffset: -200,
+        title: `${station.name} (${modeText})`,
+      });
+      marker.bindPopup(
+        `<div class="sl-station-popup" style="font-family:var(--font-sans,system-ui);font-size:12px;line-height:1.4;">
+          <strong style="display:block;margin-bottom:2px;">${escapeHtml(station.name)}</strong>
+          <span style="color:#475569;">${escapeHtml(modeText)} · SL</span>
+        </div>`,
+      );
+      group.addLayer(marker);
+    }
+    group.addTo(map);
+    slLayerGroupRef.current = group;
+
+    return () => {
+      if (slLayerGroupRef.current && mapRef.current) {
+        mapRef.current.removeLayer(slLayerGroupRef.current);
+        slLayerGroupRef.current = null;
+      }
+    };
+  }, [mapReady, showSlStations, lang]);
+
+  const handleToggleSlStations = () => {
+    setShowSlStations((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SL_STATIONS_STORAGE_KEY, next ? "1" : "0");
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
   const handleSelectMapLayer = (nextLayer: MapLayerMode) => {
     setMapLayer(nextLayer);
     setIsLayerMenuOpen(false);
@@ -690,7 +761,7 @@ export function FoodMap({
   ];
 
   return (
-    <div className="leaflet-shell" data-map-layer={mapLayer}>
+    <div className="leaflet-shell" data-map-layer={mapLayer} data-sl-stations={showSlStations ? "on" : "off"}>
       {locationFailure ? <div className="location-toast" role="status">
         <span>{locationFailureMessage(locationFailure, lang)}</span>
         <button type="button" onClick={() => setLocationFailure(null)} aria-label={lang === 'sv' ? 'Stäng' : 'Close'}>×</button>
@@ -698,7 +769,7 @@ export function FoodMap({
       <div className="map-toolbar" role="toolbar" aria-label={lang === "sv" ? "Kartkontroller" : "Map controls"}>
         <button
           type="button"
-          className={`map-control-btn map-layers-btn ${mapLayer !== "default" || isLayerMenuOpen ? "is-active" : ""}`}
+          className={`map-control-btn map-layers-btn ${mapLayer !== "default" || showSlStations || isLayerMenuOpen ? "is-active" : ""}`}
           onClick={() => setIsLayerMenuOpen((open) => !open)}
           aria-expanded={isLayerMenuOpen}
           aria-haspopup="dialog"
@@ -800,6 +871,16 @@ export function FoodMap({
                 </button>
               );
             })}
+            <button
+              type="button"
+              className={`map-layer-option map-layer-transit-toggle ${showSlStations ? "is-selected" : ""}`}
+              aria-pressed={showSlStations}
+              onClick={handleToggleSlStations}
+              style={{ borderTop: "1px solid var(--color-mist, #e2e8f0)", marginTop: "4px", paddingTop: "10px" }}
+            >
+              <span>{lang === "sv" ? "SL-stationer (T / Pendeltåg / Lokalbana)" : "SL stations (Subway / Commuter / Rail)"}</span>
+              {showSlStations ? <Check size={16} weight="bold" aria-hidden="true" /> : null}
+            </button>
             <button
               type="button"
               className="map-layer-option map-layer-cancel"

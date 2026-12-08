@@ -24,6 +24,12 @@ import {
 import type { ScoredPlace } from "../../lib/scoring";
 import type { Language } from "../app/shared";
 import { getPlaceVerifiedSources } from "../app/verified-sources";
+import {
+  formatTransitDistance,
+  formatTransitModesLabel,
+  getNearestTransit,
+  primaryTransitModeStyle,
+} from "../app/transit-format";
 import { VerifiedSourceBadgeList } from "./VerifiedSourceBadge";
 import { heroImageStyle } from "../../lib/photo-hero-frame";
 import { fetchPlacePhotos, type PlacePhoto } from "../../lib/lazy-media";
@@ -480,6 +486,64 @@ export function PlaceDetailSheet({
                 <span>{lang === "sv" ? "Avstånd från dig:" : "Distance from you:"} <b>{formatDistance(distanceMeters, lang)}</b></span>
               </div>
             ) : null}
+            {(() => {
+              const stations = getNearestTransit(place, 2);
+              if (stations.length === 0) return null;
+              return (
+                <div className="meta-row" style={{ alignItems: "flex-start" }}>
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      width: "18px",
+                      height: "18px",
+                      borderRadius: "4px",
+                      background: primaryTransitModeStyle(stations[0].modes).color,
+                      color: "#fff",
+                      fontSize: "11px",
+                      fontWeight: 800,
+                      flexShrink: 0,
+                      marginTop: "1px",
+                    }}
+                    aria-hidden="true"
+                  >
+                    {primaryTransitModeStyle(stations[0].modes).code}
+                  </span>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
+                    <div style={{ fontWeight: 600, fontSize: "13px" }}>
+                      {lang === "sv" ? "Närmaste SL-trafik" : "Nearest SL transit"}
+                    </div>
+                    {stations.map((st) => {
+                      const style = primaryTransitModeStyle(st.modes);
+                      return (
+                        <div key={`sheet-transit-${st.name}`} style={{ fontSize: "12px", color: "var(--color-slate, #475569)", display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+                          <span
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              width: "14px",
+                              height: "14px",
+                              borderRadius: "3px",
+                              background: style.color,
+                              color: "#fff",
+                              fontSize: "9px",
+                              fontWeight: 800,
+                            }}
+                            aria-hidden="true"
+                          >
+                            {style.code}
+                          </span>
+                          <b>{st.name}</b>
+                          <span>· {formatTransitDistance(st.distanceM)} ({formatTransitModesLabel(st.modes, lang)})</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })()}
             {place.website ? (
               <div className="meta-row">
                 <ArrowSquareOut size={18} weight="bold" style={{ color: "var(--color-water)", flexShrink: 0 }} />
