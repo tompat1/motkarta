@@ -17,6 +17,7 @@ import {
 import { OnboardingModal } from "./components/OnboardingModal";
 import { AdminReviewPanel, isAdminRoutePath, readStoredAdminToken, type AdminSessionStatus } from "./admin/AdminReviewPanel";
 import { ConciergeAnswerView } from "./components/ConciergeAnswerView";
+import { ConciergeDockPositionIcon } from "./components/ConciergeDockIcons";
 import { ConciergeProgressIndicator, useConciergeProgressStep } from "./components/ConciergeProgressIndicator";
 import { ConciergeSuperpowerModal } from "./components/ConciergeSuperpowerModal";
 import { CuratedSourcesPanel } from "./components/CuratedSourcesPanel";
@@ -144,8 +145,6 @@ import {
   DeviceMobile,
   QrCode,
   ArrowRight,
-  ArrowDown,
-  ArrowLeft,
   ArrowUp,
   Info,
   CurrencyCircleDollar,
@@ -2711,10 +2710,10 @@ function AppContent({
               aria-label={lang === "sv" ? "Placera Concierge-panel" : "Dock Concierge panel"}
             >
               {([
-                ["left", ArrowLeft, lang === "sv" ? "Fäst till vänster" : "Dock left"],
-                ["bottom", ArrowDown, lang === "sv" ? "Fäst nedtill" : "Dock bottom"],
-                ["right", ArrowRight, lang === "sv" ? "Fäst till höger" : "Dock right"],
-              ] as const).map(([position, Icon, label]) => (
+                ["left", lang === "sv" ? "Fäst till vänster" : "Dock left"],
+                ["bottom", lang === "sv" ? "Fäst nedtill" : "Dock bottom"],
+                ["right", lang === "sv" ? "Fäst till höger" : "Dock right"],
+              ] as const).map(([position, label]) => (
                 <button
                   key={position}
                   type="button"
@@ -2725,7 +2724,7 @@ function AppContent({
                   title={label}
                   data-testid={`concierge-dock-${position}`}
                 >
-                  <Icon size={14} weight="bold" aria-hidden="true" />
+                  <ConciergeDockPositionIcon position={position} size={16} />
                 </button>
               ))}
             </div>
