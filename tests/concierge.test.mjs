@@ -286,9 +286,9 @@ test("RAG retrieveAndSynthesize lists ALL places in region when user writes Gaml
   assert.equal(resultNorraDjurgarden.cards.length, 63, "Should return all 63 places in Norra Djurgården");
   assert.ok(resultNorraDjurgarden.intro.includes("alla 63 ställen i Norra Djurgården"));
 
-  // Vasastan (407 independent places including Birkastan, curated Bord, Soyokaze, Thatsup, Visit Stockholm Open API, Bishops Arms, and Molly Malone's Odenplan)
+  // Vasastan (406 unique branches including Birkastan, curated Bord, Soyokaze, Thatsup, Visit Stockholm Open API, Bishops Arms, and Molly Malone's Odenplan; true same-street duplicates like Ritorno Odengatan 80-82 are deduplicated)
   const resultVasastan = retrieveAndSynthesize("Vasastan", livePlaces, { language: "sv" });
-  assert.equal(resultVasastan.cards.length, 407, "Should return all 407 places in Vasastan");
+  assert.equal(resultVasastan.cards.length, 406, "Should return all 406 unique Vasastan branches");
 
   // Non-cuisine browse query still capped at 5 on map and in answer
   const resultGeneric = retrieveAndSynthesize("cardamom bun and filter coffee", livePlaces);

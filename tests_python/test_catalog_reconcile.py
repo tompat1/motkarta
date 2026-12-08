@@ -7,6 +7,7 @@ from motkarta.catalog_reconcile import (
     VERIFIED_OPEN_REASON,
     independent_curated_sources,
     is_generic_osm_note,
+    is_same_physical_branch,
     reconcile_place_evidence_and_signals,
 )
 
@@ -91,6 +92,47 @@ def test_is_generic_osm_note_detects_boilerplate_only():
     assert is_generic_osm_note("Restaurant from OpenStreetMap. Cuisine tag: burger.") is True
     assert is_generic_osm_note("Bakery imported from OpenStreetMap. Needs source enrichment.") is True
     assert is_generic_osm_note("Moe's Burger in the suburb of Kista serves high-quality burgers.") is False
+
+
+def test_is_same_physical_branch_preserves_distinct_street_addresses():
+    molly_odenplan = {
+        "name": "Molly Malone's",
+        "area": "Vasastan",
+        "address": "Odengatan 83, 113 22 Stockholm",
+        "latitude": 59.3419,
+        "longitude": 18.0478,
+    }
+    molly_soder = {
+        "name": "Molly Malone's",
+        "area": "Södermalm",
+        "address": "Hornsgatan 81, Södermalm",
+        "latitude": 59.3171,
+        "longitude": 18.05,
+    }
+    fabrique_a = {
+        "name": "Fabrique",
+        "area": "Södermalm",
+        "address": "Götgatan 24, Södermalm",
+        "latitude": 59.3181,
+        "longitude": 18.0715,
+    }
+    fabrique_b = {
+        "name": "Fabrique",
+        "area": "Södermalm",
+        "address": "Rosenlundsgatan 28, Södermalm",
+        "latitude": 59.3136,
+        "longitude": 18.0566,
+    }
+    fabrique_a_dup = {
+        "name": "Fabrique",
+        "area": "Södermalm",
+        "address": "Götgatan 24, 118 26 Stockholm",
+        "latitude": 59.3181,
+        "longitude": 18.0715,
+    }
+    assert is_same_physical_branch(molly_odenplan, molly_soder) is False
+    assert is_same_physical_branch(fabrique_a, fabrique_b) is False
+    assert is_same_physical_branch(fabrique_a, fabrique_a_dup) is True
 
 
 def test_published_places_json_has_zero_stale_visibility_or_hours_signals():

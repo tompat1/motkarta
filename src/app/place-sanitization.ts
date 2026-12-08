@@ -1,6 +1,6 @@
 import type { PlaceInput } from "../../lib/scoring";
 import { isExcludedCatalogPlace } from "../../lib/catalog-exclusions.ts";
-import { reconcilePlaceEvidenceAndSignals } from "../../lib/place-reconcile.ts";
+import { isSamePhysicalBranch, reconcilePlaceEvidenceAndSignals } from "../../lib/place-reconcile.ts";
 import { filterPublishedPlaces } from "../../lib/place-visibility.ts";
 import { isBroadStockholmArea, resolveStockholmRegion } from "../../lib/stockholm-regions.ts";
 
@@ -215,22 +215,27 @@ export function sanitizeAndAugmentPlaces(inputPlaces: PlaceInput[]): PlaceInput[
 
   const result = [...promoted];
 
-  // 5. Strict deduplication by ID and normalized name + area
+  // 5. Deduplication by ID, keeping multi-branch venues with distinct street addresses or >= 120 m apart
   const seenIds = new Set<number>();
-  const seenKeys = new Set<string>();
+  const seenByName = new Map<string, PlaceInput[]>();
   const deduped: PlaceInput[] = [];
 
   for (const place of result) {
     if (seenIds.has(place.id)) {
       continue;
     }
-    const key = `${place.name.toLowerCase().trim()}_${(place.area || "").toLowerCase().trim()}`;
-    if (seenKeys.has(key)) {
+    const nameKey = place.name.toLowerCase().trim();
+    const existingSameName = seenByName.get(nameKey);
+    if (existingSameName?.some((existing) => isSamePhysicalBranch(existing, place))) {
       continue;
     }
 
     seenIds.add(place.id);
-    seenKeys.add(key);
+    if (existingSameName) {
+      existingSameName.push(place);
+    } else {
+      seenByName.set(nameKey, [place]);
+    }
     deduped.push(reconcilePlaceEvidenceAndSignals(place));
   }
 

@@ -1,4 +1,5 @@
 import { scorePlace } from '../scoring.ts';
+import { isSamePhysicalBranch } from '../place-reconcile.ts';
 import type { ConciergePlace, QueryContext, RankedCandidate } from './contracts.ts';
 import { includesPhrase, normalize, placeFacts } from './facts.ts';
 import { coordinates, distanceKm, eligiblePlace, specialtyEligible } from './gates.ts';
@@ -599,15 +600,15 @@ export function lexicalCandidates(query: string, places: ConciergePlace[], conte
   const seenIds = new Set<number>();
   const seenOsm = new Set<string>();
   const seenGeo = new Set<string>();
-  const seenNameArea = new Set<string>();
+  const seenByName = new Map<string, ConciergePlace[]>();
 
   for (const candidate of filteredCandidates) {
     const p = candidate.place;
     if (seenIds.has(p.id)) continue;
     if (p.osmIdentity && seenOsm.has(p.osmIdentity)) continue;
     const normName = normalize(p.name);
-    const normArea = normalize(p.area || '');
-    if (!intent.area && normArea && seenNameArea.has(`${normName}::${normArea}`)) continue;
+    const sameNameList = seenByName.get(normName);
+    if (sameNameList?.some((existing) => isSamePhysicalBranch(existing, p))) continue;
     if (p.latitude && p.longitude && Number.isFinite(p.latitude) && Number.isFinite(p.longitude) && p.latitude !== 0 && p.longitude !== 0) {
       const geoKey = `${normName}:${p.latitude.toFixed(3)},${p.longitude.toFixed(3)}`;
       if (seenGeo.has(geoKey)) continue;
@@ -615,7 +616,11 @@ export function lexicalCandidates(query: string, places: ConciergePlace[], conte
     }
     seenIds.add(p.id);
     if (p.osmIdentity) seenOsm.add(p.osmIdentity);
-    if (!intent.area && normArea) seenNameArea.add(`${normName}::${normArea}`);
+    if (sameNameList) {
+      sameNameList.push(p);
+    } else {
+      seenByName.set(normName, [p]);
+    }
     deduplicated.push(candidate);
   }
 

@@ -6,9 +6,10 @@ import {
   LOW_VISIBILITY_REASON,
   VERIFIED_OPEN_REASON,
   independentCuratedSources,
+  isSamePhysicalBranch,
   reconcilePlaceEvidenceAndSignals,
 } from "../lib/place-reconcile.ts";
-import { overlayPlaceFromLive } from "../lib/place-catalog-merge.ts";
+import { isCatalogDuplicate, overlayPlaceFromLive } from "../lib/place-catalog-merge.ts";
 import { sanitizeAndAugmentPlaces } from "../src/app/place-sanitization.ts";
 
 test("reconcilePlaceEvidenceAndSignals promotes multi-source curated venues and clears stale low visibility", () => {
@@ -159,6 +160,79 @@ test("overlayPlaceFromLive upgrades generic OSM note and short address from stat
 
   const sanitized = sanitizeAndAugmentPlaces([merged]);
   assert.equal(sanitized.length, 1);
+});
+
+test("same-name venues on different street addresses are preserved across sanitization and catalog merge", () => {
+  const mollyOdenplan = {
+    id: 500001,
+    name: "Molly Malone's",
+    kind: "Restaurant",
+    area: "Vasastan",
+    address: "Odengatan 83, 113 22 Stockholm",
+    latitude: 59.3419,
+    longitude: 18.0478,
+    tags: ["Pub"],
+  };
+  const mollySoder = {
+    id: 500002,
+    name: "Molly Malone's",
+    kind: "Restaurant",
+    area: "Södermalm",
+    address: "Hornsgatan 81, Södermalm",
+    latitude: 59.3171,
+    longitude: 18.05,
+    tags: ["Pub"],
+  };
+  const sameBoroughBranchA = {
+    id: 500003,
+    name: "Fabrique",
+    kind: "Bakery",
+    area: "Södermalm",
+    address: "Götgatan 24, Södermalm",
+    latitude: 59.3181,
+    longitude: 18.0715,
+    tags: ["Bakery"],
+  };
+  const sameBoroughBranchB = {
+    id: 500004,
+    name: "Fabrique",
+    kind: "Bakery",
+    area: "Södermalm",
+    address: "Rosenlundsgatan 28, Södermalm",
+    latitude: 59.3136,
+    longitude: 18.0566,
+    tags: ["Bakery"],
+  };
+  const sameStreetDup = {
+    id: 500005,
+    name: "Fabrique",
+    kind: "Bakery",
+    area: "Södermalm",
+    address: "Götgatan 24, 118 26 Stockholm",
+    latitude: 59.3181,
+    longitude: 18.0715,
+    tags: ["Bakery"],
+  };
+
+  assert.equal(isSamePhysicalBranch(mollyOdenplan, mollySoder), false);
+  assert.equal(isSamePhysicalBranch(sameBoroughBranchA, sameBoroughBranchB), false);
+  assert.equal(isSamePhysicalBranch(sameBoroughBranchA, sameStreetDup), true);
+
+  assert.equal(isCatalogDuplicate(mollyOdenplan, mollySoder), false);
+  assert.equal(isCatalogDuplicate(sameBoroughBranchA, sameBoroughBranchB), false);
+  assert.equal(isCatalogDuplicate(sameBoroughBranchA, sameStreetDup), true);
+
+  const sanitized = sanitizeAndAugmentPlaces([
+    mollyOdenplan,
+    mollySoder,
+    sameBoroughBranchA,
+    sameBoroughBranchB,
+    sameStreetDup,
+  ]);
+  assert.deepEqual(
+    sanitized.map((p) => p.id),
+    [500001, 500002, 500003, 500004],
+  );
 });
 
 test("published places.json has zero stale low_local_visibility or verified_open contradictions", () => {

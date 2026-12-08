@@ -88,6 +88,57 @@ export function hasSpecificStreetAddress(address: unknown): boolean {
   return text.length >= 5;
 }
 
+/**
+ * Normalizes a specific street address to its core street + house number so
+ * multi-branch venues with the same name on different streets (e.g.
+ * "Odengatan 83, 113 22 Stockholm" vs "Hornsgatan 81, Södermalm") are never
+ * collapsed as duplicates. Returns "" for missing or area-only placeholders.
+ */
+export function normalizedStreetAddress(address: unknown): string {
+  if (!hasSpecificStreetAddress(address)) return "";
+  const firstPart = cleanText(address).split(",")[0].trim().toLowerCase();
+  return firstPart
+    .replace(/\b\d{3}\s*\d{2}\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function haversineMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371000;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) *
+      Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+/**
+ * Returns true if two venues with the same name represent the SAME physical
+ * location (duplicate), and false if they are distinct branches on different
+ * streets or >= 120 m apart.
+ */
+export function isSamePhysicalBranch(
+  a: { address?: unknown; area?: unknown; latitude?: number | null; longitude?: number | null },
+  b: { address?: unknown; area?: unknown; latitude?: number | null; longitude?: number | null },
+): boolean {
+  const streetA = normalizedStreetAddress(a.address);
+  const streetB = normalizedStreetAddress(b.address);
+  if (streetA && streetB) {
+    return streetA === streetB;
+  }
+  const hasCoordsA = typeof a.latitude === "number" && typeof a.longitude === "number" && Number.isFinite(a.latitude) && Number.isFinite(a.longitude) && a.latitude !== 0 && a.longitude !== 0;
+  const hasCoordsB = typeof b.latitude === "number" && typeof b.longitude === "number" && Number.isFinite(b.latitude) && Number.isFinite(b.longitude) && b.latitude !== 0 && b.longitude !== 0;
+  if (hasCoordsA && hasCoordsB) {
+    return haversineMeters(a.latitude!, a.longitude!, b.latitude!, b.longitude!) < 120;
+  }
+  const areaA = cleanText(a.area).toLowerCase();
+  const areaB = cleanText(b.area).toLowerCase();
+  return Boolean(areaA && areaB && areaA === areaB);
+}
+
 export type ReconcilablePlace = PlaceInput & {
   sourceFacts?: Array<{ source?: unknown }>;
 };

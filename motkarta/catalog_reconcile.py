@@ -27,6 +27,7 @@ Data-boundary invariants (see ``docs/ml/data-contracts.md``):
 
 from __future__ import annotations
 
+import math
 import re
 from typing import Any
 
@@ -105,6 +106,50 @@ def has_specific_street_address(address: Any) -> bool:
     if lower.endswith(", stockholm") and len(text.split(",")[0].strip().split()) <= 2:
         return False
     return len(text) >= 5
+
+
+def normalized_street_address(address: Any) -> str:
+    """Return normalized street + house number, or '' for generic/missing addresses."""
+    if not has_specific_street_address(address):
+        return ""
+    first_part = _clean_text(address).split(",")[0].strip().lower()
+    first_part = re.sub(r"\b\d{3}\s*\d{2}\b", "", first_part)
+    return re.sub(r"\s+", " ", first_part).strip()
+
+
+def _haversine_meters(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    radius = 6371000.0
+    dlat = math.radians(lat2 - lat1)
+    dlon = math.radians(lon2 - lon1)
+    a = (
+        math.sin(dlat / 2) ** 2
+        + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2) ** 2
+    )
+    return radius * 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+
+def is_same_physical_branch(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    """Return True if two same-name venues are the same physical branch, False if distinct streets or >= 120m apart."""
+    street_a = normalized_street_address(a.get("address"))
+    street_b = normalized_street_address(b.get("address"))
+    if street_a and street_b:
+        return street_a == street_b
+    lat_a, lon_a = a.get("latitude"), a.get("longitude")
+    lat_b, lon_b = b.get("latitude"), b.get("longitude")
+    if (
+        isinstance(lat_a, (int, float))
+        and isinstance(lon_a, (int, float))
+        and isinstance(lat_b, (int, float))
+        and isinstance(lon_b, (int, float))
+        and lat_a != 0
+        and lon_a != 0
+        and lat_b != 0
+        and lon_b != 0
+    ):
+        return _haversine_meters(float(lat_a), float(lon_a), float(lat_b), float(lon_b)) < 120.0
+    area_a = _clean_text(a.get("area")).lower()
+    area_b = _clean_text(b.get("area")).lower()
+    return bool(area_a and area_b and area_a == area_b)
 
 
 def is_generic_osm_note(note: Any) -> bool:

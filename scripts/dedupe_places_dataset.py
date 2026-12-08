@@ -15,6 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from motkarta.catalog_exclusions import is_excluded_catalog_name
+from motkarta.catalog_reconcile import is_same_physical_branch
 
 DATA_FILE = os.path.join(os.path.dirname(__file__), "..", "public", "data", "places.json")
 
@@ -72,28 +73,13 @@ def main():
 
     for p in non_chain_places:
         p_name = clean_name(p["name"])
-        p_area = (p.get("area") or "").lower().strip()
-        p_lat = p.get("latitude")
-        p_lon = p.get("longitude")
 
         is_dup = False
         for existing in seen_places:
             e_name = clean_name(existing["name"])
-            e_area = (existing.get("area") or "").lower().strip()
-            e_lat = existing.get("latitude")
-            e_lon = existing.get("longitude")
-
-            # Check 1: Exact normalized name and area match
-            if p_name == e_name and p_area == e_area:
+            if p_name == e_name and is_same_physical_branch(existing, p):
                 is_dup = True
                 break
-
-            # Check 2: Same normalized name and close geographic proximity (< 100 meters)
-            if p_name == e_name and p_lat and p_lon and e_lat and e_lon:
-                dist = haversine_meters(p_lat, p_lon, e_lat, e_lon)
-                if dist < 100:
-                    is_dup = True
-                    break
 
         if is_dup:
             duplicate_count += 1

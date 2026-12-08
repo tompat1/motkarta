@@ -1,5 +1,5 @@
 import { normalize } from "./concierge/facts.ts";
-import { hasSpecificStreetAddress, isGenericOsmNote, reconcilePlaceEvidenceAndSignals } from "./place-reconcile.ts";
+import { hasSpecificStreetAddress, isGenericOsmNote, isSamePhysicalBranch, reconcilePlaceEvidenceAndSignals } from "./place-reconcile.ts";
 import type { PlaceInput } from "./scoring.ts";
 import { samePlaceIdentity } from "./place-visibility.ts";
 
@@ -25,9 +25,12 @@ export function isCatalogDuplicate(existing: CatalogPlace, candidate: CatalogPla
   if (existingOsm && candidateOsm && existingOsm === candidateOsm) {
     return true;
   }
-  const nameArea = `${normalize(existing.name)}::${normalize(existing.area || "")}`;
-  const otherNameArea = `${normalize(candidate.name)}::${normalize(candidate.area || "")}`;
-  return Boolean(nameArea && otherNameArea && nameArea === otherNameArea);
+  const existingName = normalize(existing.name);
+  const candidateName = normalize(candidate.name);
+  if (!existingName || existingName !== candidateName) {
+    return false;
+  }
+  return isSamePhysicalBranch(existing, candidate);
 }
 
 function mergedOverlayCuisine(staticPlace: PlaceInput, livePlace: PlaceInput) {
