@@ -173,6 +173,18 @@ export function buildResponse(query: string, candidates: RankedCandidate[], tota
   const isCuisineBrowse = !action && !intent.isPagination && intent.cuisineKinds.length > 0;
   const cardPicks = action ? [] : (isDistrictQuery ? candidates : candidates.slice(0, 5));
   const mapPicks = action ? [] : (isDistrictQuery || isCuisineBrowse || isCategoryBrowse ? candidates : cardPicks);
+  const activeAnchorName =
+    intent.geoAnchor?.name ||
+    candidates[0]?.geoSummary?.match(/(?:från|from)\s+(.+)$/i)?.[1]?.trim() ||
+    null;
+  const maxAnchorDistM = activeAnchorName
+    ? Math.max(0, ...mapPicks.map((c) => Math.round((c.distanceKm ?? 0) * 1000)))
+    : 0;
+  const anchorSuffix = activeAnchorName
+    ? (sv
+        ? ` nära ${activeAnchorName}${maxAnchorDistM > 0 ? ` (inom ${maxAnchorDistM >= 1000 ? `${(maxAnchorDistM / 1000).toFixed(1)} km` : `${Math.ceil(maxAnchorDistM / 50) * 50} m`})` : ''}`
+        : ` near ${activeAnchorName}${maxAnchorDistM > 0 ? ` (within ${maxAnchorDistM >= 1000 ? `${(maxAnchorDistM / 1000).toFixed(1)} km` : `${Math.ceil(maxAnchorDistM / 50) * 50} m`})` : ''}`)
+    : '';
   let intro = sv ? 'Här är träffar från Motkartas katalog. Saknade uppgifter är markerade.' : 'Based on our auditable open dataset, here are catalog matches. Missing facts are marked.';
   if (isDistrictQuery && mapPicks.length > 0) {
     const areaName = intent.area ? (CANONICAL_AREA_NAMES[intent.area] || intent.area.split(' ').map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join(' ')) : '';
@@ -188,13 +200,17 @@ export function buildResponse(query: string, candidates: RankedCandidate[], tota
       : intent.cafe ? (sv ? 'kaféer och fikaställen' : 'cafés')
       : (sv ? 'specialkaffeställen' : 'specialty coffee places');
     intro = sv
-      ? `Här är ${mapPicks.length} bekräftade ${categoryLabel} i Motkartas katalog. Topp ${Math.min(5, cardPicks.length)} visas nedan; alla finns på kartan och i listan.`
-      : `Here are ${mapPicks.length} confirmed ${categoryLabel} in the Motkarta catalog. The top ${Math.min(5, cardPicks.length)} are below; all matches are on the map and list.`;
+      ? `Här är ${mapPicks.length} bekräftade ${categoryLabel}${anchorSuffix} i Motkartas katalog. Topp ${Math.min(5, cardPicks.length)} visas nedan; alla finns på kartan och i listan.`
+      : `Here are ${mapPicks.length} confirmed ${categoryLabel}${anchorSuffix} in the Motkarta catalog. The top ${Math.min(5, cardPicks.length)} are below; all matches are on the map and list.`;
   } else if (isCuisineBrowse && mapPicks.length > 0) {
     const cuisineLabel = intent.cuisineKinds[0]?.replaceAll('_', ' ') ?? (sv ? 'valt kök' : 'selected cuisine');
     intro = sv
-      ? `Här är ${mapPicks.length} bekräftade ${cuisineLabel}-ställen i Motkartas katalog. Topp ${Math.min(5, cardPicks.length)} visas nedan; alla finns på kartan och i listan.`
-      : `Here are ${mapPicks.length} confirmed ${cuisineLabel} places in the Motkarta catalog. The top ${Math.min(5, cardPicks.length)} are below; all matches are on the map and list.`;
+      ? `Här är ${mapPicks.length} bekräftade ${cuisineLabel}-ställen${anchorSuffix} i Motkartas katalog. Topp ${Math.min(5, cardPicks.length)} visas nedan; alla finns på kartan och i listan.`
+      : `Here are ${mapPicks.length} confirmed ${cuisineLabel} places${anchorSuffix} in the Motkarta catalog. The top ${Math.min(5, cardPicks.length)} are below; all matches are on the map and list.`;
+  } else if (activeAnchorName && mapPicks.length > 0) {
+    intro = sv
+      ? `Här är ${mapPicks.length} verifierade ställen${anchorSuffix} från Motkartas katalog.`
+      : `Here are ${mapPicks.length} verified places${anchorSuffix} from the Motkarta catalog.`;
   } else if (intent.isPagination) {
     intro = sv ? 'Här är fler rekommenderade ställen från Motkartas katalog.' : 'Here are more recommended places from the Motkarta catalog.';
   }
@@ -203,7 +219,11 @@ export function buildResponse(query: string, candidates: RankedCandidate[], tota
   if (action) intro = sv ? 'Öppnar formuläret för ditt val.' : 'Opening the form for your action.';
   const response: ConciergeResponse = {
     query, intro, answer: '', cards: cardPicks.map((pick) => makeCard(pick, intent.language)),
-    recommendedPlaces: mapPicks.map(({ place: p }) => ({ id: p.id, name: p.name, kind: p.kind, area: p.area, scores: p.scores, hiddenGem: p.hiddenGem, discoveryReasons: p.discoveryReasons })),
+    recommendedPlaces: mapPicks.map(({ place: p, distanceKm, geoSummary }) => ({
+      id: p.id, name: p.name, kind: p.kind, area: p.area, scores: p.scores, hiddenGem: p.hiddenGem, discoveryReasons: p.discoveryReasons,
+      ...(distanceKm !== undefined ? { distanceKm } : {}),
+      ...(geoSummary ? { geoSummary } : {}),
+    })),
     source, totalSearchSpace: total, status: mapPicks.length || action ? 'ok' : 'clarification', action,
     abstentionReason: action ? undefined : reason,
     structuredFilters: extractStructuredFilters(query), schemaVersion: VERSIONS.schema, corpusVersion: VERSIONS.corpus,

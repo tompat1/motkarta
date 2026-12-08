@@ -238,11 +238,29 @@ export function ConciergeAnswerView({
       ) : parsed.intro ? <p className="concierge-intro">{parsed.intro}</p> : null}
 
       {hidePlaceCards && parsed.cards.length > 0 ? (
-        <p className="concierge-list-hint">
-          {lang === "sv"
-            ? `${parsed.cards.length} ställe${parsed.cards.length === 1 ? "" : "n"} visas i listan nedan.`
-            : `${parsed.cards.length} place${parsed.cards.length === 1 ? "" : "s"} shown in the list below.`}
-        </p>
+        <div className="concierge-list-hint-wrap">
+          <p className="concierge-list-hint">
+            {lang === "sv"
+              ? `${parsed.cards.length} ställe${parsed.cards.length === 1 ? "" : "n"} visas i listan bredvid.`
+              : `${parsed.cards.length} place${parsed.cards.length === 1 ? "" : "s"} shown in the list.`}
+          </p>
+          {response?.cards?.some((c) => typeof c.distanceKm === "number") ? (
+            <ul className="concierge-compact-distance-list" style={{ margin: "6px 0 10px", paddingLeft: "16px", fontSize: "12px", lineHeight: 1.5, opacity: 0.9 }}>
+              {response.cards.slice(0, 5).map((card) => {
+                const distMatch = card.whyItMatches?.match(/^(\d+(?:[.,]\d+)?\s*(?:m|km)\s+(?:från|from)\s+[^.]+)/i);
+                const distText = distMatch?.[1] ?? (typeof card.distanceKm === "number"
+                  ? (card.distanceKm < 1 ? `${Math.round(card.distanceKm * 1000)} m` : `${card.distanceKm.toFixed(1)} km`)
+                  : null);
+                return (
+                  <li key={card.id}>
+                    <strong>{card.name}</strong>
+                    {distText ? ` — ${distText}` : ""}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+        </div>
       ) : null}
 
       {parsed.cards.length === 0 && response?.webSearch ? (

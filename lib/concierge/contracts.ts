@@ -84,7 +84,12 @@ export type ConciergeAbstentionReason =
   | 'catalog_unavailable';
 export type ConciergeResponse = {
   query: string; answer: string; intro: string; cards: ConciergeCard[];
-  recommendedPlaces: Array<Pick<ScoredPlace, 'id' | 'name' | 'kind' | 'area' | 'scores' | 'hiddenGem' | 'discoveryReasons'>>;
+  recommendedPlaces: Array<
+    Pick<ScoredPlace, 'id' | 'name' | 'kind' | 'area' | 'scores' | 'hiddenGem' | 'discoveryReasons'> & {
+      distanceKm?: number;
+      geoSummary?: string;
+    }
+  >;
   source: string; totalSearchSpace: number; status: 'ok' | 'partial' | 'clarification' | 'unavailable';
   abstentionReason?: ConciergeAbstentionReason;
   action?: 'add_place' | 'add_review' | 'add_photo' | 'rate_place';

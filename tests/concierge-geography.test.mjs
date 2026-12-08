@@ -48,6 +48,20 @@ test("RAG handles landmark proximity queries with real distance sorting and cros
   assert.equal(centralPizza.status, "ok");
   assert.ok(centralPizza.cards.length >= 3);
   assert.match(centralPizza.cards[0].whyItMatches, /from T-Centralen/i);
+  assert.match(centralPizza.intro, /near T-Centralen/i);
+
+  const centralstationenPizza = retrieveAndSynthesize("pizza nära centralstationen", livePlaces, { language: "sv" });
+  assert.equal(centralstationenPizza.status, "ok");
+  assert.ok(centralstationenPizza.recommendedPlaces.length >= 5);
+  assert.match(centralstationenPizza.intro, /nära T-Centralen/i);
+  for (const place of centralstationenPizza.recommendedPlaces) {
+    assert.ok(typeof place.distanceKm === "number" && place.distanceKm <= 0.9, `${place.name} should be within 900 m of T-Centralen`);
+    assert.match(place.geoSummary ?? "", /från T-Centralen/i);
+    assert.ok(
+      !/maestro kebab|bröd & salt|sthlm city food hall|diwine/i.test(place.name),
+      `Non-pizzeria "${place.name}" must not appear in pizza nära centralstationen`,
+    );
+  }
 });
 
 test("RAG handles proximity to another catalog venue ('bar nära Drop Coffee') and excludes the anchor venue", () => {

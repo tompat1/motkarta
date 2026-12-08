@@ -1414,6 +1414,25 @@ function AppContent({
     return counts;
   }, [scoredPlaces]);
 
+  const conciergeGeoById = useMemo(() => {
+    const map = new Map<number, string>();
+    if (!conciergeResponse) return map;
+    for (const rec of conciergeResponse.recommendedPlaces ?? []) {
+      if (rec.geoSummary) {
+        map.set(rec.id, rec.geoSummary);
+      }
+    }
+    for (const card of conciergeResponse.cards ?? []) {
+      if (!map.has(card.id) && card.whyItMatches) {
+        const match = card.whyItMatches.match(/^(\d+(?:[.,]\d+)?\s*(?:m|km)\s+(?:från|from)\s+[^.]+)/i);
+        if (match) {
+          map.set(card.id, match[1]);
+        }
+      }
+    }
+    return map;
+  }, [conciergeResponse]);
+
   const ranked = useMemo(() => {
     if (conciergeMainListIds.length > 0) {
       const byId = new Map(scoredPlaces.map((place) => [place.id, place]));
@@ -4841,6 +4860,7 @@ function AppContent({
               activePlace={active}
               savedPlaceIds={savedPlaceIds}
               userLocation={userLocation}
+              conciergeGeoById={conciergeGeoById}
               mode={mode}
               lang={lang}
               hasSearchQuery={hasSearchQuery}

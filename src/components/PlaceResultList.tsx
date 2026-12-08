@@ -23,6 +23,7 @@ type PlaceResultListProps = {
   activePlace: ScoredPlace | null;
   savedPlaceIds: number[];
   userLocation?: { latitude: number; longitude: number } | null;
+  conciergeGeoById?: ReadonlyMap<number, string>;
   mode: Mode;
   lang: Language;
   hasSearchQuery: boolean;
@@ -39,6 +40,7 @@ export function PlaceResultList({
   activePlace,
   savedPlaceIds,
   userLocation,
+  conciergeGeoById,
   mode,
   lang,
   hasSearchQuery,
@@ -100,9 +102,11 @@ export function PlaceResultList({
                 <span className="place-main">
                   <small>
                     {kindFilterLabel(place.kind, lang)} · {place.area}
-                    {userLocation && hasCoordinates(place)
-                      ? ` · 📍 ${formatDistance(distanceFromPoint(place, userLocation), lang)}`
-                      : ""}
+                    {conciergeGeoById?.get(place.id)
+                      ? ` · 📍 ${conciergeGeoById.get(place.id)}`
+                      : userLocation && hasCoordinates(place)
+                        ? ` · 📍 ${formatDistance(distanceFromPoint(place, userLocation), lang)}`
+                        : ""}
                   </small>
                   <strong>{place.name}</strong>
                   {verifiedSources.length > 0 ? (

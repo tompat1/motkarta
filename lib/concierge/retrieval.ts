@@ -183,6 +183,30 @@ export function isCafeVenue(place: ConciergePlace | import('../scoring.ts').Plac
   return tags.some((t) => ['café', 'cafe', 'coffee shop', 'fika', 'konditori', 'specialty coffee'].includes(t));
 }
 
+export function isPizzaVenue(place: ConciergePlace | import('../scoring.ts').PlaceInput): boolean {
+  const name = (place.name || '').toLowerCase();
+  const kind = (place.kind || '').toLowerCase();
+  const rawCuisine = (place.cuisine || '').toLowerCase();
+  const cuisineParts = rawCuisine.split(/[;,/]+/).map((part) => part.trim()).filter(Boolean);
+  const tags = (place.tags || []).map((t) => (typeof t === 'string' ? t.toLowerCase() : ''));
+  const hasPizzaInName = /\b(pizza|pizzeria|pizzerian|pinsa)\b/i.test(name);
+
+  // Exclude kebab/falafel/shawarma shops (e.g. "Maestro Kebab" with OSM cuisine "kebab;pizza")
+  if (!hasPizzaInName) {
+    if (/\b(kebab|falafel|shawarma|gyros|doner|döner)\b/i.test(name)) return false;
+    if (cuisineParts.length > 0 && /^(kebab|falafel|shawarma|gyros|burger|burgers)$/.test(cuisineParts[0])) return false;
+    // Exclude cafés/coffee shops/bakeries (e.g. "Bröd & Salt" with "pizza;coffee shop;sandwich;cake")
+    if (['café', 'cafe', 'specialty coffee', 'bakery'].includes(kind)) return false;
+    // Exclude generic multi-category food halls or wine bars unless they explicitly carry pizza identity
+    if (/\b(food\s*hall|saluhall|vinbar)\b|(?:^|[^a-z])wine\b|diwine/i.test(name)) return false;
+  }
+
+  if (cuisineParts.some((part) => /\b(pizza|pizzeria|pinsa)\b/i.test(part))) return true;
+  if (tags.some((t) => ['pizza', 'pizzeria', 'neapolitan pizza', 'neapolitan', '50 top pizza', 'surdegspizza'].includes(t))) return true;
+  if (hasPizzaInName && name.trim() !== 'pizza' && name.trim() !== 'pizzeria') return true;
+  return false;
+}
+
 const WATERFRONT_EXPLICIT_RE = /\b(sjöutsikt|sjoutsikt|vattenutsikt|havsutsikt|waterfront|sea view|water view|lake view|vid vattnet|by the water|sjökrog|sjokrog|utsikt över vattnet|thaiboat|fåfängan|fafangan)\b/i;
 const WATERFRONT_LOCATION_RE = /\b(norr mälarstrand|söder mälarstrand|mälarstrand|malarstrand|strandvägen|strandvagen|skeppsbron|skeppsholmen|kastellholmen|riddarholmskajen|fjäderholm\w*|fjaderholm\w*|nacka strand|hornsbergs strand|kungsbro strand|stadsgårdshamnen|stadsgardskajen|hammarby kaj|djurgårdsbrunn|djurgardsbrunn|mälarpaviljongen|malarpaviljongen|mälardrottningen|malardrottningen|ångbåtsbryggan|angbatsbryggan)\b/i;
 const WATERFRONT_NAME_RE = /\b(brygga|bryggan|kaj|kajen|pir|piren|sjökrog|sjokrog|thaiboat|båt|boat)\b/i;
@@ -258,6 +282,7 @@ export function satisfiesConstraints(candidate: RankedCandidate, intent: Intent,
     if (norm === 'cocktail' && isCocktailVenue(place)) return true;
     if (norm === 'bakery' && isBakeryVenue(place)) return true;
     if ((norm === 'cafe' || norm === 'fika') && isCafeVenue(place)) return true;
+    if (norm === 'pizza') return isPizzaVenue(place);
     const terms = tokenAlternatives(norm);
     if (['seafood', 'steak', 'vegetarian', 'vegan', 'greek', 'swedish', 'lebanese', 'turkish', 'persian', 'ethiopian'].includes(norm)) {
       return terms.some((term) => includesPhrase(`${attributes} ${place.name}`, term));
@@ -353,10 +378,14 @@ export function filterCandidatesByAnchorRadius(
   activeAnchor: GeoAnchor | null,
 ): RankedCandidate[] {
   if (!activeAnchor) return candidates;
-  const primaryRadius = intent.geoRadiusKm ?? 1.2;
+  const primaryRadius = intent.geoRadiusKm ?? 0.9;
   const withinPrimary = candidates.filter((c) => (c.distanceKm ?? Infinity) <= primaryRadius);
   if (withinPrimary.length >= 3 || intent.geoRadiusKm !== null) {
     return withinPrimary;
+  }
+  const withinMedium = candidates.filter((c) => (c.distanceKm ?? Infinity) <= 1.5);
+  if (withinMedium.length >= 3) {
+    return withinMedium;
   }
   const withinFallback = candidates.filter((c) => (c.distanceKm ?? Infinity) <= 2.5);
   return withinFallback.length > 0 ? withinFallback : withinPrimary;
@@ -475,8 +504,9 @@ export function lexicalCandidates(query: string, places: ConciergePlace[], conte
       if (intent.geoExtreme === 'most_central') return (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity);
     }
     if (activeAnchor) {
-      const distDiff = (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity);
-      if (Math.abs(distDiff) > 0.08) return distDiff;
+      const aBand = Math.floor((a.distanceKm ?? Infinity) / 0.15);
+      const bBand = Math.floor((b.distanceKm ?? Infinity) / 0.15);
+      if (aBand !== bBand) return aBand - bBand;
     }
     if (Number(b.exact) !== Number(a.exact)) return Number(b.exact) - Number(a.exact);
     if (b.lexicalScore !== a.lexicalScore) return b.lexicalScore - a.lexicalScore;
