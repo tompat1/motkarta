@@ -145,7 +145,9 @@ import {
   DeviceMobile,
   QrCode,
   ArrowRight,
+  ArrowSquareOut,
   ArrowUp,
+  Globe,
   Info,
   CurrencyCircleDollar,
   ThumbsUp,
@@ -4493,6 +4495,33 @@ function AppContent({
                     })}
                   </div>
                 ) : null}
+                {active.website && /^https?:\/\//i.test(active.website) ? (
+                  <div className="map-card-top-website" style={{ marginBottom: "8px" }}>
+                    <a
+                      href={active.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="external-map-btn"
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "6px",
+                        padding: "5px 10px",
+                        border: "1px solid var(--color-mist)",
+                        background: "var(--color-white)",
+                        color: "#2563EB",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "12px",
+                        fontWeight: 600,
+                        textDecoration: "none",
+                      }}
+                    >
+                      <Globe size={14} weight="bold" aria-hidden="true" />
+                      <span>{lang === "sv" ? "Hemsida" : "Website"}</span>
+                      <ArrowSquareOut size={13} weight="bold" aria-hidden="true" />
+                    </a>
+                  </div>
+                ) : null}
                 <div
                   className={`map-card-photo-container ${!activeCardPhoto ? "map-card-photo-container-dummy" : ""}`}
                 >
@@ -4507,11 +4536,6 @@ function AppContent({
                       event.currentTarget.classList.add("map-card-hero-photo-dummy");
                     }}
                   />
-                  {activeCardPhoto?.credit ? (
-                    <span className="map-card-photo-credit">
-                      📷 {activeCardPhoto.credit}
-                    </span>
-                  ) : null}
                 </div>
                 {(() => {
                   const activeVerifiedSources = getPlaceVerifiedSources(active);

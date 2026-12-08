@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-08T11:29:14Z",
+  "updatedAt": "2026-12-08T13:06:40Z",
   "totalPlaces": 1380,
-  "photoPlaces": 1531,
+  "photoPlaces": 1620,
   "verificationStatus": "pending",
   "addedPhotoCandidates": 61,
-  "totalPhotos": 3438,
+  "totalPhotos": 3527,
   "photosByPlace": {
     "3832888205": [
       {
@@ -37444,6 +37444,1074 @@
         "thumbnailUrl": "https://hotelvilladahlia.com/wp-content/uploads/2024/04/dahlia.png",
         "caption": "Villa Dahlia (hotelvilladahlia.com)",
         "credit": "Official Website (hotelvilladahlia.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3814909255": [
+      {
+        "id": "official-site-photo-3814909255",
+        "placeId": 3814909255,
+        "url": "https://static.wixstatic.com/media/2cc9bc_45eff38a7581449cb7c34ca0e0011c02~mv2.webp/v1/fill/w_133,h_88,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/2cc9bc_45eff38a7581449cb7c34ca0e0011c02~mv2.webp",
+        "thumbnailUrl": "https://static.wixstatic.com/media/2cc9bc_45eff38a7581449cb7c34ca0e0011c02~mv2.webp/v1/fill/w_133,h_88,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/2cc9bc_45eff38a7581449cb7c34ca0e0011c02~mv2.webp",
+        "caption": "Oliver Twist (www.olivertwist.se)",
+        "credit": "Official Website (www.olivertwist.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "422813754": [
+      {
+        "id": "official-site-photo-422813754",
+        "placeId": 422813754,
+        "url": "https://tegelbacken.com/wp-content/uploads/2025/08/frilagd_folie_utan_ram-e1763730132579.png",
+        "thumbnailUrl": "https://tegelbacken.com/wp-content/uploads/2025/08/frilagd_folie_utan_ram-e1763730132579.png",
+        "caption": "Tegelbacken (tegelbacken.com)",
+        "credit": "Official Website (tegelbacken.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3129193024": [
+      {
+        "id": "official-site-photo-3129193024",
+        "placeId": 3129193024,
+        "url": "https://cdn.prod.website-files.com/6a118f5d92f8df133ef9900c/6a16d3c16dbadb4c83ebcb25_BurgsvikGastros30210-Edit.jpg",
+        "thumbnailUrl": "https://cdn.prod.website-files.com/6a118f5d92f8df133ef9900c/6a16d3c16dbadb4c83ebcb25_BurgsvikGastros30210-Edit.jpg",
+        "caption": "The Queen's Head (queenshead.se)",
+        "credit": "Official Website (queenshead.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3838526283": [
+      {
+        "id": "official-site-photo-3838526283",
+        "placeId": 3838526283,
+        "url": "https://www.omnipolloshatt.com/wp-content/plugins/beercam/pics/beercam2026-12-08_14:00:25.jpg",
+        "thumbnailUrl": "https://www.omnipolloshatt.com/wp-content/plugins/beercam/pics/beercam2026-12-08_14:00:25.jpg",
+        "caption": "Omnipollos Hatt (www.omnipolloshatt.com)",
+        "credit": "Official Website (www.omnipolloshatt.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3041790500": [
+      {
+        "id": "official-site-photo-3041790500",
+        "placeId": 3041790500,
+        "url": "https://akkurat.se/wp-content/uploads/2024/02/akkurat-hemsida-2-1024x683.jpg",
+        "thumbnailUrl": "https://akkurat.se/wp-content/uploads/2024/02/akkurat-hemsida-2-1024x683.jpg",
+        "caption": "Restaurant Akkurat (akkurat.se)",
+        "credit": "Official Website (akkurat.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "560673256": [
+      {
+        "id": "official-site-photo-560673256",
+        "placeId": 560673256,
+        "url": "https://rodahuset.nu/wp-content/uploads/2026/05/RH_cocktail-bar_APPLE-BOUILLON02.webp",
+        "thumbnailUrl": "https://rodahuset.nu/wp-content/uploads/2026/05/RH_cocktail-bar_APPLE-BOUILLON02.webp",
+        "caption": "Röda Huset (rodahuset.nu)",
+        "credit": "Official Website (rodahuset.nu)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "2827236315": [
+      {
+        "id": "official-site-photo-2827236315",
+        "placeId": 2827236315,
+        "url": "https://www.erlandsbar.se/wp-content/uploads/2018/03/drink1.jpg",
+        "thumbnailUrl": "https://www.erlandsbar.se/wp-content/uploads/2018/03/drink1.jpg",
+        "caption": "Erlands (www.erlandsbar.se)",
+        "credit": "Official Website (www.erlandsbar.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "151207631": [
+      {
+        "id": "official-site-photo-151207631",
+        "placeId": 151207631,
+        "url": "https://ambarvinbar.se/wp-content/uploads/2020/05/blommor_5296.jpg",
+        "thumbnailUrl": "https://ambarvinbar.se/wp-content/uploads/2020/05/blommor_5296.jpg",
+        "caption": "Ambar (ambarvinbar.se)",
+        "credit": "Official Website (ambarvinbar.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "659340317": [
+      {
+        "id": "official-site-photo-659340317",
+        "placeId": 659340317,
+        "url": "https://stockholmsglasshus.se/wp-content/plugins/stockholmsglasshus-cake-orders/assets/cakes/nyar.webp",
+        "thumbnailUrl": "https://stockholmsglasshus.se/wp-content/plugins/stockholmsglasshus-cake-orders/assets/cakes/nyar.webp",
+        "caption": "Stockholms glasshus (stockholmsglasshus.se)",
+        "credit": "Official Website (stockholmsglasshus.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "1585262494": [
+      {
+        "id": "official-site-photo-1585262494",
+        "placeId": 1585262494,
+        "url": "https://winterviken.se/wp-content/uploads/2024/05/Rented-wooden-tables-and-decor-from-exteranal-suppliers.jpg",
+        "thumbnailUrl": "https://winterviken.se/wp-content/uploads/2024/05/Rented-wooden-tables-and-decor-from-exteranal-suppliers.jpg",
+        "caption": "Wintervikens cafe (winterviken.se)",
+        "credit": "Official Website (winterviken.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "2276949628": [
+      {
+        "id": "official-site-photo-2276949628",
+        "placeId": 2276949628,
+        "url": "https://www.flickornahelin.se/files/SG_Hellin_02-1920x750.jpg",
+        "thumbnailUrl": "https://www.flickornahelin.se/files/SG_Hellin_02-1920x750.jpg",
+        "caption": "Flickorna Helin och Voltaire (www.flickornahelin.se)",
+        "credit": "Official Website (www.flickornahelin.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "4013358530": [
+      {
+        "id": "official-site-photo-4013358530",
+        "placeId": 4013358530,
+        "url": "https://grill.se/wp-content/uploads/2024/07/grill-bilder-giveaway-2-e1720520019350.jpg",
+        "thumbnailUrl": "https://grill.se/wp-content/uploads/2024/07/grill-bilder-giveaway-2-e1720520019350.jpg",
+        "caption": "Grill (grill.se)",
+        "credit": "Official Website (grill.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "46489533": [
+      {
+        "id": "official-site-photo-46489533",
+        "placeId": 46489533,
+        "url": "https://bak.se/web/image/2085-117ac691/safri.jpg",
+        "thumbnailUrl": "https://bak.se/web/image/2085-117ac691/safri.jpg",
+        "caption": "BAK (bak.se)",
+        "credit": "Official Website (bak.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "4123617359": [
+      {
+        "id": "official-site-photo-4123617359",
+        "placeId": 4123617359,
+        "url": "https://fabrique.se/wp-content/uploads/sites/4/2023/03/f050e83ae791b1932c01edb344960d7a-scaled.jpg",
+        "thumbnailUrl": "https://fabrique.se/wp-content/uploads/sites/4/2023/03/f050e83ae791b1932c01edb344960d7a-scaled.jpg",
+        "caption": "Fabrique (fabrique.se)",
+        "credit": "Official Website (fabrique.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "1531817739": [
+      {
+        "id": "official-site-photo-1531817739",
+        "placeId": 1531817739,
+        "url": "https://www-static.sushikoket.se/wp-content/uploads/2023/07/sushiweblog-e1606475092650-1.png",
+        "thumbnailUrl": "https://www-static.sushikoket.se/wp-content/uploads/2023/07/sushiweblog-e1606475092650-1.png",
+        "caption": "Svenska Hamburgerköket (www.sushikoket.se)",
+        "credit": "Official Website (www.sushikoket.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "669641944": [
+      {
+        "id": "official-site-photo-669641944",
+        "placeId": 669641944,
+        "url": "https://www-static.pastis.se/wp-content/uploads/2021/11/cropped-cropped-sidhuvud-pastis_exteriör2.jpg",
+        "thumbnailUrl": "https://www-static.pastis.se/wp-content/uploads/2021/11/cropped-cropped-sidhuvud-pastis_exteriör2.jpg",
+        "caption": "Petit Pastis (www.pastis.se)",
+        "credit": "Official Website (www.pastis.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3648144710": [
+      {
+        "id": "official-site-photo-3648144710",
+        "placeId": 3648144710,
+        "url": "https://thelinskonditori.se/wp-content/uploads/2021/12/unnamed-15.png",
+        "thumbnailUrl": "https://thelinskonditori.se/wp-content/uploads/2021/12/unnamed-15.png",
+        "caption": "Thelins konditori (thelinskonditori.se)",
+        "credit": "Official Website (thelinskonditori.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "1701374226": [
+      {
+        "id": "official-site-photo-1701374226",
+        "placeId": 1701374226,
+        "url": "https://skrotens.se/wp-content/uploads/2022/11/sida-1.jpg",
+        "thumbnailUrl": "https://skrotens.se/wp-content/uploads/2022/11/sida-1.jpg",
+        "caption": "Skroten (skrotens.se)",
+        "credit": "Official Website (skrotens.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "1359923319": [
+      {
+        "id": "official-site-photo-1359923319",
+        "placeId": 1359923319,
+        "url": "https://www.ritorno.se/wp-content/uploads/2023/06/ritorno-bildgalleri-25.jpg",
+        "thumbnailUrl": "https://www.ritorno.se/wp-content/uploads/2023/06/ritorno-bildgalleri-25.jpg",
+        "caption": "Ritorno (www.ritorno.se)",
+        "credit": "Official Website (www.ritorno.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "2523083599": [
+      {
+        "id": "official-site-photo-2523083599",
+        "placeId": 2523083599,
+        "url": "https://labarra.se/wp-content/uploads/2024/10/la-barra-mat-1-240x300.jpg",
+        "thumbnailUrl": "https://labarra.se/wp-content/uploads/2024/10/la-barra-mat-1-240x300.jpg",
+        "caption": "La Barra (labarra.se)",
+        "credit": "Official Website (labarra.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3010513455": [
+      {
+        "id": "official-site-photo-3010513455",
+        "placeId": 3010513455,
+        "url": "https://cafepascal.se/cdn/shop/files/home.jpg?v=1766697500&width=3840",
+        "thumbnailUrl": "https://cafepascal.se/cdn/shop/files/home.jpg?v=1766697500&width=3840",
+        "caption": "Pascal Kaffebar (cafepascal.se)",
+        "credit": "Official Website (cafepascal.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "520980475": [
+      {
+        "id": "official-site-photo-520980475",
+        "placeId": 520980475,
+        "url": "https://fabrique.se/wp-content/uploads/sites/4/2023/03/f050e83ae791b1932c01edb344960d7a-scaled.jpg",
+        "thumbnailUrl": "https://fabrique.se/wp-content/uploads/sites/4/2023/03/f050e83ae791b1932c01edb344960d7a-scaled.jpg",
+        "caption": "Fabrique (fabrique.se)",
+        "credit": "Official Website (fabrique.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "968072330": [
+      {
+        "id": "official-site-photo-968072330",
+        "placeId": 968072330,
+        "url": "https://storabageriet.com/cdn/shop/files/varfordrommaomvillaellerbostadsrattnarmankannojasigmedenkakiyatzy.jpg?crop=center&height=1403&v=1764235285&width=1080",
+        "thumbnailUrl": "https://storabageriet.com/cdn/shop/files/varfordrommaomvillaellerbostadsrattnarmankannojasigmedenkakiyatzy.jpg?crop=center&height=1403&v=1764235285&width=1080",
+        "caption": "Stora Bageriet (storabageriet.com)",
+        "credit": "Official Website (storabageriet.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "165606871": [
+      {
+        "id": "official-site-photo-165606871",
+        "placeId": 165606871,
+        "url": "https://thelinskonditori.se/wp-content/uploads/2021/12/unnamed-15.png",
+        "thumbnailUrl": "https://thelinskonditori.se/wp-content/uploads/2021/12/unnamed-15.png",
+        "caption": "Thelins konditori (thelinskonditori.se)",
+        "credit": "Official Website (thelinskonditori.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3569347324": [
+      {
+        "id": "official-site-photo-3569347324",
+        "placeId": 3569347324,
+        "url": "https://cafepascal.se/cdn/shop/files/home.jpg?v=1766697500&width=3840",
+        "thumbnailUrl": "https://cafepascal.se/cdn/shop/files/home.jpg?v=1766697500&width=3840",
+        "caption": "Pascal (cafepascal.se)",
+        "credit": "Official Website (cafepascal.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3626733256": [
+      {
+        "id": "official-site-photo-3626733256",
+        "placeId": 3626733256,
+        "url": "https://images.squarespace-cdn.com/content/v1/5a92def53c3a537d1b519307/463da067-1bb1-4df7-9616-625ac345d1d8/Pom-och-flora-illustration.png",
+        "thumbnailUrl": "https://images.squarespace-cdn.com/content/v1/5a92def53c3a537d1b519307/463da067-1bb1-4df7-9616-625ac345d1d8/Pom-och-flora-illustration.png",
+        "caption": "Pom & Flora (www.pomochflora.se)",
+        "credit": "Official Website (www.pomochflora.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "2164701658": [
+      {
+        "id": "official-site-photo-2164701658",
+        "placeId": 2164701658,
+        "url": "https://www.flickornahelin.se/files/SG_Hellin_02-1920x750.jpg",
+        "thumbnailUrl": "https://www.flickornahelin.se/files/SG_Hellin_02-1920x750.jpg",
+        "caption": "Café Flickorna Helin och Voltaire (www.flickornahelin.se)",
+        "credit": "Official Website (www.flickornahelin.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "2154396574": [
+      {
+        "id": "official-site-photo-2154396574",
+        "placeId": 2154396574,
+        "url": "https://restauranglavin.com/wp-content/uploads/2019/09/2-web-loggo-Restaurang-Lavin.png",
+        "thumbnailUrl": "https://restauranglavin.com/wp-content/uploads/2019/09/2-web-loggo-Restaurang-Lavin.png",
+        "caption": "Restaurang Lavin (restauranglavin.com)",
+        "credit": "Official Website (restauranglavin.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829700087": [
+      {
+        "id": "official-site-photo-3829700087",
+        "placeId": 3829700087,
+        "url": "http://tritonia.se/img/tritonia-glass.jpg",
+        "thumbnailUrl": "http://tritonia.se/img/tritonia-glass.jpg",
+        "caption": "Tritonia (tritonia.se)",
+        "credit": "Official Website (tritonia.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "628202664": [
+      {
+        "id": "official-site-photo-628202664",
+        "placeId": 628202664,
+        "url": "https://germanbeerhall.se/wp-content/uploads/2024/08/1920-hefty-beer-barrel-and-mug-generate-ai.jpg",
+        "thumbnailUrl": "https://germanbeerhall.se/wp-content/uploads/2024/08/1920-hefty-beer-barrel-and-mug-generate-ai.jpg",
+        "caption": "German Beer Hall Hornsgatan (germanbeerhall.se)",
+        "credit": "Official Website (germanbeerhall.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829769173": [
+      {
+        "id": "official-site-photo-3829769173",
+        "placeId": 3829769173,
+        "url": "https://images.squarespace-cdn.com/content/v1/589dc3e18419c25ff48282ef/1644149676907-2OBMOC3RRDNE8QJKQXM4/1K2A6230-1.jpg",
+        "thumbnailUrl": "https://images.squarespace-cdn.com/content/v1/589dc3e18419c25ff48282ef/1644149676907-2OBMOC3RRDNE8QJKQXM4/1K2A6230-1.jpg",
+        "caption": "PangPang Festaurang (www.pangpangbrewery.se)",
+        "credit": "Official Website (www.pangpangbrewery.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829694892": [
+      {
+        "id": "official-site-photo-3829694892",
+        "placeId": 3829694892,
+        "url": "https://static.wixstatic.com/media/671ff2_cb8734d747404468908882735aac9692.png/v1/fill/w_95,h_96,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/671ff2_cb8734d747404468908882735aac9692.png",
+        "thumbnailUrl": "https://static.wixstatic.com/media/671ff2_cb8734d747404468908882735aac9692.png/v1/fill/w_95,h_96,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/671ff2_cb8734d747404468908882735aac9692.png",
+        "caption": "Tiki Room (www.tikiroomstockholm.com)",
+        "credit": "Official Website (www.tikiroomstockholm.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829863885": [
+      {
+        "id": "official-site-photo-3829863885",
+        "placeId": 3829863885,
+        "url": "http://www.morfarginko.se/wp-content/uploads/2010/11/FLICKERY_ANIMATION.gif",
+        "thumbnailUrl": "http://www.morfarginko.se/wp-content/uploads/2010/11/FLICKERY_ANIMATION.gif",
+        "caption": "Morfar Ginko (www.morfarginko.se)",
+        "credit": "Official Website (www.morfarginko.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "4100001002": [
+      {
+        "id": "official-site-photo-4100001002",
+        "placeId": 4100001002,
+        "url": "https://images.squarespace-cdn.com/content/v1/590227ebdb29d664e1dcd64c/1494847184462-KRRGEY754D13OXGTVBZQ/BarAgrikultur0078.jpg",
+        "thumbnailUrl": "https://images.squarespace-cdn.com/content/v1/590227ebdb29d664e1dcd64c/1494847184462-KRRGEY754D13OXGTVBZQ/BarAgrikultur0078.jpg",
+        "caption": "Bar Agrikultur (baragrikultur.com)",
+        "credit": "Official Website (baragrikultur.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829725872": [
+      {
+        "id": "official-site-photo-3829725872",
+        "placeId": 3829725872,
+        "url": "https://cdn.prod.website-files.com/64ad1f9e95d96a6e7e92a42a/64df57473d7b944c8a95abb9_mikkeller-og.png",
+        "thumbnailUrl": "https://cdn.prod.website-files.com/64ad1f9e95d96a6e7e92a42a/64df57473d7b944c8a95abb9_mikkeller-og.png",
+        "caption": "Mikkeller (www.mikkeller.com)",
+        "credit": "Official Website (www.mikkeller.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "4100001016": [
+      {
+        "id": "official-site-photo-4100001016",
+        "placeId": 4100001016,
+        "url": "https://fabrique.se/wp-content/uploads/sites/4/2023/03/f050e83ae791b1932c01edb344960d7a-scaled.jpg",
+        "thumbnailUrl": "https://fabrique.se/wp-content/uploads/sites/4/2023/03/f050e83ae791b1932c01edb344960d7a-scaled.jpg",
+        "caption": "Fabrique Slipen (fabrique.se)",
+        "credit": "Official Website (fabrique.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830150793": [
+      {
+        "id": "official-site-photo-3830150793",
+        "placeId": 3830150793,
+        "url": "https://cdn.prod.website-files.com/69de817fa43b7efc02084f7f/6a271bf3c7b71fe6a9c9ce6b_meny1.jpg",
+        "thumbnailUrl": "https://cdn.prod.website-files.com/69de817fa43b7efc02084f7f/6a271bf3c7b71fe6a9c9ce6b_meny1.jpg",
+        "caption": "Villa Valentina (www.villavalentina.se)",
+        "credit": "Official Website (www.villavalentina.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "4100001008": [
+      {
+        "id": "official-site-photo-4100001008",
+        "placeId": 4100001008,
+        "url": "https://www.etthem.se/wp-content/uploads/2023/09/etthem-cover.jpg",
+        "thumbnailUrl": "https://www.etthem.se/wp-content/uploads/2023/09/etthem-cover.jpg",
+        "caption": "Ett Hem (www.etthem.se)",
+        "credit": "Official Website (www.etthem.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829672264": [
+      {
+        "id": "official-site-photo-3829672264",
+        "placeId": 3829672264,
+        "url": "https://images.scandichotels.com/publishedmedia/lgguacr2q8jxc8pxfjlw/haymarket-by-scandic-bar-pauls_-3-.jpg",
+        "thumbnailUrl": "https://images.scandichotels.com/publishedmedia/lgguacr2q8jxc8pxfjlw/haymarket-by-scandic-bar-pauls_-3-.jpg",
+        "caption": "Americain (www.scandichotels.com)",
+        "credit": "Official Website (www.scandichotels.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830178114": [
+      {
+        "id": "official-site-photo-3830178114",
+        "placeId": 3830178114,
+        "url": "https://www.emberlinstockholm.com/wp/wp-content/uploads/2026/09/enResurs-1-2-scaled.png",
+        "thumbnailUrl": "https://www.emberlinstockholm.com/wp/wp-content/uploads/2026/09/enResurs-1-2-scaled.png",
+        "caption": "Emberlin (www.emberlinstockholm.com)",
+        "credit": "Official Website (www.emberlinstockholm.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830353124": [
+      {
+        "id": "official-site-photo-3830353124",
+        "placeId": 3830353124,
+        "url": "https://ambarvinbar.se/wp-content/uploads/2020/05/blommor_5296.jpg",
+        "thumbnailUrl": "https://ambarvinbar.se/wp-content/uploads/2020/05/blommor_5296.jpg",
+        "caption": "Ambar vinbar (ambarvinbar.se)",
+        "credit": "Official Website (ambarvinbar.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829904550": [
+      {
+        "id": "official-site-photo-3829904550",
+        "placeId": 3829904550,
+        "url": "https://cdn.prod.website-files.com/68f8c03ff14957b1f9b9e716/6907d9f5c4b317148c067df6_stripemobile2.jpg",
+        "thumbnailUrl": "https://cdn.prod.website-files.com/68f8c03ff14957b1f9b9e716/6907d9f5c4b317148c067df6_stripemobile2.jpg",
+        "caption": "Trattoria Giorgio's (www.giorgios.se)",
+        "credit": "Official Website (www.giorgios.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830046818": [
+      {
+        "id": "official-site-photo-3830046818",
+        "placeId": 3830046818,
+        "url": "https://restaurantetoile.se/_next/image?url=https%3A%2F%2Fmedia.crystallize.com%2Fetoile-celeste%2F25%2F3%2F13%2F24%2F21f8cf13-eab0-40d1-87dc-6e2797eee486-16867-0000029640a6360d.jpg&w=3840&q=75",
+        "thumbnailUrl": "https://restaurantetoile.se/_next/image?url=https%3A%2F%2Fmedia.crystallize.com%2Fetoile-celeste%2F25%2F3%2F13%2F24%2F21f8cf13-eab0-40d1-87dc-6e2797eee486-16867-0000029640a6360d.jpg&w=3840&q=75",
+        "caption": "Etoile (restaurantetoile.se)",
+        "credit": "Official Website (restaurantetoile.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829779969": [
+      {
+        "id": "official-site-photo-3829779969",
+        "placeId": 3829779969,
+        "url": "https://strandstockholm.se/wp-content/uploads/2025/10/Slide-16_9-2.jpg",
+        "thumbnailUrl": "https://strandstockholm.se/wp-content/uploads/2025/10/Slide-16_9-2.jpg",
+        "caption": "Strand Stockholm (strandstockholm.se)",
+        "credit": "Official Website (strandstockholm.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829792204": [
+      {
+        "id": "official-site-photo-3829792204",
+        "placeId": 3829792204,
+        "url": "https://static.wixstatic.com/media/781f5f_f358a948cc5c4c85a598dd4635f0e7cc~mv2.png/v1/fill/w_139,h_70,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/781f5f_f358a948cc5c4c85a598dd4635f0e7cc~mv2.png",
+        "thumbnailUrl": "https://static.wixstatic.com/media/781f5f_f358a948cc5c4c85a598dd4635f0e7cc~mv2.png/v1/fill/w_139,h_70,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/781f5f_f358a948cc5c4c85a598dd4635f0e7cc~mv2.png",
+        "caption": "Karamellan (www.drottningholm.org)",
+        "credit": "Official Website (www.drottningholm.org)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830298595": [
+      {
+        "id": "official-site-photo-3830298595",
+        "placeId": 3830298595,
+        "url": "https://www.lisaelmqvist.se/files/jubileum/jubileumskasse_lisaelmqvist_fotojimmyhansen.jpg",
+        "thumbnailUrl": "https://www.lisaelmqvist.se/files/jubileum/jubileumskasse_lisaelmqvist_fotojimmyhansen.jpg",
+        "caption": "Lisa Elmqvist (www.lisaelmqvist.se)",
+        "credit": "Official Website (www.lisaelmqvist.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830146394": [
+      {
+        "id": "official-site-photo-3830146394",
+        "placeId": 3830146394,
+        "url": "https://ugglanboulebar.se/wordpress/wp-content/uploads/2023/11/1-kamp.jpg",
+        "thumbnailUrl": "https://ugglanboulebar.se/wordpress/wp-content/uploads/2023/11/1-kamp.jpg",
+        "caption": "Ugglan Boule & Bar (ugglanboulebar.se)",
+        "credit": "Official Website (ugglanboulebar.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829804251": [
+      {
+        "id": "official-site-photo-3829804251",
+        "placeId": 3829804251,
+        "url": "https://www.proviant.se/ws/media-library/31e2c2bc0d7d4342bc2dd0b5a31f59df/restaurangennlh.jpeg",
+        "thumbnailUrl": "https://www.proviant.se/ws/media-library/31e2c2bc0d7d4342bc2dd0b5a31f59df/restaurangennlh.jpeg",
+        "caption": "Proviant (www.proviant.se)",
+        "credit": "Official Website (www.proviant.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830211529": [
+      {
+        "id": "official-site-photo-3830211529",
+        "placeId": 3830211529,
+        "url": "https://www.ringencentrum.se/app/uploads/2022/12/teatern_1080x1350.jpg",
+        "thumbnailUrl": "https://www.ringencentrum.se/app/uploads/2022/12/teatern_1080x1350.jpg",
+        "caption": "Teatern (www.ringencentrum.se)",
+        "credit": "Official Website (www.ringencentrum.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829582001": [
+      {
+        "id": "official-site-photo-3829582001",
+        "placeId": 3829582001,
+        "url": "https://operabaren.se/wp-content/uploads/sites/5/2024/09/Operakallaren_Operabaren_Interior_Andreas-von-Gegenfelt_6.jpg",
+        "thumbnailUrl": "https://operabaren.se/wp-content/uploads/sites/5/2024/09/Operakallaren_Operabaren_Interior_Andreas-von-Gegenfelt_6.jpg",
+        "caption": "Operakällarens bakficka (operabaren.se)",
+        "credit": "Official Website (operabaren.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830338291": [
+      {
+        "id": "official-site-photo-3830338291",
+        "placeId": 3830338291,
+        "url": "https://images.scandichotels.com/publishedmedia/caj46dgbxxilmv5uimui/Scandic_Downtown_Camper_Restaurant_Campfire_.jpg",
+        "thumbnailUrl": "https://images.scandichotels.com/publishedmedia/caj46dgbxxilmv5uimui/Scandic_Downtown_Camper_Restaurant_Campfire_.jpg",
+        "caption": "Campfire (www.scandichotels.com)",
+        "credit": "Official Website (www.scandichotels.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830264220": [
+      {
+        "id": "official-site-photo-3830264220",
+        "placeId": 3830264220,
+        "url": "https://proviant.se/ws/media-library/31e2c2bc0d7d4342bc2dd0b5a31f59df/restaurangennlh.jpeg",
+        "thumbnailUrl": "https://proviant.se/ws/media-library/31e2c2bc0d7d4342bc2dd0b5a31f59df/restaurangennlh.jpeg",
+        "caption": "Café Proviant (proviant.se)",
+        "credit": "Official Website (proviant.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829732136": [
+      {
+        "id": "official-site-photo-3829732136",
+        "placeId": 3829732136,
+        "url": "https://res.cloudinary.com/foodfriends/image/upload/restaurant/f16f538026edcf80658d8d2fe43e5439.png",
+        "thumbnailUrl": "https://res.cloudinary.com/foodfriends/image/upload/restaurant/f16f538026edcf80658d8d2fe43e5439.png",
+        "caption": "Yuc Mexican (yucmexican.se)",
+        "credit": "Official Website (yucmexican.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830269877": [
+      {
+        "id": "official-site-photo-3830269877",
+        "placeId": 3830269877,
+        "url": "https://static.loopia.se/shared/images/additional-pages-hero-shape.webp",
+        "thumbnailUrl": "https://static.loopia.se/shared/images/additional-pages-hero-shape.webp",
+        "caption": "Corner Club (www.cornerclub.se)",
+        "credit": "Official Website (www.cornerclub.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829855115": [
+      {
+        "id": "official-site-photo-3829855115",
+        "placeId": 3829855115,
+        "url": "https://barcentral.se/wp-content/uploads/2026/03/Schnitzel_pilsnerurquell_ol-edited-scaled.jpg",
+        "thumbnailUrl": "https://barcentral.se/wp-content/uploads/2026/03/Schnitzel_pilsnerurquell_ol-edited-scaled.jpg",
+        "caption": "Bar Central (barcentral.se)",
+        "credit": "Official Website (barcentral.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830345419": [
+      {
+        "id": "official-site-photo-3830345419",
+        "placeId": 3830345419,
+        "url": "https://www.akeshofsslott.se/wp-content/uploads/sites/8/2016/04/hesselbyslott-420x285.jpg",
+        "thumbnailUrl": "https://www.akeshofsslott.se/wp-content/uploads/sites/8/2016/04/hesselbyslott-420x285.jpg",
+        "caption": "Råkoko (www.akeshofsslott.se)",
+        "credit": "Official Website (www.akeshofsslott.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830134057": [
+      {
+        "id": "official-site-photo-3830134057",
+        "placeId": 3830134057,
+        "url": "https://images.ctfassets.net/mukzb33wuase/2eKP0D9b4PEjSjXGo5QhUg/ea8a34179a490220d6c5e48986618b43/kvadrater.jpg?w=50&h=50&q=50&fit=fill",
+        "thumbnailUrl": "https://images.ctfassets.net/mukzb33wuase/2eKP0D9b4PEjSjXGo5QhUg/ea8a34179a490220d6c5e48986618b43/kvadrater.jpg?w=50&h=50&q=50&fit=fill",
+        "caption": "Gården Bar & Grill (www.stureplansgruppen.se)",
+        "credit": "Official Website (www.stureplansgruppen.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829669148": [
+      {
+        "id": "official-site-photo-3829669148",
+        "placeId": 3829669148,
+        "url": "https://img-src.cloud/5d6a91/uploads/sites/2/2024/05/mosebacketerrassen-scen.jpg?w=1024&s=g5vLp2",
+        "thumbnailUrl": "https://img-src.cloud/5d6a91/uploads/sites/2/2024/05/mosebacketerrassen-scen.jpg?w=1024&s=g5vLp2",
+        "caption": "Mosebacketerrassen (sodrateatern.com)",
+        "credit": "Official Website (sodrateatern.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829781147": [
+      {
+        "id": "official-site-photo-3829781147",
+        "placeId": 3829781147,
+        "url": "https://img-src.cloud/5d6a91/uploads/sites/2/2026/12/nyar.jpg?w=1024&s=1xfyKA",
+        "thumbnailUrl": "https://img-src.cloud/5d6a91/uploads/sites/2/2026/12/nyar.jpg?w=1024&s=1xfyKA",
+        "caption": "Södra Teatern (sodrateatern.com)",
+        "credit": "Official Website (sodrateatern.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829689180": [
+      {
+        "id": "official-site-photo-3829689180",
+        "placeId": 3829689180,
+        "url": "https://tosse.se/wp-content/uploads/tosse-entre.jpg",
+        "thumbnailUrl": "https://tosse.se/wp-content/uploads/tosse-entre.jpg",
+        "caption": "Tössebageriet (tosse.se)",
+        "credit": "Official Website (tosse.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829704329": [
+      {
+        "id": "official-site-photo-3829704329",
+        "placeId": 3829704329,
+        "url": "https://www.doma.se/wp-content/uploads/2020/01/doma_inredning-scaled.jpeg",
+        "thumbnailUrl": "https://www.doma.se/wp-content/uploads/2020/01/doma_inredning-scaled.jpeg",
+        "caption": "DoMa (www.doma.se)",
+        "credit": "Official Website (www.doma.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830194171": [
+      {
+        "id": "official-site-photo-3830194171",
+        "placeId": 3830194171,
+        "url": "http://www.kungsholmensglassfabrik.se/wp-content/uploads/2017/08/Header_2animeringar.gif",
+        "thumbnailUrl": "http://www.kungsholmensglassfabrik.se/wp-content/uploads/2017/08/Header_2animeringar.gif",
+        "caption": "Kungsholmens glassfabrik (www.kungsholmensglassfabrik.se)",
+        "credit": "Official Website (www.kungsholmensglassfabrik.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830285644": [
+      {
+        "id": "official-site-photo-3830285644",
+        "placeId": 3830285644,
+        "url": "https://images.squarespace-cdn.com/content/v1/589dc3e18419c25ff48282ef/1644149676907-2OBMOC3RRDNE8QJKQXM4/1K2A6230-1.jpg",
+        "thumbnailUrl": "https://images.squarespace-cdn.com/content/v1/589dc3e18419c25ff48282ef/1644149676907-2OBMOC3RRDNE8QJKQXM4/1K2A6230-1.jpg",
+        "caption": "Pang Pang Taproom (www.pangpangbrewery.se)",
+        "credit": "Official Website (www.pangpangbrewery.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830253094": [
+      {
+        "id": "official-site-photo-3830253094",
+        "placeId": 3830253094,
+        "url": "https://winterviken.se/wp-content/uploads/2026/09/Winterviken_Scen_presenterar-1024x193.png",
+        "thumbnailUrl": "https://winterviken.se/wp-content/uploads/2026/09/Winterviken_Scen_presenterar-1024x193.png",
+        "caption": "Winterviken (winterviken.se)",
+        "credit": "Official Website (winterviken.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830379251": [
+      {
+        "id": "official-site-photo-3830379251",
+        "placeId": 3830379251,
+        "url": "https://stampen.se/wp-content/uploads/2017/03/stampenround.png",
+        "thumbnailUrl": "https://stampen.se/wp-content/uploads/2017/03/stampenround.png",
+        "caption": "Stampen Jazzpub (stampen.se)",
+        "credit": "Official Website (stampen.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829932712": [
+      {
+        "id": "official-site-photo-3829932712",
+        "placeId": 3829932712,
+        "url": "http://coquetelsocial.se/wp-content/uploads/2020/04/Melonhead_clean.png",
+        "thumbnailUrl": "http://coquetelsocial.se/wp-content/uploads/2020/04/Melonhead_clean.png",
+        "caption": "Coquetel Social (coquetelsocial.se)",
+        "credit": "Official Website (coquetelsocial.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830326509": [
+      {
+        "id": "official-site-photo-3830326509",
+        "placeId": 3830326509,
+        "url": "https://capricci.se/uploads/capricci-sallskap.jpg",
+        "thumbnailUrl": "https://capricci.se/uploads/capricci-sallskap.jpg",
+        "caption": "Capricci (capricci.se)",
+        "credit": "Official Website (capricci.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830300551": [
+      {
+        "id": "official-site-photo-3830300551",
+        "placeId": 3830300551,
+        "url": "https://static.wixstatic.com/media/157553_8e0dabce15f64efb89ddeab88f69f8b9~mv2.png/v1/fill/w_42,h_32,al_c,lg_1,q_85,enc_avif,quality_auto/157553_8e0dabce15f64efb89ddeab88f69f8b9~mv2.png",
+        "thumbnailUrl": "https://static.wixstatic.com/media/157553_8e0dabce15f64efb89ddeab88f69f8b9~mv2.png/v1/fill/w_42,h_32,al_c,lg_1,q_85,enc_avif,quality_auto/157553_8e0dabce15f64efb89ddeab88f69f8b9~mv2.png",
+        "caption": "Grain Café (www.graincafe.se)",
+        "credit": "Official Website (www.graincafe.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829912356": [
+      {
+        "id": "official-site-photo-3829912356",
+        "placeId": 3829912356,
+        "url": "https://www.omnipollosflora.com/pics/pilsner-min.jpg",
+        "thumbnailUrl": "https://www.omnipollosflora.com/pics/pilsner-min.jpg",
+        "caption": "Omnipollos Flora (www.omnipollosflora.com)",
+        "credit": "Official Website (www.omnipollosflora.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830155850": [
+      {
+        "id": "official-site-photo-3830155850",
+        "placeId": 3830155850,
+        "url": "https://images.scandichotels.com/publishedmedia/g09z46ozbgnugi941dcr/Scandic-Continental-rooftop_bar__Capital.jpg",
+        "thumbnailUrl": "https://images.scandichotels.com/publishedmedia/g09z46ozbgnugi941dcr/Scandic-Continental-rooftop_bar__Capital.jpg",
+        "caption": "Capital (www.scandichotels.com)",
+        "credit": "Official Website (www.scandichotels.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830246061": [
+      {
+        "id": "official-site-photo-3830246061",
+        "placeId": 3830246061,
+        "url": "https://barkaja.org/ws/media-library/98a7fd80840fa2275eb39b302590e21b/_dsf9407.jpg",
+        "thumbnailUrl": "https://barkaja.org/ws/media-library/98a7fd80840fa2275eb39b302590e21b/_dsf9407.jpg",
+        "caption": "Bar Kaja (barkaja.org)",
+        "credit": "Official Website (barkaja.org)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830289679": [
+      {
+        "id": "official-site-photo-3830289679",
+        "placeId": 3830289679,
+        "url": "https://www.dryckvinbar.se/Grafik/FB.jpg",
+        "thumbnailUrl": "https://www.dryckvinbar.se/Grafik/FB.jpg",
+        "caption": "Dryck Vinbar (www.dryckvinbar.se)",
+        "credit": "Official Website (www.dryckvinbar.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829916093": [
+      {
+        "id": "official-site-photo-3829916093",
+        "placeId": 3829916093,
+        "url": "https://admin.leijontornet.se/wp-content/uploads/2026/03/Silver-Badge-SWEDEN1.png",
+        "thumbnailUrl": "https://admin.leijontornet.se/wp-content/uploads/2026/03/Silver-Badge-SWEDEN1.png",
+        "caption": "Restaurang Leijontornet (www.leijontornet.se)",
+        "credit": "Official Website (www.leijontornet.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830261566": [
+      {
+        "id": "official-site-photo-3830261566",
+        "placeId": 3830261566,
+        "url": "https://caffeugo.se/wp-content/uploads/2024/07/caffeugo-start-1858x2048.jpg",
+        "thumbnailUrl": "https://caffeugo.se/wp-content/uploads/2024/07/caffeugo-start-1858x2048.jpg",
+        "caption": "Café Ugo (caffeugo.se)",
+        "credit": "Official Website (caffeugo.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829939895": [
+      {
+        "id": "official-site-photo-3829939895",
+        "placeId": 3829939895,
+        "url": "https://www.celesterestaurant.se/_next/image?url=https%3A%2F%2Fmedia.crystallize.com%2Fetoile-celeste%2F26%2F9%2F6%2F69495147%2Fimg_2028.jpeg&w=3840&q=75",
+        "thumbnailUrl": "https://www.celesterestaurant.se/_next/image?url=https%3A%2F%2Fmedia.crystallize.com%2Fetoile-celeste%2F26%2F9%2F6%2F69495147%2Fimg_2028.jpeg&w=3840&q=75",
+        "caption": "Celeste (www.celesterestaurant.se)",
+        "credit": "Official Website (www.celesterestaurant.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830040107": [
+      {
+        "id": "official-site-photo-3830040107",
+        "placeId": 3830040107,
+        "url": "https://s3-eu-west-1.amazonaws.com/storage.quickbutik.com/stores/39761a/pages/exterior-sjostaden-gelato-4fzthm.jpg",
+        "thumbnailUrl": "https://s3-eu-west-1.amazonaws.com/storage.quickbutik.com/stores/39761a/pages/exterior-sjostaden-gelato-4fzthm.jpg",
+        "caption": "Sjöstaden Gelato (www.omnomnomn.se)",
+        "credit": "Official Website (www.omnomnomn.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830241161": [
+      {
+        "id": "official-site-photo-3830241161",
+        "placeId": 3830241161,
+        "url": "https://www.gamore.se/assets/images/restaurangen-utsidan-1000px.jpg",
+        "thumbnailUrl": "https://www.gamore.se/assets/images/restaurangen-utsidan-1000px.jpg",
+        "caption": "Gelateria Amore (www.gamore.se)",
+        "credit": "Official Website (www.gamore.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829660045": [
+      {
+        "id": "official-site-photo-3829660045",
+        "placeId": 3829660045,
+        "url": "https://static.wixstatic.com/media/a896d9_3611e5efdcbc42a48783ab6271d06ba5~mv2.png/v1/fill/w_48,h_48,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/a896d9_3611e5efdcbc42a48783ab6271d06ba5~mv2.png",
+        "thumbnailUrl": "https://static.wixstatic.com/media/a896d9_3611e5efdcbc42a48783ab6271d06ba5~mv2.png/v1/fill/w_48,h_48,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/a896d9_3611e5efdcbc42a48783ab6271d06ba5~mv2.png",
+        "caption": "Restaurant Essence (www.restaurantessence.com)",
+        "credit": "Official Website (www.restaurantessence.com)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829706824": [
+      {
+        "id": "official-site-photo-3829706824",
+        "placeId": 3829706824,
+        "url": "https://svartahasten.se/wp-content/uploads/2025/04/svartahasten-red.png",
+        "thumbnailUrl": "https://svartahasten.se/wp-content/uploads/2025/04/svartahasten-red.png",
+        "caption": "Svarta Hästen (svartahasten.se)",
+        "credit": "Official Website (svartahasten.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830171731": [
+      {
+        "id": "official-site-photo-3830171731",
+        "placeId": 3830171731,
+        "url": "https://pizzeriavanadis.se/media/images/catering.webp",
+        "thumbnailUrl": "https://pizzeriavanadis.se/media/images/catering.webp",
+        "caption": "Pizzeria Vanadis (pizzeriavanadis.se)",
+        "credit": "Official Website (pizzeriavanadis.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830044420": [
+      {
+        "id": "official-site-photo-3830044420",
+        "placeId": 3830044420,
+        "url": "https://static.loopia.se/shared/images/additional-pages-hero-shape.webp",
+        "thumbnailUrl": "https://static.loopia.se/shared/images/additional-pages-hero-shape.webp",
+        "caption": "Shibumi (shibumi.nu)",
+        "credit": "Official Website (shibumi.nu)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830394027": [
+      {
+        "id": "official-site-photo-3830394027",
+        "placeId": 3830394027,
+        "url": "https://cdn.sanity.io/images/ix1y4kg6/production/f59b0ba5de58016445e8e2208a770f0651cdd974-7941x5294.jpg?rect=1486%2C371%2C5280%2C3798&w=3840&fit=max&auto=format&h=2560&q=90",
+        "thumbnailUrl": "https://cdn.sanity.io/images/ix1y4kg6/production/f59b0ba5de58016445e8e2208a770f0651cdd974-7941x5294.jpg?rect=1486%2C371%2C5280%2C3798&w=3840&fit=max&auto=format&h=2560&q=90",
+        "caption": "Stockholm 1897 (djurgardsbron.se)",
+        "credit": "Official Website (djurgardsbron.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829896113": [
+      {
+        "id": "official-site-photo-3829896113",
+        "placeId": 3829896113,
+        "url": "https://restaurangliv.se/wp-content/uploads/2026/11/IMG_0438-scaled.webp",
+        "thumbnailUrl": "https://restaurangliv.se/wp-content/uploads/2026/11/IMG_0438-scaled.webp",
+        "caption": "Restaurang Liv (restaurangliv.se)",
+        "credit": "Official Website (restaurangliv.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829781932": [
+      {
+        "id": "official-site-photo-3829781932",
+        "placeId": 3829781932,
+        "url": "https://www.herrberg.se/assets/img/choklad-gjutning.webp",
+        "thumbnailUrl": "https://www.herrberg.se/assets/img/choklad-gjutning.webp",
+        "caption": "Herr Berg (www.herrberg.se)",
+        "credit": "Official Website (www.herrberg.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3830087700": [
+      {
+        "id": "official-site-photo-3830087700",
+        "placeId": 3830087700,
+        "url": "https://images.squarespace-cdn.com/content/v1/678e21d51365cb4190732225/216f8612-a291-44f6-8b51-2712038492db/Volta+adress",
+        "thumbnailUrl": "https://images.squarespace-cdn.com/content/v1/678e21d51365cb4190732225/216f8612-a291-44f6-8b51-2712038492db/Volta+adress",
+        "caption": "Volta (barvolta.se)",
+        "credit": "Official Website (barvolta.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829702706": [
+      {
+        "id": "official-site-photo-3829702706",
+        "placeId": 3829702706,
+        "url": "https://www.brasserieloulou.se/wp-content/uploads/2026/10/DSC7225_LouLou_FotografAndersES-scaled.jpg",
+        "thumbnailUrl": "https://www.brasserieloulou.se/wp-content/uploads/2026/10/DSC7225_LouLou_FotografAndersES-scaled.jpg",
+        "caption": "Brasserie Lou Lou (www.brasserieloulou.se)",
+        "credit": "Official Website (www.brasserieloulou.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829912467": [
+      {
+        "id": "official-site-photo-3829912467",
+        "placeId": 3829912467,
+        "url": "https://hotorgshallen.se/wp-content/uploads/2026/05/hotorgshallen-ankara-kebab-01-400x400-1.jpg",
+        "thumbnailUrl": "https://hotorgshallen.se/wp-content/uploads/2026/05/hotorgshallen-ankara-kebab-01-400x400-1.jpg",
+        "caption": "Hötorgshallen (hotorgshallen.se)",
+        "credit": "Official Website (hotorgshallen.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829873123": [
+      {
+        "id": "official-site-photo-3829873123",
+        "placeId": 3829873123,
+        "url": "https://www.parkensthlm.se/wp-content/uploads/2024/04/parken-transparent-e1712335419556.png",
+        "thumbnailUrl": "https://www.parkensthlm.se/wp-content/uploads/2024/04/parken-transparent-e1712335419556.png",
+        "caption": "Parken (www.parkensthlm.se)",
+        "credit": "Official Website (www.parkensthlm.se)",
+        "width": null,
+        "height": null
+      }
+    ],
+    "3829649794": [
+      {
+        "id": "official-site-photo-3829649794",
+        "placeId": 3829649794,
+        "url": "https://ostermalmshallen.se/wp-content/uploads/2025/05/ost-flag-eng.png",
+        "thumbnailUrl": "https://ostermalmshallen.se/wp-content/uploads/2025/05/ost-flag-eng.png",
+        "caption": "Östermalms saluhall (ostermalmshallen.se)",
+        "credit": "Official Website (ostermalmshallen.se)",
         "width": null,
         "height": null
       }

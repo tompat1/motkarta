@@ -373,11 +373,6 @@ export function PlaceDetailSheet({
                 ))}
               </div>
             ) : null}
-            {activePhoto?.credit ? (
-              <span className="place-detail-photo-credit">
-                📷 {activePhoto.credit}
-              </span>
-            ) : null}
           </div>
 
           {/* Motkarta Score Breakdown */}

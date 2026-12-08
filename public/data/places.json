@@ -663,7 +663,7 @@
         "recentReviews": 0,
         "credibleReviewers": 0,
         "inspectionStatus": 0,
-        "verifiedAttributes": 56.67,
+        "verifiedAttributes": 85.0,
         "dataFreshness": 85,
         "confidence": "High"
       },
@@ -710,6 +710,16 @@
           "id": "3041790500:visitstockholmapi:listing",
           "field": "category",
           "value": "Bar"
+        },
+        {
+          "placeId": 3041790500,
+          "source": "Official Website",
+          "url": "https://akkurat.se",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "3041790500:official_site:openingHours",
+          "field": "openingHours",
+          "value": "Mo,Tu 16:00-23:00; We,Th 16:00-24:00; Fr 15:00-01:00; Sa 13:00-01:00; Su 15:00-22:00"
         }
       ],
       "priceSEK": "$$$",
@@ -728,7 +738,8 @@
           ],
           "distanceM": 350
         }
-      ]
+      ],
+      "openingHours": "Mo,Tu 16:00-23:00; We,Th 16:00-24:00; Fr 15:00-01:00; Sa 13:00-01:00; Su 15:00-22:00"
     },
     {
       "id": 438276143,
@@ -1865,7 +1876,8 @@
           ],
           "distanceM": 490
         }
-      ]
+      ],
+      "sourceFacts": []
     },
     {
       "id": 2706583116,
@@ -57052,14 +57064,15 @@
       "is_structural_anomaly": false,
       "discoveryReasons": [
         "it appears independent",
-        "opening hours are listed"
+        "opening hours are listed",
+        "address, opening hours, website and coordinates are present"
       ],
       "discoverySignals": {
         "independent_business": true,
         "underrepresented_cuisine": false,
         "low_local_visibility": false,
         "verified_open": true,
-        "complete_profile": false,
+        "complete_profile": true,
         "recently_updated": false
       },
       "sourceName": "OpenStreetMap",
@@ -57083,7 +57096,7 @@
         "recentReviews": 20,
         "credibleReviewers": 13,
         "inspectionStatus": 80,
-        "verifiedAttributes": 56.67,
+        "verifiedAttributes": 85.0,
         "dataFreshness": 80,
         "confidence": "High"
       },
@@ -57102,7 +57115,7 @@
       "longitude": 18.0707299,
       "x": 64.15,
       "y": 51.82,
-      "address": "Central Stockholm, Stockholm",
+      "address": "Karl XII:s Torg 3, 111 47 Stockholm",
       "osmIdentity": "node:527259465",
       "idNamespace": "public",
       "openingHours": "Mo-Fr 11:30-23:00;Sa 12:00-22:00;Su 13:00-19:00",
@@ -57177,6 +57190,26 @@
           "id": "1433380825:visitstockholm:review",
           "field": "category",
           "value": "Klassisk husmanskost"
+        },
+        {
+          "placeId": 1433380825,
+          "source": "Official Website",
+          "url": "https://operakallaren.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "1433380825:official_site:address",
+          "field": "address",
+          "value": "Karl XII:s Torg 3, 111 47 Stockholm"
+        },
+        {
+          "placeId": 1433380825,
+          "source": "Official Website",
+          "url": "https://operakallaren.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "1433380825:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "$$$$"
         }
       ],
       "nearestTransit": [
@@ -57195,7 +57228,8 @@
           ],
           "distanceM": 290
         }
-      ]
+      ],
+      "priceSEK": "$$$$"
     },
     {
       "id": 1303579106,
@@ -83073,6 +83107,16 @@
           "id": "1585262494:visitstockholm:review",
           "field": "category",
           "value": "Historiskt kafé"
+        },
+        {
+          "placeId": 1585262494,
+          "source": "Official Website",
+          "url": "https://winterviken.se/cafe-lunch/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "1585262494:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "135-175 kr"
         }
       ],
       "nearestTransit": [
@@ -83083,7 +83127,8 @@
           ],
           "distanceM": 750
         }
-      ]
+      ],
+      "priceSEK": "135-175 kr"
     },
     {
       "id": 2919611370,
@@ -89989,6 +90034,16 @@
           "id": "4175179117:visitstockholmapi:listing",
           "field": "category",
           "value": "Restaurant"
+        },
+        {
+          "placeId": 4175179117,
+          "source": "Official Website",
+          "url": "https://theitaliancousins.se",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "4175179117:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "$$"
         }
       ],
       "nearestTransit": [
@@ -90008,7 +90063,8 @@
           ],
           "distanceM": 270
         }
-      ]
+      ],
+      "priceSEK": "$$"
     },
     {
       "id": 1302772449,
@@ -111417,6 +111473,16 @@
           "id": "4013358530:visitstockholmapi:listing",
           "field": "category",
           "value": "Restaurant"
+        },
+        {
+          "placeId": 4013358530,
+          "source": "Official Website",
+          "url": "https://grill.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "4013358530:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "$$$"
         }
       ],
       "nearestTransit": [
@@ -111434,7 +111500,8 @@
           ],
           "distanceM": 340
         }
-      ]
+      ],
+      "priceSEK": "$$$"
     },
     {
       "id": 346631204,
@@ -170686,6 +170753,16 @@
           "id": "3296311704:visitstockholm:review",
           "field": "category",
           "value": "Bistro & bar"
+        },
+        {
+          "placeId": 3296311704,
+          "source": "Official Website",
+          "url": "https://noorm.se",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "3296311704:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "95-460 kr"
         }
       ],
       "nearestTransit": [
@@ -170705,7 +170782,8 @@
           ],
           "distanceM": 700
         }
-      ]
+      ],
+      "priceSEK": "95-460 kr"
     },
     {
       "id": 3229028802,
@@ -171942,6 +172020,16 @@
           "verification": "listed",
           "url": "https://www.spottedbylocals.com/stockholm/parlans-konfektyr/",
           "capturedAt": "2026-09-08T16:28:30Z"
+        },
+        {
+          "placeId": 3856600657,
+          "source": "Official Website",
+          "url": "https://parlanskonfektyr.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "3856600657:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "120-262 kr"
         }
       ],
       "nearestTransit": [
@@ -171959,7 +172047,8 @@
           ],
           "distanceM": 550
         }
-      ]
+      ],
+      "priceSEK": "120-262 kr"
     },
     {
       "id": 4158251925,
@@ -172439,6 +172528,16 @@
           "id": "954100628:visitstockholmapi:listing",
           "field": "category",
           "value": "Coffee Shop / Café"
+        },
+        {
+          "placeId": 954100628,
+          "source": "Official Website",
+          "url": "https://javawhiskers.se",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "954100628:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "$$"
         }
       ],
       "nearestTransit": [
@@ -172456,7 +172555,8 @@
           ],
           "distanceM": 360
         }
-      ]
+      ],
+      "priceSEK": "$$"
     },
     {
       "id": 1834709855,
@@ -192625,6 +192725,16 @@
           "id": "3885507208:visitstockholmapi:listing",
           "field": "category",
           "value": "Restaurant"
+        },
+        {
+          "placeId": 3885507208,
+          "source": "Official Website",
+          "url": "https://ponghenriksdal.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "3885507208:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "165-268 kr"
         }
       ],
       "nearestTransit": [
@@ -192642,7 +192752,8 @@
           ],
           "distanceM": 540
         }
-      ]
+      ],
+      "priceSEK": "165-268 kr"
     },
     {
       "id": 3916370989,
@@ -238217,6 +238328,16 @@
           "id": "1015879027:visitstockholmapi:listing",
           "field": "category",
           "value": "Restaurant"
+        },
+        {
+          "placeId": 1015879027,
+          "source": "Official Website",
+          "url": "https://www.falafelbaren.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "1015879027:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "195-250 kr"
         }
       ],
       "nearestTransit": [
@@ -238234,7 +238355,8 @@
           ],
           "distanceM": 520
         }
-      ]
+      ],
+      "priceSEK": "195-250 kr"
     },
     {
       "id": 3696819309,
@@ -254301,6 +254423,16 @@
           "id": "4273691709:andershusakaitlinorr:review",
           "field": "category",
           "value": "French Bistro"
+        },
+        {
+          "placeId": 4273691709,
+          "source": "Official Website",
+          "url": "https://cafefacile.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "4273691709:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "55-925 kr"
         }
       ],
       "nearestTransit": [
@@ -254318,7 +254450,8 @@
           ],
           "distanceM": 230
         }
-      ]
+      ],
+      "priceSEK": "55-925 kr"
     },
     {
       "id": 837890040,
@@ -340319,6 +340452,16 @@
           "id": "1776636293:visitstockholmapi:listing",
           "field": "category",
           "value": "Restaurant"
+        },
+        {
+          "placeId": 1776636293,
+          "source": "Official Website",
+          "url": "https://www.falafelbaren.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "1776636293:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "195-250 kr"
         }
       ],
       "nearestTransit": [
@@ -340336,7 +340479,8 @@
           ],
           "distanceM": 560
         }
-      ]
+      ],
+      "priceSEK": "195-250 kr"
     },
     {
       "id": 1160715949,
@@ -410498,6 +410642,16 @@
           "verification": "listed",
           "url": "https://www.spottedbylocals.com/stockholm/kajsas-fisk/",
           "capturedAt": "2026-09-08T16:28:30Z"
+        },
+        {
+          "placeId": 396764833,
+          "source": "Official Website",
+          "url": "https://kajsasfisk.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "396764833:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "200-300 kr"
         }
       ],
       "nearestTransit": [
@@ -410515,7 +410669,8 @@
           ],
           "distanceM": 140
         }
-      ]
+      ],
+      "priceSEK": "200-300 kr"
     },
     {
       "id": 2393863963,
@@ -424003,6 +424158,16 @@
           "id": "3829779969:visitstockholmapi:listing",
           "field": "category",
           "value": "Restaurant"
+        },
+        {
+          "placeId": 3829779969,
+          "source": "Official Website",
+          "url": "https://strandstockholm.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "3829779969:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "350-1295 kr"
         }
       ],
       "website": "https://strandstockholm.se/",
@@ -424022,7 +424187,8 @@
           ],
           "distanceM": 220
         }
-      ]
+      ],
+      "priceSEK": "350-1295 kr"
     },
     {
       "id": 3830003224,
@@ -424843,7 +425009,7 @@
         "repeatVisits": 0.2,
         "recentReviews": 0.25,
         "confidence": "High",
-        "verifiedAttributes": 56.67
+        "verifiedAttributes": 85.0
       },
       "engagement": {
         "views": 130,
@@ -424852,7 +425018,9 @@
         "searches": 35
       },
       "discoveryReasons": [
-        "Utvald i Visit Stockholms öppna API (CC BY 4.0)"
+        "Utvald i Visit Stockholms öppna API (CC BY 4.0)",
+        "opening hours are listed",
+        "address, opening hours, website and coordinates are present"
       ],
       "sourceFacts": [
         {
@@ -424864,6 +425032,16 @@
           "id": "3830338291:visitstockholmapi:listing",
           "field": "category",
           "value": "Restaurant"
+        },
+        {
+          "placeId": 3830338291,
+          "source": "Official Website",
+          "url": "https://www.scandichotels.com/sv/hotell/downtown-camper-by-scandic/campfire",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "3830338291:official_site:openingHours",
+          "field": "openingHours",
+          "value": "Måndag-Fredag 06:30-10:00; Lördag-Söndag 07:00-12:00; Måndag-Fredag 11:30-14:00; Lördag-Söndag 13:00-17:00"
         }
       ],
       "website": "https://www.scandichotels.se/hotell/sverige/stockholm/downtown-camper-by-scandic/restaurang-bar/campfire",
@@ -424886,7 +425064,8 @@
           ],
           "distanceM": 290
         }
-      ]
+      ],
+      "openingHours": "Måndag-Fredag 06:30-10:00; Lördag-Söndag 07:00-12:00; Måndag-Fredag 11:30-14:00; Lördag-Söndag 13:00-17:00"
     },
     {
       "id": 3829513433,
@@ -427942,7 +428121,7 @@
         "repeatVisits": 0.2,
         "recentReviews": 0.25,
         "confidence": "High",
-        "verifiedAttributes": 56.67
+        "verifiedAttributes": 85.0
       },
       "engagement": {
         "views": 130,
@@ -427951,7 +428130,9 @@
         "searches": 35
       },
       "discoveryReasons": [
-        "Utvald i Visit Stockholms öppna API (CC BY 4.0)"
+        "Utvald i Visit Stockholms öppna API (CC BY 4.0)",
+        "opening hours are listed",
+        "address, opening hours, website and coordinates are present"
       ],
       "sourceFacts": [
         {
@@ -427983,6 +428164,16 @@
           "id": "3830301639:visitstockholm:review",
           "field": "category",
           "value": "Konditoriklassiker"
+        },
+        {
+          "placeId": 3830301639,
+          "source": "Official Website",
+          "url": "https://vetekatten.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "3830301639:official_site:openingHours",
+          "field": "openingHours",
+          "value": "Mån-Fre: 7.30-20.00; Lör -Sön: 9.00-19.00; Lör-Sön: 9.00 -19.00"
         }
       ],
       "website": "http://www.vetekatten.se/",
@@ -428006,7 +428197,8 @@
           ],
           "distanceM": 350
         }
-      ]
+      ],
+      "openingHours": "Mån-Fre: 7.30-20.00; Lör -Sön: 9.00-19.00; Lör-Sön: 9.00 -19.00"
     },
     {
       "id": 3830253094,
@@ -428078,6 +428270,16 @@
           "id": "3830253094:visitstockholm:review",
           "field": "category",
           "value": "Historiskt kafé"
+        },
+        {
+          "placeId": 3830253094,
+          "source": "Official Website",
+          "url": "https://winterviken.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "3830253094:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "135-175 kr"
         }
       ],
       "website": "http://www.winterviken.se/",
@@ -428090,7 +428292,8 @@
           ],
           "distanceM": 760
         }
-      ]
+      ],
+      "priceSEK": "135-175 kr"
     },
     {
       "id": 3829593692,
@@ -432842,7 +433045,7 @@
         "repeatVisits": 0.2,
         "recentReviews": 0.25,
         "confidence": "High",
-        "verifiedAttributes": 56.67
+        "verifiedAttributes": 85.0
       },
       "engagement": {
         "views": 130,
@@ -432851,7 +433054,9 @@
         "searches": 35
       },
       "discoveryReasons": [
-        "Utvald i Visit Stockholms öppna API (CC BY 4.0)"
+        "Utvald i Visit Stockholms öppna API (CC BY 4.0)",
+        "opening hours are listed",
+        "address, opening hours, website and coordinates are present"
       ],
       "sourceFacts": [
         {
@@ -432863,6 +433068,26 @@
           "id": "3829873123:visitstockholmapi:listing",
           "field": "category",
           "value": "Restaurant"
+        },
+        {
+          "placeId": 3829873123,
+          "source": "Official Website",
+          "url": "https://www.parkensthlm.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "3829873123:official_site:openingHours",
+          "field": "openingHours",
+          "value": "Mo,Tu,We,Th,Su 17.00 - 23.00; Fr,Sa 16.00 - 00.00"
+        },
+        {
+          "placeId": 3829873123,
+          "source": "Official Website",
+          "url": "https://www.parkensthlm.se/",
+          "verification": "verified",
+          "capturedAt": "2026-12-08T13:06:40Z",
+          "id": "3829873123:official_site:priceSEK",
+          "field": "priceSEK",
+          "value": "$$"
         }
       ],
       "website": "https://www.parkensthlm.se/",
@@ -432882,7 +433107,9 @@
           ],
           "distanceM": 410
         }
-      ]
+      ],
+      "openingHours": "Mo,Tu,We,Th,Su 17.00 - 23.00; Fr,Sa 16.00 - 00.00",
+      "priceSEK": "$$"
     },
     {
       "id": 3830053890,

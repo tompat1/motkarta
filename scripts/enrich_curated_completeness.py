@@ -41,7 +41,10 @@ PLACES_FILE = ROOT / "public" / "data" / "places.json"
 PHOTOS_FILE = ROOT / "public" / "data" / "place_photos.json"
 SL_STATIONS_FILE = ROOT / "data" / "stockholm-transit-stations.json"
 
-USER_AGENT = "MotkartaCuratedEnricher/1.0 (+https://motkarta.rynell.org)"
+USER_AGENT = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+)
 
 SKIP_WEBSITE_DOMAINS = (
     "instagram.com",
@@ -285,6 +288,22 @@ def _extract_hours_from_text(raw_html: str) -> str | None:
     return "; ".join(dict.fromkeys(cleaned))[:160]
 
 
+def _extract_hero_img(raw_html: str, base_url: str) -> str | None:
+    for match in re.finditer(r'<img[^>]+(?:src|data-src)=["\']([^"\']+)["\']', raw_html, re.IGNORECASE):
+        raw_src = html.unescape(match.group(1).strip())
+        if not raw_src or raw_src.startswith("data:"):
+            continue
+        candidate = urllib.parse.urljoin(base_url, raw_src)
+        lower = candidate.lower()
+        if not is_usable_photo_url(candidate):
+            continue
+        if any(ext in lower for ext in (".jpg", ".jpeg", ".webp")) or any(
+            cdn in lower for cdn in ("squarespace-cdn.com", "wixstatic.com", "wp-content/uploads", "cloudinary.com")
+        ):
+            return candidate
+    return None
+
+
 def _extract_og_image(raw_html: str, base_url: str) -> str | None:
     for attr_pattern in (
         r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
@@ -376,7 +395,7 @@ def scrape_curated_venue(place: dict[str, Any], needs: set[str], timeout: int = 
 
     # 2. HTML fallback for remaining missing fields
     if "photo" in needs and "photo" not in found:
-        og = _extract_og_image(raw_html, final_url)
+        og = _extract_og_image(raw_html, final_url) or _extract_hero_img(raw_html, final_url)
         if og:
             found["photo"] = og
     if "openingHours" in needs and "openingHours" not in found:
