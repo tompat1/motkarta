@@ -31,6 +31,10 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from motkarta.catalog_exclusions import is_excluded_catalog_name
+from motkarta.catalog_reconcile import (
+    has_specific_street_address,
+    independent_curated_sources,
+)
 from motkarta.discovery_queries import build_discovery_queries
 
 DEFAULT_PLACES_FILE = ROOT / "public" / "data" / "places.json"
@@ -396,6 +400,38 @@ def apply_metadata_to_existing_place(
     return changes
 
 
+def build_curated_priority_queries(
+    places: list[dict[str, Any]],
+    photos_by_place: dict[str, Any],
+    limit: int = 60,
+) -> list[str]:
+    """Generate targeted queries for curated venues still missing address, website, or photo."""
+    queries: list[str] = []
+    seen: set[str] = set()
+    for place in places:
+        tags = place.get("tags") or []
+        is_curated = "Curated" in tags or len(independent_curated_sources(place)) > 0
+        if not is_curated:
+            continue
+        pid = str(place.get("id") or "")
+        missing_addr = not has_specific_street_address(place.get("address"))
+        missing_web = not clean_text(place.get("website"))
+        missing_photo = bool(pid) and not photos_by_place.get(pid)
+        if not (missing_addr or missing_web or missing_photo):
+            continue
+        name = clean_text(place.get("name"))
+        area = clean_text(place.get("area") or "Stockholm")
+        if not name:
+            continue
+        query = f"{name} {area} Stockholm" if area.lower() != "stockholm" else f"{name} Stockholm"
+        if query.lower() not in seen:
+            seen.add(query.lower())
+            queries.append(query)
+        if len(queries) >= limit:
+            break
+    return queries
+
+
 def build_candidate_record(metadata: PlaceMetadata) -> dict[str, Any]:
     record = {
         "status": "needs_review",
@@ -495,7 +531,12 @@ def sync_metadata(
         "chains_skipped": 0,
     }
 
-    for raw_result in fetch_google_places(api_key, queries or DEFAULT_QUERIES):
+    effective_queries = (
+        queries
+        if queries is not None
+        else [*build_curated_priority_queries(places, photos_by_place), *DEFAULT_QUERIES]
+    )
+    for raw_result in fetch_google_places(api_key, effective_queries):
         stats["google_results"] += 1
         name_val = raw_result.get("displayName")
         name_str = name_val.get("text") if isinstance(name_val, dict) else (raw_result.get("name") or "")
