@@ -70,11 +70,14 @@ test("buildFollowUpChips dynamically adapts alternative district and context", (
   const cityChips = buildFollowUpChips(cityQuery, cityResponse, [], "sv");
   assert.equal(cityChips.some((c) => c.label === "På Söder då?"), true);
 
-  // When price is constrained, does not suggest 'Billigare'
+  // Never promotes sparse price/hours/Wi-Fi follow-ups; offers high-coverage dog-friendly or SL transit refinements
   const cheapQuery = "pizza under 100";
   const cheapChips = buildFollowUpChips(cheapQuery, undefined, [], "sv");
   assert.equal(cheapChips.some((c) => c.label === "Billigare"), false);
-  assert.equal(cheapChips.some((c) => c.label.includes("uteservering")), true);
+  assert.equal(cheapChips.some((c) => c.label === "Hundvänligt?"), true);
+
+  const dogChips = buildFollowUpChips("hundvänlig pizza", undefined, [], "sv");
+  assert.equal(dogChips.some((c) => c.label === "Nära T-Centralen?"), true);
 
   // When searching for an unknown specific place/POI like 450 grader, offers to add/suggest it
   const unknownPlaceQuery = "450 grader";

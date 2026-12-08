@@ -612,7 +612,11 @@ export function ConciergeAnswerView({
                 name="followUpQuery"
                 type="text"
                 maxLength={1000}
-                placeholder={lang === "sv" ? "T.ex. Vilka har öppet på söndagar?" : "E.g. Which are open on Sundays?"}
+                placeholder={
+                  lang === "sv"
+                    ? "T.ex. Liknande ställen nära Odenplan eller på Södermalm"
+                    : "E.g. Similar places near Odenplan or in Södermalm"
+                }
                 className="concierge-follow-up-input"
               />
               <button type="submit" className="concierge-btn primary">

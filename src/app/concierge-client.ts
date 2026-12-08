@@ -207,18 +207,17 @@ export function buildFollowUpChips(
     });
   }
 
-  // 5. Price or feature refinement
-  const hasPriceConstraint =
-    intent?.priceMax != null || /under|billig|cheap|budget|max/i.test(effectiveQuery);
-  if (!hasPriceConstraint) {
+  // 5. High-coverage Motkarta refinement (dog-friendly or SL transit proximity; avoid sparse price/hours/Wi-Fi prompts)
+  const hasDogFilter = /hund|dog/i.test(effectiveQuery);
+  if (!hasDogFilter) {
     chips.push({
-      label: lang === "sv" ? "Billigare" : "Budget friendly",
-      query: lang === "sv" ? "Något billigare alternativ?" : "More affordable options?",
+      label: lang === "sv" ? "Hundvänligt?" : "Dog-friendly?",
+      query: lang === "sv" ? "Vilka är hundvänliga?" : "Which ones are dog-friendly?",
     });
   } else {
     chips.push({
-      label: lang === "sv" ? "Med uteservering?" : "Outdoor seating?",
-      query: lang === "sv" ? "Har de uteservering?" : "Do they have outdoor seating?",
+      label: lang === "sv" ? "Nära T-Centralen?" : "Near T-Centralen?",
+      query: lang === "sv" ? "Något nära T-Centralen?" : "Something near T-Centralen?",
     });
   }
 
