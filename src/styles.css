@@ -23434,7 +23434,7 @@ button.admin-concourse-pulse-cell:hover:not(.is-next):not(:disabled) {
   position: fixed;
   transform: translateX(-50%);
   width: min(920px, calc(100vw - 32px));
-  z-index: 1050;
+  z-index: 1240;
   overflow: hidden;
 }
 
