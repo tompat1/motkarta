@@ -17,9 +17,22 @@ test.describe("Mobile Full User Flows", () => {
     const logo = page.locator("header .brand-logo");
     await expect(logo).toBeVisible();
 
-    // Verify search bar is visible
+    // Verify search bar is visible and >= 16px to prevent iOS Safari auto-zoom on focus
     const searchInput = page.locator('input[aria-label*="Sök"], input[aria-label*="Search"]').first();
     await expect(searchInput).toBeVisible();
+    const searchFontSize = await searchInput.evaluate((el) => parseFloat(window.getComputedStyle(el).fontSize));
+    expect(searchFontSize).toBeGreaterThanOrEqual(16);
+
+    // Verify bottom app toolbar fits cleanly inside the mobile viewport without cropping
+    const bottomToolbar = page.locator(".mobile-app-toolbar");
+    await expect(bottomToolbar).toBeVisible();
+    const toolbarBox = await bottomToolbar.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return { bottom: r.bottom, right: r.right, height: r.height, vh: window.innerHeight, vw: window.innerWidth };
+    });
+    expect(toolbarBox.height).toBeGreaterThanOrEqual(60);
+    expect(toolbarBox.bottom).toBeLessThanOrEqual(toolbarBox.vh + 1);
+    expect(toolbarBox.right).toBeLessThanOrEqual(toolbarBox.vw + 1);
 
     // Verify workspace mobile header controls bar
     const mobileHeaderBar = page.locator(".mobile-results-header-bar");

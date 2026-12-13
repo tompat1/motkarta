@@ -3558,7 +3558,7 @@ button.search-clear-btn:hover {
   background: transparent;
   outline: none;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   color: var(--color-ink);
   min-width: 0;
 }
@@ -19428,7 +19428,7 @@ footer {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 62px;
+  height: calc(62px + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background: #ffffff;
   border-top: 1px solid #e2e8f0;
@@ -20124,7 +20124,7 @@ footer {
     border: 0;
     color: #111111;
     flex: 1;
-    font: 15px/1.4 var(--font-body, -apple-system, BlinkMacSystemFont, sans-serif);
+    font: 16px/1.4 var(--font-body, -apple-system, BlinkMacSystemFont, sans-serif);
     min-width: 0;
     outline: 0;
     padding: 9px 2px;
@@ -20815,7 +20815,7 @@ body.is-drawer-open .site-utilities > * {
   }
 
   .countermap-concierge-panel .unified-search-input-wrapper input {
-    font-size: 15px;
+    font-size: 16px;
     min-width: 0;
     flex: 1;
   }
@@ -24152,4 +24152,13 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
 
 .transit-station-anchor-clear:hover {
   background: rgba(17, 17, 17, 0.08);
+}
+
+@media (max-width: 768px) {
+  /* Prevent iOS Safari automatic page zoom on input/textarea/select focus (<16px triggers persistent zoom & crops fixed toolbars) */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: max(16px, 1rem) !important;
+  }
 }
