@@ -8,7 +8,7 @@ import {
 } from "../app/map-bounds";
 import { useWindowedList } from "../app/use-windowed-list";
 import { getPlaceVerifiedSources } from "../app/verified-sources";
-import { formatTransitDistance, getNearestTransit, primaryTransitModeStyle } from "../app/transit-format";
+import { formatTransitDistance, getNearestTransit, primaryTransitModeStyle, type SelectedTransitStation } from "../app/transit-format";
 import { VerifiedSourceBadgeList } from "./VerifiedSourceBadge";
 import {
   distanceFromPoint,
@@ -24,6 +24,7 @@ type PlaceResultListProps = {
   activePlace: ScoredPlace | null;
   savedPlaceIds: number[];
   userLocation?: { latitude: number; longitude: number } | null;
+  selectedTransitStation?: SelectedTransitStation | null;
   conciergeGeoById?: ReadonlyMap<number, string>;
   mode: Mode;
   lang: Language;
@@ -41,6 +42,7 @@ export function PlaceResultList({
   activePlace,
   savedPlaceIds,
   userLocation,
+  selectedTransitStation,
   conciergeGeoById,
   mode,
   lang,
@@ -83,6 +85,9 @@ export function PlaceResultList({
             const index = startIndex + visibleIndex;
             const isActive = activePlace?.id === place.id;
             const verifiedSources = getPlaceVerifiedSources(place);
+            const selectedStationStyle = selectedTransitStation
+              ? primaryTransitModeStyle(selectedTransitStation.modes)
+              : null;
             const nearestStation = getNearestTransit(place, 1)[0];
             const nearestStationStyle = nearestStation ? primaryTransitModeStyle(nearestStation.modes) : null;
 
@@ -105,7 +110,33 @@ export function PlaceResultList({
                 <span className="place-main">
                   <small>
                     {kindFilterLabel(place.kind, lang)} · {place.area}
-                    {conciergeGeoById?.get(place.id)
+                    {selectedTransitStation && selectedStationStyle && hasCoordinates(place)
+                      ? (
+                        <>
+                          {" · "}
+                          <span
+                            className="sl-transit-inline-badge"
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              width: "14px",
+                              height: "14px",
+                              borderRadius: "3px",
+                              background: selectedStationStyle.color,
+                              color: "#fff",
+                              fontSize: "9px",
+                              fontWeight: 800,
+                              marginRight: "3px",
+                              verticalAlign: "middle",
+                            }}
+                          >
+                            {selectedStationStyle.code}
+                          </span>
+                          {selectedTransitStation.name} {formatDistance(distanceFromPoint(place, selectedTransitStation), lang)}
+                        </>
+                      )
+                      : conciergeGeoById?.get(place.id)
                       ? ` · 📍 ${conciergeGeoById.get(place.id)}`
                       : userLocation && hasCoordinates(place)
                         ? ` · 📍 ${formatDistance(distanceFromPoint(place, userLocation), lang)}`

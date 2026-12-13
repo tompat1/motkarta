@@ -134,4 +134,36 @@ test.describe("Search input & Map clustering console error prevention", () => {
     await expect(page.locator(".search-loading-spinner:visible").first()).toBeVisible({ timeout: 3000 });
     await expect(page.locator(".search-loading-pill:visible").first()).toBeVisible({ timeout: 3000 });
   });
+
+  test("clicking an SL station marker zooms in without a card and lists closest POIs", async ({ page }) => {
+    const viewportWidth = page.viewportSize()?.width ?? 0;
+    test.skip(viewportWidth <= 768, "Desktop list + SL station click verification");
+
+    await page.addInitScript(() => {
+      window.localStorage.setItem("motkarta_preloader_seen", "true");
+      window.localStorage.setItem("motkarta_onboarded", "true");
+      window.localStorage.setItem("motkarta_sl_stations_layer", "1");
+    });
+
+    await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.locator(".leaflet-map")).toBeVisible({ timeout: 10000 });
+
+    const odenplanMarker = page.locator('.sl-station-marker [data-sl-station-name="Odenplan"]').first();
+    await expect(odenplanMarker).toBeVisible({ timeout: 10000 });
+    await odenplanMarker.click({ force: true });
+
+    // Must NOT show a Leaflet popup or a place detail card
+    await expect(page.locator(".leaflet-popup")).toHaveCount(0);
+    await expect(page.locator(".map-card")).toHaveCount(0);
+
+    // Active station anchor pill appears in the list header
+    const anchorPill = page.locator(".transit-station-anchor-pill");
+    await expect(anchorPill).toBeVisible({ timeout: 5000 });
+    await expect(anchorPill).toContainText("Odenplan");
+
+    // List rows show distance from Odenplan and are sorted closest-first
+    const firstRow = page.locator("#places .place").first();
+    await expect(firstRow).toBeVisible({ timeout: 5000 });
+    await expect(firstRow).toContainText(/Odenplan\s+\d+\s*m/i);
+  });
 });

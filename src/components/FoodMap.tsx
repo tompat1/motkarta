@@ -16,7 +16,7 @@ import { requestPosition, locationFailureMessage, type LocationResult } from '..
 import { ArrowsIn, ArrowsOut, Check, Crosshair, FrameCorners, Minus, Plus, Stack } from "@phosphor-icons/react";
 import { SPECIALTY_COFFEE_SVG_CONTENT } from "./SpecialtyCoffeeIcon";
 import { BAR_MARTINI_SVG_CONTENT, PUB_BEER_STEIN_SVG_CONTENT, getPlaceDrinkCategory } from "./BarAndPubIcons";
-import { formatTransitModesLabel, primaryTransitModeStyle } from "../app/transit-format";
+import { formatTransitModesLabel, primaryTransitModeStyle, type SelectedTransitStation } from "../app/transit-format";
 import slTransitData from "../../data/stockholm-transit-stations.json";
 
 export type MapLayerMode = "default" | "satellite" | "hybrid";
@@ -52,7 +52,9 @@ export function FoodMap({
   activePlace,
   focusRequest,
   userLocation,
+  selectedTransitStation,
   onSelect,
+  onSelectTransitStation,
   onUserLocated,
   onViewportChange,
   lang,
@@ -61,8 +63,10 @@ export function FoodMap({
   activePlace: ScoredPlace | null;
   focusRequest?: { id: number; timestamp: number } | null;
   userLocation?: { latitude: number; longitude: number } | null;
+  selectedTransitStation?: SelectedTransitStation | null;
   onSelect: (id: number) => void;
   onOpenPlaceDetails?: (id: number) => void;
+  onSelectTransitStation?: (station: SelectedTransitStation) => void;
   onUserLocated?: (loc: { latitude: number; longitude: number }) => void;
   onViewportChange?: (payload: { count: number; bounds: MapBounds }) => void;
   lang: Language;
@@ -89,11 +93,13 @@ export function FoodMap({
   const activePlaceIdRef = useRef<number | null>(activePlace?.id ?? null);
   const placesRef = useRef(places);
   const onSelectRef = useRef(onSelect);
+  const onSelectTransitStationRef = useRef(onSelectTransitStation);
   const onViewportChangeRef = useRef(onViewportChange);
   const [mapReady, setMapReady] = useState(false);
 
   placesRef.current = places;
   onSelectRef.current = onSelect;
+  onSelectTransitStationRef.current = onSelectTransitStation;
   onViewportChangeRef.current = onViewportChange;
 
   const syncViewportMarkers = useCallback(() => {
@@ -428,25 +434,56 @@ export function FoodMap({
     const group = L.layerGroup();
     for (const station of slTransitData.stations) {
       if (typeof station.latitude !== "number" || typeof station.longitude !== "number") continue;
+      const isSelected = selectedTransitStation?.id === station.id;
       const style = primaryTransitModeStyle(station.modes);
       const modeText = formatTransitModesLabel(station.modes, lang);
+      const size = isSelected ? 24 : 20;
+      const halo = isSelected
+        ? `0 0 0 4px rgba(17,17,17,0.24),0 2px 8px rgba(0,0,0,0.45)`
+        : `0 1px 4px rgba(0,0,0,0.35)`;
       const icon = L.divIcon({
-        className: "sl-station-marker",
-        html: `<span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:${style.color};color:#fff;font-family:var(--font-mono,monospace);font-size:11px;font-weight:800;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.35);line-height:1;">${style.code}</span>`,
-        iconSize: [20, 20],
-        iconAnchor: [10, 10],
+        className: isSelected ? "sl-station-marker is-selected" : "sl-station-marker",
+        html: `<span data-sl-station-id="${station.id}" data-sl-station-name="${escapeHtml(station.name)}" style="display:inline-flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:50%;background:${style.color};color:#fff;font-family:var(--font-mono,monospace);font-size:${isSelected ? 12 : 11}px;font-weight:800;border:2px solid #fff;box-shadow:${halo};line-height:1;cursor:pointer;">${style.code}</span>`,
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
       });
       const marker = L.marker([station.latitude, station.longitude], {
         icon,
-        zIndexOffset: -200,
-        title: `${station.name} (${modeText})`,
+        zIndexOffset: isSelected ? 900 : 200,
+        title: `${station.name} (${modeText}) — ${lang === "sv" ? "Klicka för närmaste ställen" : "Click for closest places"}`,
       });
-      marker.bindPopup(
-        `<div class="sl-station-popup" style="font-family:var(--font-sans,system-ui);font-size:12px;line-height:1.4;">
-          <strong style="display:block;margin-bottom:2px;">${escapeHtml(station.name)}</strong>
-          <span style="color:#475569;">${escapeHtml(modeText)} · SL</span>
-        </div>`,
-      );
+      marker.on("click", (event) => {
+        L.DomEvent.stopPropagation(event);
+        map.closePopup();
+
+        const stationLatLng: [number, number] = [station.latitude, station.longitude];
+        const nearby = placesRef.current
+          .filter(hasCoordinates)
+          .map((place) => ({
+            place,
+            distanceM: map.distance(stationLatLng, [place.latitude, place.longitude]),
+          }))
+          .sort((a, b) => a.distanceM - b.distanceM);
+
+        const closestWithin4km = nearby.filter((entry) => entry.distanceM <= 4000).slice(0, 5);
+        if (closestWithin4km.length > 0 && closestWithin4km[0].distanceM > 600) {
+          const bounds = L.latLngBounds([stationLatLng]);
+          for (const entry of closestWithin4km) {
+            bounds.extend([entry.place.latitude, entry.place.longitude]);
+          }
+          map.fitBounds(bounds, { padding: [56, 56], maxZoom: 16 });
+        } else {
+          map.flyTo(stationLatLng, Math.max(map.getZoom(), 16), { duration: 0.45 });
+        }
+
+        onSelectTransitStationRef.current?.({
+          id: station.id,
+          name: station.name,
+          latitude: station.latitude,
+          longitude: station.longitude,
+          modes: station.modes,
+        });
+      });
       group.addLayer(marker);
     }
     group.addTo(map);
@@ -458,7 +495,7 @@ export function FoodMap({
         slLayerGroupRef.current = null;
       }
     };
-  }, [mapReady, showSlStations, lang]);
+  }, [mapReady, showSlStations, selectedTransitStation?.id, lang]);
 
   const handleToggleSlStations = () => {
     setShowSlStations((prev) => {

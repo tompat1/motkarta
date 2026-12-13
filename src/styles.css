@@ -24091,3 +24091,65 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
 .concierge-compact-distance-meta {
   opacity: 0.85;
 }
+
+.sl-station-marker {
+  cursor: pointer;
+}
+
+.sl-station-marker:hover > span {
+  transform: scale(1.16);
+  transition: transform 120ms ease;
+}
+
+.transit-station-anchor-pill {
+  align-items: center;
+  background: #ffffff;
+  border: 1.5px solid var(--color-ink, #111111);
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 12px;
+  gap: 7px;
+  margin-top: 8px;
+  max-width: 100%;
+  padding: 4px 8px 4px 6px;
+}
+
+.transit-station-anchor-badge {
+  align-items: center;
+  border-radius: 50%;
+  color: #ffffff;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 800;
+  height: 18px;
+  justify-content: center;
+  line-height: 1;
+  width: 18px;
+}
+
+.transit-station-anchor-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transit-station-anchor-clear {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-ink, #111111);
+  cursor: pointer;
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 20px;
+  justify-content: center;
+  padding: 0;
+  width: 20px;
+}
+
+.transit-station-anchor-clear:hover {
+  background: rgba(17, 17, 17, 0.08);
+}

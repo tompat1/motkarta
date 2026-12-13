@@ -196,6 +196,7 @@ import {
   formatTransitModesLabel,
   getNearestTransit,
   primaryTransitModeStyle,
+  type SelectedTransitStation,
 } from "./app/transit-format";
 import { getPlaceVerifiedSources, type VerifiedSourceInfo } from "./app/verified-sources";
 import { VerifiedSourceBadgeList } from "./components/VerifiedSourceBadge";
@@ -807,6 +808,7 @@ function AppContent({
     clearConciergeState();
     setSeasonalFilterActive(false);
     setSelectedSourceFilter(null);
+    setSelectedTransitStation(null);
     setSelectedTags([]);
     setKind("All places");
     setCuisine(allCuisines);
@@ -1187,6 +1189,7 @@ function AppContent({
   }, [cuisine, allAvailableCuisines]);
 
   const [userLocation, setUserLocation] = useState<{ latitude: number; longitude: number } | null>(null);
+  const [selectedTransitStation, setSelectedTransitStation] = useState<SelectedTransitStation | null>(null);
   const [locationToast, setLocationToast] = useState<string | null>(null);
   const locationToastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(locationToastTimer.current), []);
@@ -1587,11 +1590,12 @@ function AppContent({
       })
       .filter((place) => matchesSearchQuery(place, query));
 
+    const distanceOrigin = selectedTransitStation ?? userLocation ?? stockholmCenter;
     const modeFilteredPlaces = filterPlacesByRankingMode(
       baseFilteredPlaces,
       mode,
       randomSeed,
-      userLocation ?? stockholmCenter,
+      distanceOrigin,
     );
 
     return modeFilteredPlaces.sort((a, b) => {
@@ -1601,7 +1605,7 @@ function AppContent({
         if (dateA !== dateB) return dateB - dateA;
         return b.id - a.id;
       }
-      return comparePlaces(a, b, mode, sortMode, randomSeed, userLocation ?? stockholmCenter);
+      return comparePlaces(a, b, mode, sortMode, randomSeed, distanceOrigin);
     });
   },
     [
@@ -1621,6 +1625,7 @@ function AppContent({
       seasonalFilterActive,
       seasonalPlaceIds,
       selectedSourceFilter,
+      selectedTransitStation,
       sortMode,
       userLocation,
     ],
@@ -1889,6 +1894,19 @@ function AppContent({
     mobileViewMode,
     superpowerMode,
   ]);
+
+  const handleSelectTransitStation = useCallback(
+    (station: SelectedTransitStation) => {
+      clearConciergeState();
+      setSelected(null);
+      setIsPlaceDetailOpen(false);
+      setIsMapCardClosed(true);
+      setSelectedTransitStation(station);
+      setSortMode("Distance");
+      setListScope("map");
+    },
+    [clearConciergeState],
+  );
 
   const handleOpenPlaceDetails = useCallback((id: number) => {
     setSelected(id);
@@ -4287,6 +4305,7 @@ function AppContent({
                   savedPlaceIds={savedPlaceIds}
                   likedPlaceIds={likedPlaceIds}
                   userLocation={userLocation}
+                  selectedTransitStation={selectedTransitStation}
                   lang={lang}
                   onSelectPlace={(place) => {
                     setSelected(place.id);
@@ -4306,10 +4325,13 @@ function AppContent({
               activePlace={active}
               focusRequest={mapFocusRequest}
               userLocation={userLocation}
+              selectedTransitStation={selectedTransitStation}
               onSelect={handleSelectPlace}
               onOpenPlaceDetails={handleOpenPlaceDetails}
+              onSelectTransitStation={handleSelectTransitStation}
               onViewportChange={handleMapViewportChange}
               onUserLocated={(loc) => {
+                setSelectedTransitStation(null);
                 setUserLocation(loc);
                 setSortMode("Distance");
               }}
@@ -4856,6 +4878,33 @@ function AppContent({
                   </button>
                 </div>
               ) : null}
+              {selectedTransitStation ? (() => {
+                const stationStyle = primaryTransitModeStyle(selectedTransitStation.modes);
+                return (
+                  <div className="transit-station-anchor-pill" role="status" aria-live="polite">
+                    <span
+                      className="transit-station-anchor-badge"
+                      style={{ background: stationStyle.color }}
+                      aria-hidden="true"
+                    >
+                      {stationStyle.code}
+                    </span>
+                    <span className="transit-station-anchor-label">
+                      <strong>{selectedTransitStation.name}</strong>
+                      <span> · {lang === "sv" ? "Närmaste ställen" : "Closest places"}</span>
+                    </span>
+                    <button
+                      type="button"
+                      className="transit-station-anchor-clear"
+                      onClick={() => setSelectedTransitStation(null)}
+                      aria-label={lang === "sv" ? "Rensa vald station" : "Clear selected station"}
+                      title={lang === "sv" ? "Rensa vald station" : "Clear selected station"}
+                    >
+                      <X size={13} weight="bold" aria-hidden="true" />
+                    </button>
+                  </div>
+                );
+              })() : null}
             </div>
             <div className="rank-controls">
               <label className="rank-control">
@@ -4941,6 +4990,7 @@ function AppContent({
               activePlace={active}
               savedPlaceIds={savedPlaceIds}
               userLocation={userLocation}
+              selectedTransitStation={selectedTransitStation}
               conciergeGeoById={conciergeGeoById}
               mode={mode}
               lang={lang}

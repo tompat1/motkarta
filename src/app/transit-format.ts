@@ -8,6 +8,14 @@ export interface NearestTransitEntry {
   distanceM: number;
 }
 
+export interface SelectedTransitStation {
+  id: number;
+  name: string;
+  modes: string[];
+  latitude: number;
+  longitude: number;
+}
+
 export interface TransitModeStyle {
   code: "T" | "J" | "L";
   color: string;

@@ -21,6 +21,7 @@ import {
   formatTransitModesLabel,
   getNearestTransit,
   primaryTransitModeStyle,
+  type SelectedTransitStation,
 } from "../app/transit-format";
 import { getPlaceVerifiedSources } from "../app/verified-sources";
 import { VerifiedSourceBadgeList } from "./VerifiedSourceBadge";
@@ -33,6 +34,7 @@ interface MobilePlaceCardListProps {
   savedPlaceIds: number[];
   likedPlaceIds: number[];
   userLocation?: { latitude: number; longitude: number } | null;
+  selectedTransitStation?: SelectedTransitStation | null;
   lang: Language;
   onSelectPlace: (place: ScoredPlace) => void;
   onToggleSave: (id: number) => void;
@@ -45,6 +47,7 @@ export function MobilePlaceCardList({
   savedPlaceIds,
   likedPlaceIds,
   userLocation,
+  selectedTransitStation,
   lang,
   onSelectPlace,
   onToggleSave,
@@ -147,9 +150,10 @@ export function MobilePlaceCardList({
         const isActive = activePlace?.id === place.id;
         const photoUrl = photoMap[place.id] || null;
 
+        const distanceAnchor = selectedTransitStation ?? userLocation;
         const distanceMeters =
-          userLocation && hasCoordinates(place)
-            ? distanceFromPoint(place, userLocation)
+          distanceAnchor && hasCoordinates(place)
+            ? distanceFromPoint(place, distanceAnchor)
             : null;
 
         const borough = place.area && place.area !== "Stockholm" ? place.area : "";
