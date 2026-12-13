@@ -52,6 +52,7 @@ export function FoodMap({
   places,
   activePlace,
   focusRequest,
+  transitFocusRequest,
   userLocation,
   selectedTransitStation,
   isVisible = true,
@@ -64,6 +65,7 @@ export function FoodMap({
   places: ScoredPlace[];
   activePlace: ScoredPlace | null;
   focusRequest?: { id: number; timestamp: number } | null;
+  transitFocusRequest?: { station: SelectedTransitStation; timestamp: number } | null;
   userLocation?: { latitude: number; longitude: number } | null;
   selectedTransitStation?: SelectedTransitStation | null;
   isVisible?: boolean;
@@ -93,6 +95,7 @@ export function FoodMap({
   const fitBoundsTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const prevActivePlaceIdRef = useRef<number | null>(null);
   const prevFocusKeyRef = useRef<string>("");
+  const prevTransitFocusTsRef = useRef<number>(0);
   const activePlaceIdRef = useRef<number | null>(activePlace?.id ?? null);
   const placesRef = useRef(places);
   const onSelectRef = useRef(onSelect);
@@ -350,6 +353,50 @@ export function FoodMap({
     };
   }, []);
 
+  const focusTransitStationOnMap = useCallback((station: SelectedTransitStation) => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.closePopup();
+
+    const stationLatLng: [number, number] = [station.latitude, station.longitude];
+    const nearby = placesRef.current
+      .filter(hasCoordinates)
+      .map((place) => ({
+        place,
+        distanceM: map.distance(stationLatLng, [place.latitude, place.longitude]),
+      }))
+      .sort((a, b) => a.distanceM - b.distanceM);
+
+    const closestWithin4km = nearby.filter((entry) => entry.distanceM <= 4000).slice(0, 5);
+    if (closestWithin4km.length > 0 && closestWithin4km[0].distanceM > 600) {
+      const bounds = L.latLngBounds([stationLatLng]);
+      for (const entry of closestWithin4km) {
+        bounds.extend([entry.place.latitude, entry.place.longitude]);
+      }
+      map.fitBounds(bounds, { padding: [56, 56], maxZoom: 16 });
+    } else {
+      map.flyTo(stationLatLng, Math.max(map.getZoom(), 16), { duration: 0.45 });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!mapReady || !transitFocusRequest) return;
+    if (prevTransitFocusTsRef.current === transitFocusRequest.timestamp) return;
+    prevTransitFocusTsRef.current = transitFocusRequest.timestamp;
+
+    setShowSlStations(true);
+    try {
+      window.localStorage.setItem(SL_STATIONS_STORAGE_KEY, "1");
+    } catch {
+      // ignore storage errors
+    }
+
+    const timerId = window.setTimeout(() => {
+      focusTransitStationOnMap(transitFocusRequest.station);
+    }, 60);
+    return () => window.clearTimeout(timerId);
+  }, [focusTransitStationOnMap, mapReady, transitFocusRequest]);
+
   useEffect(() => {
     const map = mapRef.current;
     if (!mapReady || !map) return;
@@ -495,35 +542,15 @@ export function FoodMap({
       });
       marker.on("click", (event) => {
         L.DomEvent.stopPropagation(event);
-        map.closePopup();
-
-        const stationLatLng: [number, number] = [station.latitude, station.longitude];
-        const nearby = placesRef.current
-          .filter(hasCoordinates)
-          .map((place) => ({
-            place,
-            distanceM: map.distance(stationLatLng, [place.latitude, place.longitude]),
-          }))
-          .sort((a, b) => a.distanceM - b.distanceM);
-
-        const closestWithin4km = nearby.filter((entry) => entry.distanceM <= 4000).slice(0, 5);
-        if (closestWithin4km.length > 0 && closestWithin4km[0].distanceM > 600) {
-          const bounds = L.latLngBounds([stationLatLng]);
-          for (const entry of closestWithin4km) {
-            bounds.extend([entry.place.latitude, entry.place.longitude]);
-          }
-          map.fitBounds(bounds, { padding: [56, 56], maxZoom: 16 });
-        } else {
-          map.flyTo(stationLatLng, Math.max(map.getZoom(), 16), { duration: 0.45 });
-        }
-
-        onSelectTransitStationRef.current?.({
+        const clickedStation: SelectedTransitStation = {
           id: station.id,
           name: station.name,
           latitude: station.latitude,
           longitude: station.longitude,
           modes: station.modes,
-        });
+        };
+        focusTransitStationOnMap(clickedStation);
+        onSelectTransitStationRef.current?.(clickedStation);
       });
       group.addLayer(marker);
     }

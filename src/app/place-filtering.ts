@@ -162,7 +162,10 @@ export function matchesSearchQuery(place: ScoredPlace, query: string): boolean {
   const areaAliases = isSuburbanSector
     ? [place.area?.toLowerCase() ?? ""]
     : getAreaAliases(place.area);
-  const placeSearchText = `${place.name} ${place.area ?? ""} ${areaAliases.join(" ")} ${place.address ?? ""} ${place.cuisine ?? ""} ${place.kind} ${place.note ?? ""} ${place.tags.join(" ")}`.toLowerCase();
+  const transitNames = Array.isArray(place.nearestTransit)
+    ? place.nearestTransit.map((entry) => entry?.name ?? "").join(" ")
+    : "";
+  const placeSearchText = `${place.name} ${place.area ?? ""} ${areaAliases.join(" ")} ${place.address ?? ""} ${place.cuisine ?? ""} ${place.kind} ${place.note ?? ""} ${place.tags.join(" ")} ${transitNames}`.toLowerCase();
   if (placeSearchText.includes(qClean)) return true;
   const rawTokens = qClean
     .replace(/\b(hidden gems?|dolda pärlor|dolda parlor|dold pärla|dold parla)\b/gi, "")

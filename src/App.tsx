@@ -198,6 +198,7 @@ import {
   primaryTransitModeStyle,
   type SelectedTransitStation,
 } from "./app/transit-format";
+import slTransitData from "../data/stockholm-transit-stations.json";
 import { getPlaceVerifiedSources, type VerifiedSourceInfo } from "./app/verified-sources";
 import { VerifiedSourceBadgeList } from "./components/VerifiedSourceBadge";
 import {
@@ -1191,6 +1192,7 @@ function AppContent({
 
   const [userLocation, setUserLocation] = useState<{ latitude: number; longitude: number } | null>(null);
   const [selectedTransitStation, setSelectedTransitStation] = useState<SelectedTransitStation | null>(null);
+  const [transitFocusRequest, setTransitFocusRequest] = useState<{ station: SelectedTransitStation; timestamp: number } | null>(null);
   const [locationToast, setLocationToast] = useState<string | null>(null);
   const locationToastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(locationToastTimer.current), []);
@@ -2050,6 +2052,7 @@ function AppContent({
         kind: "region" as const,
         placeId: undefined as number | undefined,
         cuisineValue: undefined as string | undefined,
+        station: undefined as SelectedTransitStation | undefined,
       }));
 
     const matchedCuisines = catalogCuisineEntries
@@ -2077,6 +2080,7 @@ function AppContent({
         kind: "cuisine" as const,
         placeId: undefined as number | undefined,
         cuisineValue: c.value,
+        station: undefined as SelectedTransitStation | undefined,
         score: c.score,
       }));
 
@@ -2089,12 +2093,46 @@ function AppContent({
         kind: "place" as const,
         placeId: p.id,
         cuisineValue: undefined as string | undefined,
+        station: undefined as SelectedTransitStation | undefined,
       }));
       return [...matchedCuisines, ...matchedRegions, ...defaultPlaces];
     }
 
     const qClean = q.replace(/[,\s]+/g, " ").trim();
     const qTokens = qClean.split(" ").filter(Boolean);
+
+    const matchedStations = slTransitData.stations
+      .map((st) => {
+        const nameLower = st.name.toLowerCase();
+        const modeText = formatTransitModesLabel(st.modes, lang).toLowerCase();
+        let score = 0;
+        if (nameLower === q || nameLower === qClean) score = 100;
+        else if (nameLower.startsWith(q) || nameLower.startsWith(qClean)) score = 90;
+        else if (nameLower.includes(` ${qClean}`)) score = 75;
+        else if (nameLower.includes(qClean)) score = 60;
+        else if (qTokens.length > 1 && qTokens.every((token) => `${nameLower} ${modeText}`.includes(token))) score = 55;
+        return { st, score };
+      })
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score || a.st.name.localeCompare(b.st.name))
+      .slice(0, 4)
+      .map(({ st, score }) => ({
+        id: `station-${st.id}`,
+        label: st.name,
+        value: st.name,
+        badge: formatTransitModesLabel(st.modes, lang),
+        kind: "station" as const,
+        placeId: undefined as number | undefined,
+        cuisineValue: undefined as string | undefined,
+        station: {
+          id: st.id,
+          name: st.name,
+          latitude: st.latitude,
+          longitude: st.longitude,
+          modes: st.modes,
+        } as SelectedTransitStation,
+        score,
+      }));
 
     const matchedPlaces = places
       .map((p) => {
@@ -2129,13 +2167,18 @@ function AppContent({
         kind: "place" as const,
         placeId: p.id,
         cuisineValue: undefined as string | undefined,
+        station: undefined as SelectedTransitStation | undefined,
       }));
 
     const hasPrefixCuisineMatch = matchedCuisines.some((c) => c.score >= 85);
-    if (hasPrefixCuisineMatch) {
-      return [...matchedCuisines, ...matchedPlaces, ...matchedRegions];
+    const hasStrongStationMatch = matchedStations.some((s) => s.score >= 90);
+    if (hasStrongStationMatch) {
+      return [...matchedStations, ...matchedPlaces, ...matchedCuisines, ...matchedRegions];
     }
-    return [...matchedPlaces, ...matchedCuisines, ...matchedRegions];
+    if (hasPrefixCuisineMatch) {
+      return [...matchedCuisines, ...matchedStations, ...matchedPlaces, ...matchedRegions];
+    }
+    return [...matchedPlaces, ...matchedStations, ...matchedCuisines, ...matchedRegions];
   }, [places, deferredQuery, catalogCuisineEntries, lang]);
 
   const flatAutocompleteItems = useMemo(() => {
@@ -2144,9 +2187,10 @@ function AppContent({
       label: string;
       value: string;
       badge: string;
-      kind?: "place" | "cuisine" | "region" | "prompt";
+      kind?: "place" | "cuisine" | "region" | "station" | "prompt";
       placeId?: number;
       cuisineValue?: string;
+      station?: SelectedTransitStation;
       isPrompt?: boolean;
     }> = [];
     for (const item of searchAutocompleteSuggestions) {
@@ -2169,6 +2213,7 @@ function AppContent({
     value: string;
     placeId?: number;
     cuisineValue?: string;
+    station?: SelectedTransitStation;
     isPrompt?: boolean;
   }) => {
     clearTimeout(typingSearchTimerRef.current);
@@ -2185,6 +2230,23 @@ function AppContent({
       if (typeof window === "undefined") return;
       window.requestAnimationFrame(() => scrollToMapWorkspace());
     };
+
+    if (item.station) {
+      setQuery("");
+      setConcierge("");
+      if (kind === "Saved") {
+        setKind("All places");
+      }
+      handleSelectTransitStation(item.station);
+      setTransitFocusRequest({ station: item.station, timestamp: Date.now() });
+      if (typeof window !== "undefined" && window.innerWidth <= 1024) {
+        setMobileTab("map");
+        setMobileViewMode("map");
+      } else {
+        scrollToMap();
+      }
+      return;
+    }
 
     if (item.cuisineValue) {
       handleFilterByCuisineFromDetail(item.cuisineValue);
@@ -3010,7 +3072,31 @@ function AppContent({
                       onMouseMove={() => { if (autocompleteIndex !== itemIdx) setAutocompleteIndex(itemIdx); }}
                     >
                       <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                        {item.kind === "cuisine" ? (
+                        {item.kind === "station" && item.station ? (() => {
+                          const stStyle = primaryTransitModeStyle(item.station.modes);
+                          return (
+                            <span
+                              style={{
+                                display: "inline-flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                width: "16px",
+                                height: "16px",
+                                borderRadius: "50%",
+                                background: stStyle.color,
+                                color: "#fff",
+                                fontFamily: "var(--font-mono, monospace)",
+                                fontSize: "10px",
+                                fontWeight: 800,
+                                lineHeight: 1,
+                                flexShrink: 0,
+                              }}
+                              aria-hidden="true"
+                            >
+                              {stStyle.code}
+                            </span>
+                          );
+                        })() : item.kind === "cuisine" ? (
                           <ForkKnife size={14} weight="bold" aria-hidden="true" style={{ color: "var(--color-water)" }} />
                         ) : item.placeId ? (
                           <MapTrifold size={14} weight="bold" aria-hidden="true" />
@@ -3421,8 +3507,8 @@ function AppContent({
                       <span>
                         {query.trim()
                           ? lang === "sv"
-                            ? `MATCHANDE STÄLLEN, KÖK & STADSDELAR (${searchAutocompleteSuggestions.length})`
-                            : `MATCHING PLACES, CUISINES & AREAS (${searchAutocompleteSuggestions.length})`
+                            ? `MATCHANDE STÄLLEN, STATIONER, KÖK & STADSDELAR (${searchAutocompleteSuggestions.length})`
+                            : `MATCHING PLACES, STATIONS, CUISINES & AREAS (${searchAutocompleteSuggestions.length})`
                           : lang === "sv"
                           ? "KÖK, STADSDELAR & STÄLLEN"
                           : "CUISINES, AREAS & PLACES"}
@@ -3445,7 +3531,31 @@ function AppContent({
                           onMouseMove={() => { if (autocompleteIndex !== itemIdx) setAutocompleteIndex(itemIdx); }}
                         >
                           <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                            {item.kind === "cuisine" ? (
+                            {item.kind === "station" && item.station ? (() => {
+                              const stStyle = primaryTransitModeStyle(item.station.modes);
+                              return (
+                                <span
+                                  style={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    width: "16px",
+                                    height: "16px",
+                                    borderRadius: "50%",
+                                    background: stStyle.color,
+                                    color: "#fff",
+                                    fontFamily: "var(--font-mono, monospace)",
+                                    fontSize: "10px",
+                                    fontWeight: 800,
+                                    lineHeight: 1,
+                                    flexShrink: 0,
+                                  }}
+                                  aria-hidden="true"
+                                >
+                                  {stStyle.code}
+                                </span>
+                              );
+                            })() : item.kind === "cuisine" ? (
                               <ForkKnife size={14} weight="bold" aria-hidden="true" style={{ color: "var(--color-water)" }} />
                             ) : item.placeId ? (
                               <MapTrifold size={14} weight="bold" aria-hidden="true" />
@@ -4348,6 +4458,7 @@ function AppContent({
               places={mapPlaces}
               activePlace={active}
               focusRequest={mapFocusRequest}
+              transitFocusRequest={transitFocusRequest}
               userLocation={userLocation}
               selectedTransitStation={selectedTransitStation}
               isVisible={mobileTab !== "discover" && !isPlaceDetailOpen}

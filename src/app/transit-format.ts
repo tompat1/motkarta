@@ -24,7 +24,7 @@ export interface TransitModeStyle {
 }
 
 const MODE_STYLES: Record<TransitMode, TransitModeStyle> = {
-  tunnelbana: { code: "T", color: "#0072CE", labelSv: "Tunnelbana", labelEn: "Subway" },
+  tunnelbana: { code: "T", color: "#1E293B", labelSv: "Tunnelbana", labelEn: "Subway" },
   pendeltag: { code: "J", color: "#EC619F", labelSv: "Pendeltåg", labelEn: "Commuter rail" },
   lokalbana: { code: "L", color: "#008982", labelSv: "Lokalbana", labelEn: "Light rail" },
 };

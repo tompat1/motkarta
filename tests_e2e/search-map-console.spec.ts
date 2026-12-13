@@ -169,5 +169,16 @@ test.describe("Search input & Map clustering console error prevention", () => {
     const firstRow = page.locator("#places .place").first();
     await expect(firstRow).toBeVisible({ timeout: 5000 });
     await expect(firstRow).toContainText(/Odenplan\s+\d+\s*m/i);
+
+    // Searching for subway stations like Mariatorget or Fridhemsplan shows them in autocomplete and focuses on click
+    const searchInput = page.locator("#desktop-discovery-search");
+    await searchInput.click();
+    await searchInput.fill("Fridhemsplan");
+    const autocompleteBox = page.locator(".search-autocomplete-box");
+    await expect(autocompleteBox).toBeVisible({ timeout: 5000 });
+    const stationOption = autocompleteBox.locator(".autocomplete-item", { hasText: /Fridhemsplan/i }).first();
+    await expect(stationOption).toBeVisible();
+    await stationOption.click();
+    await expect(anchorPill).toContainText("Fridhemsplan");
   });
 });
