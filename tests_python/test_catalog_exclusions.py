@@ -169,4 +169,14 @@ def test_atms_and_bankomat_are_excluded():
         assert is_excluded_catalog_name(poi), f"Expected {poi} to be excluded"
 
 
+def test_corporate_staff_canteens_are_excluded_without_affecting_public_restaurants():
+    from motkarta.catalog_exclusions import is_excluded_catalog_place
+
+    assert is_excluded_catalog_place({"name": "Vinterträdgården", "website": "https://www.restaurangvt.se/"})
+    assert is_excluded_catalog_place({"name": "Tele2 restaurang", "website": "https://www.foodbycoor.com/restaurants/tele2/"})
+    assert is_excluded_catalog_place({"name": "Food & Co", "website": "https://www.compass-group.se/foodandco/"})
+    assert not is_excluded_catalog_place({"name": "Indian Street Food & Co", "website": "https://www.indianstreetfood.se/"})
+
+
+
 

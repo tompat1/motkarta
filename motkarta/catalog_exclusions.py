@@ -8,8 +8,19 @@ _POLICY = json.loads((Path(__file__).resolve().parents[1] / "lib/catalog-exclusi
 _TASSTIPSET_ONLY_NAMES = {place["id"]: place["name"].lower() for place in _POLICY["tasstipsetOnlyPlaces"]}
 
 
+_CORPORATE_CANTEEN_WEBSITE_RE = re.compile(
+    r"(?:^|//|\.)(?:foodbycoor\.com|compass-group\.se|nordrest\.se|ericssonbynordrest\.se|eurest\.se|sodexo\.se|restaurangvt\.se)(?:/|$)",
+    re.IGNORECASE,
+)
+
+
+def is_excluded_catalog_website(website: object) -> bool:
+    return isinstance(website, str) and bool(_CORPORATE_CANTEEN_WEBSITE_RE.search(website.strip()))
+
+
 def is_excluded_catalog_place(place: dict) -> bool:
     return (is_excluded_catalog_name(place.get("name"))
+            or is_excluded_catalog_website(place.get("website"))
             or (_TASSTIPSET_ONLY_NAMES.get(place.get("id")) == str(place.get("name", "")).lower())
             or "tasstipset" in str(place.get("sourceName", "")).lower())
 
@@ -52,6 +63,10 @@ def is_excluded_catalog_name(name: object) -> bool:
         trimmed,
         re.IGNORECASE,
     ):
+        return True
+    if re.search(r"\b(?:personalmatsal(?:en)?|tele2\s+restaurang|ericofood|taste\s+by\s+nordrest)\b", trimmed, re.IGNORECASE):
+        return True
+    if re.search(r"^food\s*&\s*co(?:\b|$)", trimmed, re.IGNORECASE):
         return True
     if re.search(r"(?:^|[^a-zA-ZåäöÅÄÖ0-9])(?:grundskol|förskol|forskol|gymnasi|dagis|fritidshem)[a-zA-ZåäöÅÄÖ0-9]*(?![a-zA-ZåäöÅÄÖ0-9])", trimmed, re.IGNORECASE):
         return True

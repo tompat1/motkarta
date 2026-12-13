@@ -2,8 +2,16 @@ import exclusions from './catalog-exclusions.json' with { type: 'json' };
 
 const tasstipsetOnlyNames = new Map(exclusions.tasstipsetOnlyPlaces.map((place) => [place.id, place.name.toLowerCase()]));
 
-export function isExcludedCatalogPlace(place: { id?: number; name?: unknown; sourceName?: string }): boolean {
+const CORPORATE_CANTEEN_WEBSITE_PATTERN =
+  /(?:^|\/\/|\.)(?:foodbycoor\.com|compass-group\.se|nordrest\.se|ericssonbynordrest\.se|eurest\.se|sodexo\.se|restaurangvt\.se)(?:\/|$)/i;
+
+export function isExcludedCatalogWebsite(website: unknown): boolean {
+  return typeof website === "string" && CORPORATE_CANTEEN_WEBSITE_PATTERN.test(website.trim());
+}
+
+export function isExcludedCatalogPlace(place: { id?: number; name?: unknown; sourceName?: string; website?: unknown }): boolean {
   return isExcludedCatalogName(place.name)
+    || isExcludedCatalogWebsite(place.website)
     || (place.id !== undefined && typeof place.name === 'string' && tasstipsetOnlyNames.get(place.id) === place.name.toLowerCase())
     || (typeof place.sourceName === 'string' && place.sourceName.toLowerCase().includes('tasstipset'));
 }
@@ -35,6 +43,10 @@ export function isExcludedCatalogName(name: unknown): boolean {
 
   // Non-food financial & cash service POIs (ATMs / cash machines / currency exchange)
   if (/\b(?:bankomat(?:en)?|uttagsautomat(?:en)?|kontantautomat(?:en)?|kontantuttag|v[äa]xlingskontor(?:et)?|cash\s+machine|atm)\b/i.test(trimmed)) return true;
+
+  // Institutional & corporate staff canteens (office-only lunch dining)
+  if (/\b(?:personalmatsal(?:en)?|tele2\s+restaurang|ericofood|taste\s+by\s+nordrest)\b/i.test(trimmed)) return true;
+  if (/^food\s*&\s*co(?:\b|$)/i.test(trimmed)) return true;
 
   // Institutional non-commercial dining: schools, preschools, retirement & care facilities
   if (/(?:^|[^a-zA-ZåäöÅÄÖ0-9])(?:grundskol|förskol|forskol|gymnasi|dagis|fritidshem)[a-zA-ZåäöÅÄÖ0-9]*(?![a-zA-ZåäöÅÄÖ0-9])/i.test(trimmed)) return true;

@@ -105,3 +105,14 @@ test("collectWebsiteImageCandidates gathers meta, img, and json-ld images in ord
     "https://example.test/schema.jpg",
   ]);
 });
+
+test("extractWebsiteImageFromHtml rejects IE deprecation and theme UI asset images", () => {
+  const html = `
+<img src="/content/themes/custom-theme/assets/img/ie_dead.png">
+<img src="/content/themes/custom-theme/assets/img/knife.png">
+<img src="/content/uploads/2023/01/vt-logo-svart-800x291.jpg">
+`;
+  const result = extractWebsiteImageFromHtml(html, "https://www.restaurangvt.se/");
+  assert.equal(result.imageUrl, null);
+  assert.equal(result.skippedAsLogoBanner, true);
+});

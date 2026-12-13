@@ -1,5 +1,7 @@
 const LOGO_ASSET_PATTERN =
-  /(?:^|[\W_])(logos?|loggo|favicon|icons?|pixel|placeholder|tracking|wordmark|brandmark|social[-_]?share)(?:$|[\W_])/i;
+  /(?:^|[\W_])(logos?|loggo|favicon|icons?|pixel|placeholder|tracking|wordmark|brandmark|social[-_]?share|ie[-_]?dead|ie[-_]?warning|old[-_]?browser|outdated[-_]?browser|unsupported[-_]?browser|browser[-_]?(?:warning|error|dead|notice)|sprites?|spinners?|loaders?)(?:$|[\W_])/i;
+
+const THEME_UI_ASSET_PATH_PATTERN = /\/themes\/[^/]+\/assets\/(?:img|images|icons?)\//i;
 
 const MONOCHROME_NAME_PATTERN = /(?:^|[\W_])(black|white|invert|mono)(?:$|[\W_])/i;
 
@@ -28,7 +30,11 @@ export function isLikelyLogoBanner(imageUrl: string, dimensions: WebsiteImageDim
   try {
     const parsed = new URL(imageUrl);
     const asset = decodeURIComponent(`${parsed.pathname}${parsed.search}`).toLowerCase();
-    if (LOGO_ASSET_PATTERN.test(asset) || MONOCHROME_NAME_PATTERN.test(asset)) {
+    if (
+      LOGO_ASSET_PATTERN.test(asset)
+      || MONOCHROME_NAME_PATTERN.test(asset)
+      || THEME_UI_ASSET_PATH_PATTERN.test(parsed.pathname)
+    ) {
       return true;
     }
 
