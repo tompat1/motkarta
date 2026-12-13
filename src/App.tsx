@@ -5206,7 +5206,6 @@ function AppContent({
           onToggleSave={handleToggleSavePlace}
           onRatePlace={handleRatePlace}
           onViewOnMap={handleViewPlaceOnMap}
-          isAlreadyOnMap={Boolean(active && selected === active.id && mobileTab === "map" && mobileViewMode === "map")}
           activeCuisine={cuisine}
           onFilterByCuisine={handleFilterByCuisineFromDetail}
           onGetDirections={(place) =>
