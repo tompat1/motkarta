@@ -23992,40 +23992,58 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
 }
 
 @media (max-width: 768px) {
-  .concierge-floating-dock {
-    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
-    left: 10px;
-    max-width: none;
-    right: 10px;
-    transform: none;
-    width: auto;
-  }
-
+  .concierge-floating-dock,
+  .concierge-floating-dock[data-dock-position="bottom"]:not(.is-minimized),
   .concierge-floating-dock[data-dock-position="bottom"],
   .concierge-floating-dock[data-dock-position="left"],
   .concierge-floating-dock[data-dock-position="right"] {
     bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     height: auto;
-    left: 10px;
-    max-width: none;
-    right: 10px;
+    left: 8px;
+    max-height: min(56dvh, 440px);
+    max-width: calc(100vw - 16px);
+    right: 8px;
     top: auto;
     transform: none;
     width: auto;
   }
 
+  .concierge-floating-dock-header {
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .concierge-floating-dock-meta {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .concierge-floating-dock-mode {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .concierge-floating-dock-controls {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
   .concierge-floating-dock-position-controls,
-  .concierge-floating-dock-resize-handle {
+  .concierge-floating-dock-resize-handle,
+  .concierge-floating-dock-query {
     display: none;
   }
 
-  .concierge-floating-dock-query {
-    max-width: 140px;
-  }
-
   .concierge-floating-dock-body {
-    max-height: 40vh;
+    max-height: min(46dvh, 360px);
+    overscroll-behavior: contain;
     padding: 10px 12px 12px;
+    -webkit-overflow-scrolling: touch;
   }
 
   .concierge-results-floating-dark .concierge-feedback-actions .feedback-btn {
@@ -24046,30 +24064,93 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
   }
 }
 
+.concierge-list-hint-row {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.concierge-list-hint-row .concierge-list-hint {
+  margin: 0;
+}
+
+.concierge-show-list-btn {
+  background: rgba(147, 197, 253, 0.14);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  border-radius: 999px;
+  color: #93c5fd;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  min-height: 28px;
+  padding: 4px 10px;
+  text-transform: uppercase;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.concierge-show-list-btn:hover,
+.concierge-show-list-btn:focus-visible {
+  background: rgba(147, 197, 253, 0.24);
+  color: #dbeafe;
+  outline: none;
+}
+
 .concierge-compact-distance-list {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 0;
   list-style: none;
-  margin: 8px 0 12px;
+  margin: 6px 0 12px;
   padding: 0;
 }
 
+.concierge-compact-distance-list li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 .concierge-compact-distance-btn {
-  align-items: baseline;
+  align-items: center;
   background: transparent;
   border: 0;
   border-radius: 6px;
   color: inherit;
   cursor: pointer;
   display: flex;
-  flex-wrap: wrap;
-  font-size: 12px;
-  line-height: 1.45;
-  padding: 4px 8px;
+  font-size: 13px;
+  gap: 8px;
+  line-height: 1.35;
+  min-height: 40px;
+  padding: 7px 6px;
   text-align: left;
   transition: background 120ms ease, color 120ms ease;
   width: 100%;
+}
+
+.concierge-compact-distance-rank {
+  color: #71717a;
+  flex-shrink: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  width: 18px;
+}
+
+.concierge-compact-distance-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.concierge-compact-distance-chevron {
+  color: #71717a;
+  flex-shrink: 0;
+  transition: transform 120ms ease, color 120ms ease;
 }
 
 .concierge-compact-distance-btn:hover,
@@ -24078,18 +24159,37 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
   outline: none;
 }
 
-.concierge-compact-distance-name {
-  font-weight: 700;
-}
-
 .concierge-compact-distance-btn:hover .concierge-compact-distance-name,
 .concierge-compact-distance-btn:focus-visible .concierge-compact-distance-name {
   color: #93c5fd;
   text-decoration: underline;
 }
 
+.concierge-compact-distance-btn:hover .concierge-compact-distance-chevron,
+.concierge-compact-distance-btn:focus-visible .concierge-compact-distance-chevron {
+  color: #93c5fd;
+  transform: translateX(2px);
+}
+
+.concierge-compact-distance-name {
+  font-weight: 700;
+}
+
 .concierge-compact-distance-meta {
-  opacity: 0.85;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+@media (pointer: coarse) {
+  .concierge-compact-distance-btn {
+    min-height: 44px;
+    padding: 9px 6px;
+  }
+
+  .concierge-show-list-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
 }
 
 .sl-station-marker {

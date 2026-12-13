@@ -97,3 +97,69 @@ test.describe("Resizable Concierge dock", () => {
     await expect(dock).toHaveCount(0);
   });
 });
+
+test.describe("Mobile Concierge dock", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("shows clickable top-5 places without distanceKm, fits viewport, and minimizes on tap", async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem("motkarta_preloader_seen", "true");
+      window.localStorage.setItem("motkarta_onboarded", "true");
+    });
+
+    await page.route("**/api/concierge", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          query: "Bästa pizzan",
+          answer: "Här är 250 bekräftade pizza-ställen. Topp 5 visas nedan.",
+          intro: "Här är 250 bekräftade pizza-ställen. Topp 5 visas nedan.",
+          cards: [
+            { id: 1, name: "Omnipollos Hatt", area: "Södermalm", kind: "Restaurant", whyItMatches: "Surdegspizza", badges: [] },
+            { id: 2, name: "Meno Male", area: "Vasastan", kind: "Restaurant", whyItMatches: "Napolitansk pizza", badges: [] },
+            { id: 3, name: "800 Grader", area: "Vasastan", kind: "Restaurant", whyItMatches: "Sliceshop", badges: [] },
+          ],
+          recommendedPlaces: [],
+          source: "test",
+          totalSearchSpace: 250,
+          status: "ok",
+          structuredFilters: {},
+          schemaVersion: "concierge-response-v1",
+          corpusVersion: "test-corpus",
+          modelVersion: "test-model",
+          promptVersion: "test-prompt",
+          retrievalMode: "lexical",
+          synthesisMode: "template",
+          diagnostics: { fallbackReasons: [], candidateCount: 3, timingsMs: {}, ranking: [] },
+        }),
+      });
+    });
+
+    await page.goto("/");
+    const searchInput = page.locator("#desktop-discovery-search");
+    await expect(searchInput).toBeVisible({ timeout: 15_000 });
+    await searchInput.fill("Bästa pizzan");
+    await searchInput.press("Enter");
+
+    const dock = page.getByTestId("concierge-floating-dock");
+    await expect(dock).toBeVisible({ timeout: 10_000 });
+
+    // Dock must fit horizontally inside 390px viewport and not swallow the full height
+    const box = await dock.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(391);
+    expect(box!.height).toBeLessThanOrEqual(844 * 0.6);
+
+    // Clickable top list must render even without distanceKm
+    const topList = page.getByTestId("concierge-compact-top-list");
+    await expect(topList).toBeVisible();
+    const firstBtn = topList.locator("button").first();
+    await expect(firstBtn).toContainText("Omnipollos Hatt");
+
+    // Clicking a place auto-minimizes the Concierge dock on mobile
+    await firstBtn.click();
+    await expect(dock).toHaveClass(/is-minimized/);
+  });
+});

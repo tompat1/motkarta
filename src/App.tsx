@@ -340,6 +340,7 @@ function AppContent({
       setMobileTab("map");
       setMobileViewMode("map");
     } else {
+      setConciergeAnswerCollapsed(true);
       setMobileViewMode("list");
     }
   };
@@ -2709,7 +2710,14 @@ function AppContent({
             data-testid="concierge-dock-resize-handle"
           />
         ) : null}
-        <div className="concierge-floating-dock-header">
+        <div
+          className="concierge-floating-dock-header"
+          onClick={() => {
+            if (conciergeAnswerCollapsed) {
+              setConciergeAnswerCollapsed(false);
+            }
+          }}
+        >
           <div className="concierge-floating-dock-meta">
             <span className="concierge-floating-dock-brand">
               <Sparkle size={14} weight="fill" aria-hidden="true" />
@@ -2751,7 +2759,10 @@ function AppContent({
             <button
               type="button"
               className="concierge-floating-dock-btn"
-              onClick={() => setConciergeAnswerCollapsed((prev) => !prev)}
+              onClick={(event) => {
+                event.stopPropagation();
+                setConciergeAnswerCollapsed((prev) => !prev);
+              }}
               aria-expanded={!conciergeAnswerCollapsed}
               aria-label={
                 conciergeAnswerCollapsed
@@ -2769,7 +2780,10 @@ function AppContent({
             <button
               type="button"
               className="concierge-floating-dock-close"
-              onClick={dismissConciergeAnswer}
+              onClick={(event) => {
+                event.stopPropagation();
+                dismissConciergeAnswer();
+              }}
               aria-label={lang === "sv" ? "Stäng Concierge-session" : "Close Concierge session"}
               title={lang === "sv" ? "Stäng" : "Close"}
               data-testid="concierge-session-close-btn"
@@ -2832,7 +2846,17 @@ function AppContent({
                 answer={answer}
                 response={conciergeResponse ?? undefined}
                 places={places}
-                onSelectPlace={handleSelectPlace}
+                onSelectPlace={(id) => {
+                  handleSelectPlace(id);
+                  if (typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches) {
+                    setConciergeAnswerCollapsed(true);
+                  }
+                }}
+                onShowList={() => {
+                  setConciergeAnswerCollapsed(true);
+                  setMobileViewMode("list");
+                  setIsMobileBottomSheetHidden(false);
+                }}
                 onRefineQuery={handleRefineQuery}
                 onTriggerAction={(action, prefillName) => {
                   setSuperpowerInitialPlaceName(prefillName);

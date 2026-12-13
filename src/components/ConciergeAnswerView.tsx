@@ -5,7 +5,7 @@ import { safeUrl } from "../../lib/concierge/facts";
 import { resolveConciergeMapPlace } from "../../lib/concierge/map-identity";
 import type { PlaceInput } from "../../lib/scoring";
 import type { Language } from "../app/shared";
-import { ArrowSquareOut, CaretDown, CaretUp, CheckCircle, Globe, MagnifyingGlass, MapPin, MapTrifold, PlusCircle, Sliders, Sparkle, ThumbsDown, ThumbsUp } from "@phosphor-icons/react";
+import { ArrowSquareOut, CaretDown, CaretRight, CaretUp, CheckCircle, Globe, MagnifyingGlass, MapPin, MapTrifold, PlusCircle, Sliders, Sparkle, ThumbsDown, ThumbsUp } from "@phosphor-icons/react";
 import { PlaceFeedbackModal } from "./PlaceFeedbackModal";
 
 import { formatChatTimestamp, formatChatTimestampTooltip } from "../../lib/concierge/format";
@@ -43,6 +43,7 @@ export function ConciergeAnswerView({
   onTriggerAction,
   lang = "sv",
   onClose,
+  onShowList,
   messages,
   hidePlaceCards = false,
   floatingDark = false,
@@ -55,6 +56,7 @@ export function ConciergeAnswerView({
   onTriggerAction?: (action: 'add_place', prefillName?: string) => void;
   lang?: Language;
   onClose?: () => void;
+  onShowList?: () => void;
   messages?: import("../../lib/concierge/contracts").ChatMessage[];
   /** When true, catalog cards render in the main list instead of here (dock/summary mode). */
   hidePlaceCards?: boolean;
@@ -237,37 +239,59 @@ export function ConciergeAnswerView({
         </div>
       ) : parsed.intro ? <p className="concierge-intro">{parsed.intro}</p> : null}
 
-      {hidePlaceCards && parsed.cards.length > 0 ? (
-        <div className="concierge-list-hint-wrap">
-          <p className="concierge-list-hint">
-            {lang === "sv"
-              ? `${parsed.cards.length} ställe${parsed.cards.length === 1 ? "" : "n"} visas i listan bredvid.`
-              : `${parsed.cards.length} place${parsed.cards.length === 1 ? "" : "s"} shown in the list.`}
-          </p>
-          {response?.cards?.some((c) => typeof c.distanceKm === "number") ? (
-            <ul className="concierge-compact-distance-list">
-              {response.cards.slice(0, 5).map((card) => {
-                const distMatch = card.whyItMatches?.match(/^(\d+(?:[.,]\d+)?\s*(?:m|km)\s+(?:från|from)\s+[^.]+)/i);
-                const distText = distMatch?.[1] ?? (typeof card.distanceKm === "number"
-                  ? (card.distanceKm < 1 ? `${Math.round(card.distanceKm * 1000)} m` : `${card.distanceKm.toFixed(1)} km`)
+      {hidePlaceCards && parsed.cards.length > 0 ? (() => {
+        const compactCards = (response?.cards?.length ? response.cards : parsed.cards).slice(0, 5);
+        return (
+          <div className="concierge-list-hint-wrap">
+            <div className="concierge-list-hint-row">
+              <p className="concierge-list-hint">
+                {lang === "sv"
+                  ? `Topp ${compactCards.length} — tryck för att visa på kartan`
+                  : `Top ${compactCards.length} — tap to view on map`}
+              </p>
+              {onShowList ? (
+                <button
+                  type="button"
+                  className="concierge-show-list-btn"
+                  onClick={onShowList}
+                >
+                  {lang === "sv" ? "Visa listan" : "Show list"}
+                </button>
+              ) : null}
+            </div>
+            <ul className="concierge-compact-distance-list" data-testid="concierge-compact-top-list">
+              {compactCards.map((card, idx) => {
+                const explicitId = "id" in card && typeof card.id === "number" ? card.id : undefined;
+                const distMatch = "whyItMatches" in card
+                  ? card.whyItMatches?.match(/^(\d+(?:[.,]\d+)?\s*(?:m|km)\s+(?:från|from)\s+[^.]+)/i)
+                  : null;
+                const distKm = "distanceKm" in card && typeof card.distanceKm === "number" ? card.distanceKm : undefined;
+                const distText = distMatch?.[1] ?? (typeof distKm === "number"
+                  ? (distKm < 1 ? `${Math.round(distKm * 1000)} m` : `${distKm.toFixed(1)} km`)
                   : null);
+                const areaText = "area" in card && typeof card.area === "string" && card.area.trim() ? card.area.trim() : null;
+                const metaText = distText ?? areaText;
                 return (
-                  <li key={card.id}>
+                  <li key={explicitId ?? `${card.name}-${idx}`}>
                     <button
                       type="button"
                       className="concierge-compact-distance-btn"
-                      onClick={() => handleSelect(card.name, card.id)}
+                      onClick={() => handleSelect(card.name, explicitId)}
                     >
-                      <span className="concierge-compact-distance-name">{card.name}</span>
-                      {distText ? <span className="concierge-compact-distance-meta"> — {distText}</span> : null}
+                      <span className="concierge-compact-distance-rank">{String(idx + 1).padStart(2, "0")}</span>
+                      <span className="concierge-compact-distance-content">
+                        <span className="concierge-compact-distance-name">{card.name}</span>
+                        {metaText ? <span className="concierge-compact-distance-meta"> — {metaText}</span> : null}
+                      </span>
+                      <CaretRight size={14} weight="bold" className="concierge-compact-distance-chevron" aria-hidden="true" />
                     </button>
                   </li>
                 );
               })}
             </ul>
-          ) : null}
-        </div>
-      ) : null}
+          </div>
+        );
+      })() : null}
 
       {parsed.cards.length === 0 && response?.webSearch ? (
         <div className="concierge-inline-web-enrichment">
