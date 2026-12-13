@@ -113,6 +113,7 @@ test("extractWebsiteImageFromHtml rejects IE deprecation and theme UI asset imag
 <img src="/content/uploads/2023/01/vt-logo-svart-800x291.jpg">
 `;
   const result = extractWebsiteImageFromHtml(html, "https://www.restaurangvt.se/");
-  assert.equal(result.imageUrl, null);
   assert.equal(result.skippedAsLogoBanner, true);
+  assert.equal(result.skipReason, "logo_banner");
+  assert.equal(result.skippedLogoUrls.length, 3);
 });

@@ -281,10 +281,10 @@ test("RAG retrieveAndSynthesize lists ALL places in region when user writes Gaml
   assert.equal(resultKransen.cards.length, 49, "Should return all 49 places in Kransen");
   assert.ok(resultKransen.intro.includes("alla 49 ställen i Kransen"));
 
-  // Norra Djurgården (63 places in KTH, Albano, Frescati, Bergianska, Stora Skuggan, Norra Djurgårdsstaden)
+  // Norra Djurgården (62 places in KTH, Albano, Frescati, Bergianska, Stora Skuggan, Norra Djurgårdsstaden; Taste by Nordrest corporate canteen excluded)
   const resultNorraDjurgarden = retrieveAndSynthesize("Norra Djurgården", livePlaces, { language: "sv" });
-  assert.equal(resultNorraDjurgarden.cards.length, 63, "Should return all 63 places in Norra Djurgården");
-  assert.ok(resultNorraDjurgarden.intro.includes("alla 63 ställen i Norra Djurgården"));
+  assert.equal(resultNorraDjurgarden.cards.length, 62, "Should return all 62 places in Norra Djurgården");
+  assert.ok(resultNorraDjurgarden.intro.includes("alla 62 ställen i Norra Djurgården"));
 
   // Vasastan (406 unique branches including Birkastan, curated Bord, Soyokaze, Thatsup, Visit Stockholm Open API, Bishops Arms, and Molly Malone's Odenplan; true same-street duplicates like Ritorno Odengatan 80-82 are deduplicated)
   const resultVasastan = retrieveAndSynthesize("Vasastan", livePlaces, { language: "sv" });
