@@ -4326,6 +4326,7 @@ function AppContent({
               focusRequest={mapFocusRequest}
               userLocation={userLocation}
               selectedTransitStation={selectedTransitStation}
+              isVisible={mobileTab !== "discover" && !isPlaceDetailOpen}
               onSelect={handleSelectPlace}
               onOpenPlaceDetails={handleOpenPlaceDetails}
               onSelectTransitStation={handleSelectTransitStation}

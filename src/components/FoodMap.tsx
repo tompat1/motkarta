@@ -53,6 +53,7 @@ export function FoodMap({
   focusRequest,
   userLocation,
   selectedTransitStation,
+  isVisible = true,
   onSelect,
   onSelectTransitStation,
   onUserLocated,
@@ -64,6 +65,7 @@ export function FoodMap({
   focusRequest?: { id: number; timestamp: number } | null;
   userLocation?: { latitude: number; longitude: number } | null;
   selectedTransitStation?: SelectedTransitStation | null;
+  isVisible?: boolean;
   onSelect: (id: number) => void;
   onOpenPlaceDetails?: (id: number) => void;
   onSelectTransitStation?: (station: SelectedTransitStation) => void;
@@ -402,9 +404,20 @@ export function FoodMap({
         subdomains: "abcd",
         maxZoom: 20,
       });
-      tileLayer.on("tileerror", () => {
-        tileLayer.setUrl("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png");
-      });
+      let tileErrorCount = 0;
+      let hasFallenBack = false;
+      const handleTileError = () => {
+        if (hasFallenBack) return;
+        tileErrorCount += 1;
+        // Avoid wiping all tiles on a single transient cellular/aborted tile error;
+        // switch once to the OSM fallback only after repeated failures.
+        if (tileErrorCount >= 3) {
+          hasFallenBack = true;
+          tileLayer.off("tileerror", handleTileError);
+          tileLayer.setUrl("https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png");
+        }
+      };
+      tileLayer.on("tileerror", handleTileError);
       tileLayer.addTo(map);
       baseLayerRef.current = tileLayer;
     }
@@ -576,6 +589,24 @@ export function FoodMap({
     }
   };
 
+  const refreshMapLayout = useCallback((redrawTiles = false) => {
+    const map = mapRef.current;
+    const container = containerRef.current;
+    if (!map || !container || container.clientWidth === 0 || container.clientHeight === 0) {
+      return;
+    }
+    try {
+      map.invalidateSize({ pan: false, animate: false });
+      if (redrawTiles) {
+        baseLayerRef.current?.redraw();
+        overlayLayersRef.current.forEach((layer) => layer.redraw());
+      }
+    } catch {
+      // ignore layout transition race
+    }
+    syncViewportMarkers();
+  }, [syncViewportMarkers]);
+
   useEffect(() => {
     if (!mapReady) {
       return;
@@ -597,20 +628,69 @@ export function FoodMap({
     let resizeObserver: ResizeObserver | null = null;
     if (typeof ResizeObserver !== "undefined" && containerRef.current) {
       resizeObserver = new ResizeObserver(() => {
-        try {
-          map.invalidateSize({ pan: false, animate: false });
-        } catch {}
-        syncViewportMarkers();
+        refreshMapLayout(false);
       });
       resizeObserver.observe(containerRef.current);
     }
 
+    let resumeTimer: number | null = null;
+    const scheduleResumeRedraw = () => {
+      if (resumeTimer !== null) {
+        window.clearTimeout(resumeTimer);
+      }
+      window.requestAnimationFrame(() => {
+        refreshMapLayout(true);
+      });
+      resumeTimer = window.setTimeout(() => {
+        resumeTimer = null;
+        refreshMapLayout(true);
+      }, 180);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        scheduleResumeRedraw();
+      }
+    };
+    const handlePageShow = () => {
+      scheduleResumeRedraw();
+    };
+    const handleOrientationChange = () => {
+      scheduleResumeRedraw();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pageshow", handlePageShow);
+    window.addEventListener("orientationchange", handleOrientationChange);
+
     return () => {
+      if (resumeTimer !== null) {
+        window.clearTimeout(resumeTimer);
+      }
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("pageshow", handlePageShow);
+      window.removeEventListener("orientationchange", handleOrientationChange);
       resizeObserver?.disconnect();
       map.off("moveend", onViewportChange);
       map.off("zoomend", onViewportChange);
     };
-  }, [mapReady, syncViewportMarkers]);
+  }, [mapReady, refreshMapLayout, syncViewportMarkers]);
+
+  useEffect(() => {
+    if (!mapReady || !isVisible) {
+      return;
+    }
+    const rafId = window.requestAnimationFrame(() => {
+      refreshMapLayout(true);
+    });
+    const timerId = window.setTimeout(() => {
+      refreshMapLayout(true);
+    }, 180);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+    };
+  }, [isVisible, mapReady, refreshMapLayout]);
 
   useEffect(() => {
     if (!mapReady) {
@@ -716,20 +796,31 @@ export function FoodMap({
         return;
       }
 
+      let cancelled = false;
+      let focusRafId: number | null = null;
+      let focusTimerId: number | null = null;
+      let focusAttempts = 0;
+
+      const scheduleFocusRetry = () => {
+        if (cancelled || focusAttempts >= 25) return;
+        focusAttempts += 1;
+        focusRafId = window.requestAnimationFrame(() => {
+          if (cancelled) return;
+          focusTimerId = window.setTimeout(runFocusSequence, 50);
+        });
+      };
+
       const runFocusSequence = () => {
+        if (cancelled) return;
         const currentMap = mapRef.current;
         const container = containerRef.current;
         if (!currentMap || !container || !(currentMap as any)._loaded) {
-          window.requestAnimationFrame(() => {
-            window.setTimeout(runFocusSequence, 50);
-          });
+          scheduleFocusRetry();
           return;
         }
 
         if (container.clientHeight === 0 || container.clientWidth === 0) {
-          window.requestAnimationFrame(() => {
-            window.setTimeout(runFocusSequence, 50);
-          });
+          scheduleFocusRetry();
           return;
         }
 
@@ -747,9 +838,7 @@ export function FoodMap({
           activeMarker = markersRef.current.get(activePlace.id);
         }
         if (!activeMarker) {
-          window.requestAnimationFrame(() => {
-            window.setTimeout(runFocusSequence, 50);
-          });
+          scheduleFocusRetry();
           return;
         }
 
@@ -779,6 +868,7 @@ export function FoodMap({
 
         // If at max zoom multiple places share exact coordinates, spiderfy cluster if needed
         currentMap.once("moveend", () => {
+          if (cancelled) return;
           if (typeof (clusterGroupRef.current as any)?.zoomToShowLayer === "function") {
             try {
               (clusterGroupRef.current as any).zoomToShowLayer(activeMarker);
@@ -788,6 +878,12 @@ export function FoodMap({
       };
 
       runFocusSequence();
+
+      return () => {
+        cancelled = true;
+        if (focusRafId !== null) window.cancelAnimationFrame(focusRafId);
+        if (focusTimerId !== null) window.clearTimeout(focusTimerId);
+      };
     }
   }, [activePlace, focusRequest, places, syncViewportMarkers, lang]);
 
