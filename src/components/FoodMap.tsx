@@ -17,6 +17,7 @@ import { ArrowsIn, ArrowsOut, Check, Crosshair, FrameCorners, Minus, Plus, Stack
 import { SPECIALTY_COFFEE_SVG_CONTENT } from "./SpecialtyCoffeeIcon";
 import { BAR_MARTINI_SVG_CONTENT, PUB_BEER_STEIN_SVG_CONTENT, getPlaceDrinkCategory } from "./BarAndPubIcons";
 import { formatTransitModesLabel, primaryTransitModeStyle, type SelectedTransitStation } from "../app/transit-format";
+import { buildSlTransitLineGeometries } from "../app/sl-transit-lines";
 import slTransitData from "../../data/stockholm-transit-stations.json";
 
 export type MapLayerMode = "default" | "satellite" | "hybrid";
@@ -445,6 +446,33 @@ export function FoodMap({
     if (!showSlStations) return;
 
     const group = L.layerGroup();
+
+    // Render official SL rail track lines in the overlay pane (underneath clickable station & place markers)
+    const lineGeometries = buildSlTransitLineGeometries(slTransitData.stations);
+    for (const line of lineGeometries) {
+      const strokeWeight = line.mode === "lokalbana" ? 2.75 : 3.75;
+      const casing = L.polyline(line.coordinates, {
+        color: "#ffffff",
+        weight: strokeWeight + 2.5,
+        opacity: 0.8,
+        lineCap: "round",
+        lineJoin: "round",
+        interactive: false,
+        className: `sl-track-line-casing sl-track-mode-${line.mode}`,
+      });
+      const track = L.polyline(line.coordinates, {
+        color: line.color,
+        weight: strokeWeight,
+        opacity: 0.88,
+        lineCap: "round",
+        lineJoin: "round",
+        interactive: false,
+        className: `sl-track-line sl-track-mode-${line.mode}`,
+      });
+      group.addLayer(casing);
+      group.addLayer(track);
+    }
+
     for (const station of slTransitData.stations) {
       if (typeof station.latitude !== "number" || typeof station.longitude !== "number") continue;
       const isSelected = selectedTransitStation?.id === station.id;
@@ -1011,7 +1039,7 @@ export function FoodMap({
               onClick={handleToggleSlStations}
               style={{ borderTop: "1px solid var(--color-mist, #e2e8f0)", marginTop: "4px", paddingTop: "10px" }}
             >
-              <span>{lang === "sv" ? "SL-stationer (T / Pendeltåg / Lokalbana)" : "SL stations (Subway / Commuter / Rail)"}</span>
+              <span>{lang === "sv" ? "SL-linjer & stationer (T / Pendeltåg / Lokalbana)" : "SL lines & stations (Subway / Commuter / Rail)"}</span>
               {showSlStations ? <Check size={16} weight="bold" aria-hidden="true" /> : null}
             </button>
             <button

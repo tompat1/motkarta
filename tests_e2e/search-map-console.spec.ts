@@ -148,6 +148,10 @@ test.describe("Search input & Map clustering console error prevention", () => {
     await page.goto("/", { waitUntil: "networkidle" });
     await expect(page.locator(".leaflet-map")).toBeVisible({ timeout: 10000 });
 
+    // SL rail track polylines render underneath the station markers when the SL layer is on
+    await expect(page.locator("path.sl-track-line").first()).toBeVisible({ timeout: 10000 });
+    expect(await page.locator("path.sl-track-line").count()).toBeGreaterThanOrEqual(15);
+
     const odenplanMarker = page.locator('.sl-station-marker [data-sl-station-name="Odenplan"]').first();
     await expect(odenplanMarker).toBeVisible({ timeout: 10000 });
     await odenplanMarker.click({ force: true });
