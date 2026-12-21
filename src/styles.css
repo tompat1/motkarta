@@ -16376,6 +16376,13 @@ footer {
   max-width: 28ch;
 }
 
+.mobile-results-count-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-results-count-loading svg,
 .mobile-results-count-meta svg {
   color: var(--color-water);
   flex: 0 0 auto;

@@ -4332,9 +4332,14 @@ function AppContent({
             >
               <span className="mobile-bottom-sheet-handle" aria-hidden="true" />
               <div className="mobile-bottom-sheet-peek-row">
-                <h2 className="mobile-results-count">
+                <h2 className="mobile-results-count" aria-live="polite">
                   {isInitialPlacesLoading ? (
-                    <span>{placesLoadingCopy.title}</span>
+                    // Spinner sits on the count line, not in a row of its own: the bar must keep
+                    // its height when places arrive, or a tap in flight lands on the map instead.
+                    <span className="mobile-results-count-loading">
+                      <CircleNotch size={16} className="animate-spin" aria-hidden="true" />
+                      <span>{placesLoadingCopy.title}</span>
+                    </span>
                   ) : mobileViewMode === "list" ? (
                     <>
                       <span>{formatPlaceCount(listScope === "all" ? matchingCount : listDisplayCount)}</span>{" "}
@@ -4361,12 +4366,7 @@ function AppContent({
               </div>
             </button>
 
-            {isInitialPlacesLoading ? (
-              <p className="mobile-results-count-meta" aria-live="polite">
-                <CircleNotch size={14} className="animate-spin" aria-hidden="true" />
-                <span>{placesLoadingCopy.body}</span>
-              </p>
-            ) : matchingCount === 0 && dataSource === "unavailable" ? (
+            {isInitialPlacesLoading ? null : matchingCount === 0 && dataSource === "unavailable" ? (
               <p className="mobile-results-count-meta">
                 <button
                   type="button"
