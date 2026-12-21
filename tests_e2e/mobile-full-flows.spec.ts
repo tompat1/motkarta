@@ -167,10 +167,12 @@ test.describe("Mobile Full User Flows", () => {
     await viewToggleBtn.click();
     await expect(bottomSheet).toHaveClass(/is-expanded/);
 
-    // 2. Tapping Map button collapses list, hides all and shows map
+    // 2. Tapping Map button collapses list to the count bar and shows map
     await mapTab.click();
     await expect(bottomSheet).not.toHaveClass(/is-expanded/);
-    await expect(bottomSheet).toHaveClass(/is-hidden/);
+    await expect(bottomSheet).not.toHaveClass(/is-hidden/);
+    await expect(page.locator(".mobile-results-count")).toContainText(/ställen|places/);
+    await expect(page.locator(".mobile-results-count")).not.toContainText(/Visa lista|Show list/);
     // The floating "Visa lista" pill is gone: the Map tab itself now offers the list.
     await expect(page.locator(".mobile-restore-sheet-pill")).toHaveCount(0);
     await expect(mapTab).toHaveAttribute("data-shows", "list");
@@ -186,7 +188,7 @@ test.describe("Mobile Full User Flows", () => {
 
     // ...and once more returns to the map
     await mapTab.click();
-    await expect(bottomSheet).toHaveClass(/is-hidden/);
+    await expect(bottomSheet).not.toHaveClass(/is-expanded/);
     await expect(mapTab).toHaveAttribute("data-shows", "list");
 
     // 5. When place slide-up is active on map, Map button closes it immediately

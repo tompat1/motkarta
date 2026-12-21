@@ -953,8 +953,9 @@ function AppContent({
         setMapCardFeedbackType(null);
         setIsSyncModalOpen(false);
         setConciergeAnswerCollapsed(true);
-
-        setIsMobileBottomSheetHidden(true);
+        // Keep the collapsed count bar visible: it is the only list entry on Pärlor/Sparade
+        // and the result count matters most on the map.
+        setIsMobileBottomSheetHidden(false);
 
         if (kind === "Saved") {
           selectKindFilter("All places");
@@ -4042,7 +4043,7 @@ function AppContent({
                         <button
                           key={item}
                           type="button"
-                          className={`quick-filter-pill ${item === "Fresh" ? "is-editorial-cat" : ""} ${isActive ? "is-active" : ""}`}
+                          className={`quick-filter-pill is-editorial-cat ${isActive ? "is-active" : ""}`}
                           aria-pressed={isActive}
                           onClick={() => {
                             if (item === "All places") {
@@ -4342,16 +4343,14 @@ function AppContent({
                   ) : (
                     <>
                       <span>{formatPlaceCount(hasSearchQuery || conciergePlaces.length > 0 || conciergeResponse || listScope === "all" ? matchingCount : mapDisplayCount)}</span>{" "}
-                      <span>{lang === "sv" ? "ställen (Visa lista)" : "places (Show list)"}</span>
+                      <span>{lang === "sv" ? "ställen" : "places"}</span>
                     </>
                   )}
                 </h2>
-                <span className="mobile-bottom-sheet-toggle-badge">
+                <span className={`mobile-bottom-sheet-toggle-badge ${mobileViewMode === "map" ? "is-icon-only" : ""}`}>
                   {mobileViewMode === "map" ? (
-                    <>
-                      <CaretUp size={14} weight="bold" />
-                      <span>{lang === "sv" ? "Visa lista" : "Show list"}</span>
-                    </>
+                    // The Map tab says "Lista"; the bar only hints that it opens upward.
+                    <CaretUp size={16} weight="bold" aria-hidden="true" />
                   ) : (
                     <>
                       <MapTrifold size={14} weight="bold" />

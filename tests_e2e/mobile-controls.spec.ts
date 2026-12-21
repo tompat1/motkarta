@@ -17,7 +17,7 @@ test.describe("Mobile Rank Controls & Counter", () => {
     const headerBar = page.locator(".mobile-results-header-bar");
     await expect(headerBar).toBeVisible();
 
-    // 2. Verify counter is present in collapsed peek bar ("X ställen (Visa lista)")
+    // 2. Verify counter is present in collapsed peek bar ("X ställen")
     const counterTitle = page.locator(".mobile-results-count");
     await expect(counterTitle).toContainText(/ställen|places|i listan/i);
 

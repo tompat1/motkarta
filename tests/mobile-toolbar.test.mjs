@@ -19,6 +19,11 @@ test("map tab doubles as the map/list switch and the floating show-list pill is 
   assert.doesNotMatch(styles, /mobile-restore-sheet-pill/);
 });
 
+test("collapsed bar keeps the count but not a second list button", () => {
+  assert.doesNotMatch(app, /ställen \(Visa lista\)/);
+  assert.doesNotMatch(app, /setIsMobileBottomSheetHidden\(true\)/, "map tab no longer hides the count bar");
+});
+
 test("toolbar icons share one monoline weight and on-palette states", () => {
   assert.doesNotMatch(toolbar, /weight=\{activeTab/, "no fill swap on the active tab");
   assert.doesNotMatch(toolbar, /\bDiamond\b/);

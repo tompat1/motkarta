@@ -21224,6 +21224,12 @@ body.is-drawer-open .site-utilities > * {
     flex-shrink: 0;
   }
 
+  .mobile-bottom-sheet-toggle-badge.is-icon-only {
+    padding: 4px;
+    background: transparent;
+    color: var(--color-ink, #111111);
+  }
+
   .mobile-bottom-sheet-body {
     flex: 1 1 auto;
     min-height: 0;
