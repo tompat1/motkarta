@@ -54,44 +54,74 @@ export type FreshRankEntry = {
   source?: string;
 };
 
-/** Specialist guides and critics: one recent mention is enough to qualify. */
-const PREMIUM_SOURCE_PATTERNS = [
-  "michelin",
-  "white guide",
-  "husa",
-  "burgerdudes",
-  "dagens nyheter",
-  "dn krog",
-  "svenska dagbladet",
-  "svd ",
-  "sveriges bästa",
-  "stora restaurangpriset",
-  "allt om mat",
-  "vagabond",
-  "spotted by locals",
-  "specialty coffee sweden",
+/**
+ * Curated sources by name pattern, with the display label used on cards. Labels
+ * match the source chips (src/app/verified-sources.ts shortLabel).
+ * Specialist guides and critics qualify a place on one recent mention; broad
+ * listings support consensus but never qualify a place alone.
+ */
+const CURATED_SOURCES: Array<{ tier: "premium" | "broad"; patterns: string[]; label: string }> = [
+  { tier: "premium", patterns: ["michelin"], label: "Michelin" },
+  { tier: "premium", patterns: ["white guide"], label: "White Guide" },
+  { tier: "premium", patterns: ["husa"], label: "Husa Guide" },
+  { tier: "premium", patterns: ["burgerdudes"], label: "Burgerdudes" },
+  { tier: "premium", patterns: ["dagens nyheter", "dn krog"], label: "DN" },
+  { tier: "premium", patterns: ["svenska dagbladet", "svd "], label: "SvD" },
+  { tier: "premium", patterns: ["sveriges bästa"], label: "Sveriges Bästa" },
+  { tier: "premium", patterns: ["stora restaurangpriset"], label: "Restaurangpriset" },
+  { tier: "premium", patterns: ["allt om mat"], label: "Allt om Mat" },
+  { tier: "premium", patterns: ["vagabond"], label: "Vagabond" },
+  { tier: "premium", patterns: ["spotted by locals"], label: "Spotted by Locals" },
+  { tier: "premium", patterns: ["specialty coffee sweden"], label: "Specialkaffe" },
+  { tier: "broad", patterns: ["visit stockholm", "visitstockholm"], label: "Visit Stockholm" },
+  { tier: "broad", patterns: ["thatsup"], label: "Thatsup" },
+  { tier: "broad", patterns: ["tasstipset"], label: "Tasstipset" },
+  { tier: "broad", patterns: ["stockholm city break"], label: "City Break" },
+  { tier: "broad", patterns: ["editorial guide", "guidetostockholm"], label: "Guide to Stockholm" },
 ];
 
-/** Broad listings: they support consensus but never qualify a place alone. */
-const BROAD_SOURCE_PATTERNS = [
-  "visit stockholm",
-  "visitstockholm",
-  "thatsup",
-  "tasstipset",
-  "stockholm city break",
-  "editorial guide",
-  "guidetostockholm",
-];
+function matchCuratedSource(source: string | undefined) {
+  const name = ` ${(source ?? "").toLowerCase()} `;
+  return CURATED_SOURCES.find((entry) => entry.patterns.some((pattern) => name.includes(pattern))) ?? null;
+}
 
 export function freshPickKey(place: { id: number; idNamespace?: string }): string {
   return `${place.idNamespace || "public"}:${place.id}`;
 }
 
 export function curatedSourceTier(source: string | undefined): "premium" | "broad" | null {
-  const name = ` ${(source ?? "").toLowerCase()} `;
-  if (PREMIUM_SOURCE_PATTERNS.some((pattern) => name.includes(pattern))) return "premium";
-  if (BROAD_SOURCE_PATTERNS.some((pattern) => name.includes(pattern))) return "broad";
-  return null;
+  return matchCuratedSource(source)?.tier ?? null;
+}
+
+/** Card label for a curated source name, e.g. "Guide Michelin" -> "Michelin". */
+export function curatedSourceLabel(source: string | undefined): string | null {
+  return matchCuratedSource(source)?.label ?? null;
+}
+
+/**
+ * "Why this place appears" line for a Fresh picks card (DESIGN.md 3.3/17.3):
+ * admin pins carry the Motkarta editorial label; curated places name the
+ * source and when we last checked it. The date is our capture time, not the
+ * guide's publish date, so it is worded as "checked", never "new".
+ */
+export function freshReasonLabel(entry: FreshRankEntry | undefined, lang: "sv" | "en"): string | null {
+  if (!entry) return null;
+  const date =
+    entry.freshAt === null
+      ? null
+      : new Intl.DateTimeFormat(lang === "sv" ? "sv-SE" : "en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "Europe/Stockholm",
+        }).format(new Date(entry.freshAt));
+  if (entry.reason === "admin") {
+    const label = lang === "sv" ? "Motkarta-redaktionen" : "Motkarta editors";
+    return date ? `${label} · ${lang === "sv" ? "tipsat" : "picked"} ${date}` : label;
+  }
+  const source = curatedSourceLabel(entry.source) ?? entry.source;
+  if (!source) return null;
+  return date ? `${source} · ${lang === "sv" ? "kontrollerad" : "checked"} ${date}` : source;
 }
 
 function parseTime(value: unknown): number | null {

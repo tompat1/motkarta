@@ -113,9 +113,11 @@ timestamp, and visitors read it as "newly opened". It was replaced by the
 **Fresh picks** filter (`kind = "Fresh"`, sv "Färska tips"), owned by
 `lib/fresh-picks.ts` (`rankFreshPicks`). List membership and order:
 
-1. **Admin fast-tracks** first, newest pin first. Admins pin with one tap
-   (⚡ Fast-track on the desktop map card and the place sheet) or through the
-   search widget shown above the list while the filter is active. Pins are
+1. **Admin fast-tracks** first, newest pin first. Admins pin from the
+   admin-only "Färskt tips" item in the + contribute menu (and the matching
+   desktop contribute chips), which opens a picker preset to the place being
+   viewed plus the current pins, or with the quiet toggle at the end of the
+   place sheet's identity block. Visitors never see these controls. Pins are
    stored in D1 `cms_content` under key `fresh_picks` through `/api/cms`
    (public GET, admin-only POST, sanitized by `sanitizeFreshPicks`) and
    expire after `FRESH_PICK_TTL_DAYS` (45). At most 60 pins are kept.
@@ -139,6 +141,17 @@ exists). Ties keep the editorial rank. Other lists have no editorial date, so
 the option is hidden there (`sortModesForKind`), and leaving Fresh picks resets
 the sort to Motkarta score. The default sort for Fresh picks stays the
 editorial order above.
+
+Every Fresh picks card shows a "why this place appears" line
+(`freshReasonLabel`) in place of its source badges. Curated places read
+"Michelin · kontrollerad 20 nov. 2026", and admin pins carry the editorial
+label "Motkarta-redaktionen · tipsat 3 dec. 2026" (DESIGN.md 3.3). Source
+labels match the source chips (`curatedSourceLabel`). **Known limitation:**
+`capturedAt` is when we fetched the source, not when the guide published or
+awarded the place. That is why the copy says "checked" (kontrollerad), never
+"new". A hand-check on 2026-12-21 found the whole top 10 from one crawl batch
+(18–20 Nov 2026) of long-established venues. Storing guide publish or award
+dates is the open follow-up that would make the list genuinely "new".
 
 Fresh picks only decide membership and order for one filter. They do not change
 scorer versions, Motkarta scores, hidden-gem gates or stored venue data.

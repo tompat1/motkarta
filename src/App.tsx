@@ -46,7 +46,7 @@ import { LazyPlaceMediaDrawer } from "./components/LazyPlaceMediaDrawer";
 import { VerificationBar } from "./components/VerificationBar";
 import { CmsProvider, useCms, CmsEditFlag, CmsImageEditFlag, CmsFooterControls } from "./app/cms";
 import { matchesEstablishmentFilter, matchesSearchQuery, findDuplicatePlace } from "./app/place-filtering";
-import { compareFreshNewest, freshPickKey, rankFreshPicks } from "../lib/fresh-picks";
+import { compareFreshNewest, freshPickKey, freshReasonLabel, rankFreshPicks } from "../lib/fresh-picks";
 import { sanitizeAndAugmentPlaces } from "./app/place-sanitization";
 import { requestPosition, locationFailureMessage } from "./app/geolocation";
 import {
@@ -165,7 +165,7 @@ import {
 } from "./components/MobileFilterBottomSheet";
 import { MobileRankControlSheet, type RankSheetType } from "./components/MobileRankControlSheet";
 import { PlaceDetailSheet } from "./components/PlaceDetailSheet";
-import { FreshPickToggle, FreshPicksPanel } from "./components/FreshPicks";
+import { FreshPicksPanel } from "./components/FreshPicks";
 import { PlaceFeedbackModal } from "./components/PlaceFeedbackModal";
 import { getStoredLikedPlaceIds } from "../lib/place-feedback";
 import { UserPhotoUploadModal } from "./components/UserPhotoUploadModal";
@@ -391,7 +391,7 @@ function AppContent({
 
   const [superpowerMode, setSuperpowerMode] = useState<SuperpowerMode | null>(null);
   const [superpowerInitialPlaceName, setSuperpowerInitialPlaceName] = useState<string | undefined>(undefined);
-  const { t, images: cmsImages, freshPicks } = useCms();
+  const { t, images: cmsImages, freshPicks, isCmsAdmin } = useCms();
   const isAdminRoute = isAdminRoutePath();
 
   const [userRatings, setUserRatings] = useState<Record<number, number>>(() => {
@@ -1462,6 +1462,14 @@ function AppContent({
   const freshRanking = useMemo(
     () => rankFreshPicks(scoredPlaces, freshPicks, Date.now()),
     [scoredPlaces, freshPicks],
+  );
+
+  const freshReasonFor = useMemo(
+    () =>
+      kind === "Fresh"
+        ? (place: ScoredPlace) => freshReasonLabel(freshRanking.get(freshPickKey(place)), lang)
+        : undefined,
+    [freshRanking, kind, lang],
   );
 
   const ranked = useMemo(() => {
@@ -3235,6 +3243,11 @@ function AppContent({
             <button type="button" className="superpower-chip-btn" onClick={() => setSuperpowerMode("rate_place")}>
               <Star size={13} weight="bold" /> {lang === "sv" ? "Betygsätt" : "Rate"}
             </button>
+            {isCmsAdmin ? (
+              <button type="button" className="superpower-chip-btn is-admin" onClick={() => setSuperpowerMode("fresh_pick")}>
+                <Lightning size={13} weight="bold" /> {lang === "sv" ? "Färskt tips" : "Fresh pick"}
+              </button>
+            ) : null}
           </div>
         </>
       ) : null}
@@ -4451,9 +4464,10 @@ function AppContent({
                 </div>
               ) : (
                 <>
-                {kind === "Fresh" ? <FreshPicksPanel places={scoredPlaces} ranking={freshRanking} lang={lang} /> : null}
+                {kind === "Fresh" ? <FreshPicksPanel lang={lang} /> : null}
                 <MobilePlaceCardList
                   places={listPlaces}
+                  reasonFor={freshReasonFor}
                   activePlace={active}
                   savedPlaceIds={savedPlaceIds}
                   likedPlaceIds={likedPlaceIds}
@@ -4812,7 +4826,6 @@ function AppContent({
                   })}
                 </div>
                 <div className="map-card-action-row">
-                  <FreshPickToggle place={active} lang={lang} />
                   <button
                     type="button"
                     className="map-card-add-photo-btn"
@@ -5143,9 +5156,10 @@ function AppContent({
             </div>
           ) : (
             <>
-            {kind === "Fresh" ? <FreshPicksPanel places={scoredPlaces} ranking={freshRanking} lang={lang} /> : null}
+            {kind === "Fresh" ? <FreshPicksPanel lang={lang} /> : null}
             <PlaceResultList
               places={listPlaces}
+              reasonFor={freshReasonFor}
               activePlace={active}
               savedPlaceIds={savedPlaceIds}
               userLocation={userLocation}
@@ -5208,6 +5222,11 @@ function AppContent({
             <button type="button" className="superpower-chip-btn" onClick={() => setSuperpowerMode("rate_place")}>
               <Star size={14} weight="bold" /> {lang === "sv" ? "⭐ Betygsätt ställe" : "⭐ Rate place"}
             </button>
+            {isCmsAdmin ? (
+              <button type="button" className="superpower-chip-btn is-admin" onClick={() => setSuperpowerMode("fresh_pick")}>
+                <Lightning size={14} weight="bold" /> {lang === "sv" ? "Snabbspåra till Färska tips" : "Fast-track to Fresh picks"}
+              </button>
+            ) : null}
           </div>
         </div>
         <div className="concierge-showcase-box">
@@ -5750,6 +5769,19 @@ function AppContent({
                 <Star size={15} weight="bold" />
                 <span>{lang === "sv" ? "Betygsätt" : "Rate"}</span>
               </button>
+              {isCmsAdmin ? (
+                <button
+                  type="button"
+                  className="superpower-chip-btn is-admin"
+                  onClick={() => {
+                    setIsContributeFabOpen(false);
+                    setSuperpowerMode("fresh_pick");
+                  }}
+                >
+                  <Lightning size={15} weight="bold" />
+                  <span>{lang === "sv" ? "Färskt tips" : "Fresh pick"}</span>
+                </button>
+              ) : null}
             </div>
           ) : null}
           <button

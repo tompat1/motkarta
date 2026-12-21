@@ -39,6 +39,8 @@ interface MobilePlaceCardListProps {
   onSelectPlace: (place: ScoredPlace) => void;
   onToggleSave: (id: number) => void;
   onResetFilters?: () => void;
+  /** "Why this place appears" line; replaces the source badges when present. */
+  reasonFor?: (place: ScoredPlace) => string | null;
 }
 
 export function MobilePlaceCardList({
@@ -52,6 +54,7 @@ export function MobilePlaceCardList({
   onSelectPlace,
   onToggleSave,
   onResetFilters,
+  reasonFor,
 }: MobilePlaceCardListProps) {
   const [photoMap, setPhotoMap] = useState<Record<number, string | null>>({});
   const listRef = useRef<HTMLDivElement>(null);
@@ -240,6 +243,8 @@ export function MobilePlaceCardList({
               {/* Card Meta & Title */}
               <div className="mobile-photo-card-content">
                 {(() => {
+                  const reason = reasonFor?.(place);
+                  if (reason) return <p className="mobile-photo-card-fresh-reason">{reason}</p>;
                   const verifiedSources = getPlaceVerifiedSources(place);
                   if (verifiedSources.length === 0) return null;
                   return (

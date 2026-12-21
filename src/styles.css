@@ -24264,6 +24264,8 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
 }
 
 /* ── Fresh picks (new & notable list + admin fast-track) ───────────── */
+/* Admin-only controls stay quiet: Ink on White, Signal only on the icon and
+   for the picked state's icon. Square geometry and solid rules per DESIGN.md. */
 .fresh-pick-toggle {
   align-self: flex-start;
   display: inline-flex;
@@ -24271,28 +24273,46 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
   gap: 6px;
   min-height: 34px;
   padding: 7px 11px;
-  border: 1px dashed var(--color-signal);
-  border-radius: 6px;
+  border: 1px solid var(--color-mist);
+  border-radius: 0;
   background: var(--color-white);
-  color: var(--color-signal);
+  color: var(--color-ink);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
   transition: background var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
 }
+.fresh-pick-toggle svg {
+  color: var(--color-signal);
+}
 .fresh-pick-toggle:hover,
 .fresh-pick-toggle:focus-visible {
-  background: var(--color-paper);
+  border-color: var(--color-ink);
 }
 .fresh-pick-toggle.is-picked {
-  border-style: solid;
-  border-color: var(--color-signal);
-  background: var(--color-signal);
+  border-color: var(--color-ink);
+  background: var(--color-ink);
   color: var(--color-white);
 }
 .place-detail-fresh-pick {
-  margin-top: 8px;
+  margin-top: 12px;
+}
+
+.superpower-chip-btn.is-admin svg {
+  color: var(--color-signal);
+}
+.superpower-chip-btn.is-admin:hover svg {
+  color: inherit;
+}
+
+.fresh-pick-modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.fresh-pick-modal-title svg {
+  color: var(--color-signal);
 }
 
 .fresh-picks-panel {
@@ -24316,120 +24336,96 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
   margin-top: 2px;
   color: var(--color-signal);
 }
-.fresh-picks-admin {
+
+.fresh-pick-manager-pins {
   display: grid;
   gap: 8px;
-  padding: 10px 12px 12px;
-  border-top: 1px dashed var(--color-signal);
-  background: var(--color-paper);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-mist);
+  font-family: var(--font-mono);
+  font-size: 11px;
 }
-.fresh-picks-admin-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 12px;
-}
-.fresh-picks-admin-head strong {
-  color: var(--color-signal);
+.fresh-pick-manager-pins h4 {
+  margin: 0;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  color: var(--color-ink);
 }
-.fresh-picks-admin-head span,
-.fresh-picks-empty {
+.fresh-pick-manager-pins h4 span {
   color: var(--color-stone);
+  font-variant-numeric: tabular-nums;
+}
+.fresh-picks-empty {
   margin: 0;
-}
-.fresh-picks-search {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 10px;
-  border: 1px solid var(--color-mist);
-  border-radius: 6px;
-  background: var(--color-white);
-}
-.fresh-picks-search input {
-  flex: 1;
-  min-width: 0;
-  min-height: 34px;
-  border: 0;
-  outline: none;
-  background: transparent;
-  font: inherit;
-  color: inherit;
-}
-.fresh-picks-search:focus-within {
-  border-color: var(--color-ink);
-}
-.fresh-picks-suggestions,
-.fresh-picks-pins {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.fresh-picks-suggestions {
-  border: 1px solid var(--color-mist);
-  border-radius: 6px;
-  background: var(--color-white);
-  overflow: hidden;
-}
-.fresh-picks-suggestions button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 34px;
-  padding: 6px 10px;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.fresh-picks-suggestions li + li button {
-  border-top: 1px solid var(--color-mist);
-}
-.fresh-picks-suggestions button:hover,
-.fresh-picks-suggestions button:focus-visible {
-  background: var(--color-paper);
-}
-.fresh-picks-suggestions em,
-.fresh-picks-pins em {
-  margin-left: auto;
-  font-style: normal;
   color: var(--color-stone);
 }
 .fresh-picks-pins {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .fresh-picks-pins li {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 4px 3px 9px;
-  border: 1px solid var(--color-signal);
-  border-radius: 999px;
+  padding: 2px 2px 2px 9px;
+  border: 1px solid var(--color-ink);
   background: var(--color-white);
 }
 .fresh-picks-pins em {
-  margin-left: 0;
+  font-style: normal;
+  color: var(--color-stone);
+  font-variant-numeric: tabular-nums;
 }
 .fresh-picks-pins button {
   display: inline-grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   border: 0;
-  border-radius: 50%;
   background: transparent;
   color: var(--color-ink);
   cursor: pointer;
 }
 .fresh-picks-pins button:hover,
 .fresh-picks-pins button:focus-visible {
-  background: var(--color-signal);
+  background: var(--color-ink);
   color: var(--color-white);
+}
+
+/* "Why this place appears" line on Fresh picks cards. Mono measurement text,
+   same slot as the source badges it replaces, so row heights do not change. */
+.place-main em.place-fresh-reason {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mobile-photo-card-fresh-reason {
+  margin: 0 0 6px;
+  display: inline-block;
+  max-width: calc(100% - 56px);
+  padding: 3px 8px;
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

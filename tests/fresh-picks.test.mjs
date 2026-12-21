@@ -9,6 +9,8 @@ import {
   sanitizeFreshPicks,
   toggleFreshPick,
   compareFreshNewest,
+  curatedSourceLabel,
+  freshReasonLabel,
 } from "../lib/fresh-picks.ts";
 import { sortModeLabel, sortModesForKind } from "../src/app/shared.ts";
 import { onRequestGet as getCms, onRequestPost as postCms } from "../functions/api/cms.ts";
@@ -244,4 +246,54 @@ test("Newest first is only offered for the Fresh picks list", () => {
   assert.ok(sortModesForKind("Restaurant").includes("Motkarta score"));
   assert.equal(sortModeLabel("Newest", "sv"), "Nyast först");
   assert.equal(sortModeLabel("Newest", "en"), "Newest first");
+});
+
+test("fast-track lives in the admin-only + menu, not in the public list", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const app = await readFile(new URL("../src/App.tsx", import.meta.url), "utf8");
+  const panel = await readFile(new URL("../src/components/FreshPicks.tsx", import.meta.url), "utf8");
+  const modal = await readFile(new URL("../src/components/ConciergeSuperpowerModal.tsx", import.meta.url), "utf8");
+
+  const menuEntries = app.match(/\{isCmsAdmin \? \(\s*<button[\s\S]{0,300}?setSuperpowerMode\("fresh_pick"\)/g) ?? [];
+  assert.equal(menuEntries.length, 3, "+ menu and both desktop contribute rows offer Fresh pick behind isCmsAdmin");
+  assert.equal(/setSuperpowerMode\("fresh_pick"\)/.test(app.replace(/\{isCmsAdmin \? \([\s\S]*?\) : null\}/g, "")), false,
+    "no ungated fresh_pick entry");
+  assert.match(modal, /mode === "fresh_pick" && <FreshPickManager/);
+  assert.equal(/<FreshPickToggle/.test(app), false, "map card no longer carries the toggle");
+
+  const panelStart = panel.indexOf("export function FreshPicksPanel");
+  const panelSource = panel.slice(panelStart, panel.indexOf("\n}\n", panelStart));
+  assert.equal(/isCmsAdmin|toggleFreshPick|<input/.test(panelSource), false, "public panel has no admin controls");
+});
+
+test("source labels match the source chips", () => {
+  assert.equal(curatedSourceLabel("Guide Michelin"), "Michelin");
+  assert.equal(curatedSourceLabel("Editorial Guide (Anders Husa & Kaitlin Orr)"), "Husa Guide");
+  assert.equal(curatedSourceLabel("Anders Husa & Kaitlin Orr Guide"), "Husa Guide");
+  assert.equal(curatedSourceLabel("Dagens Nyheter"), "DN");
+  assert.equal(curatedSourceLabel("OpenStreetMap"), null);
+});
+
+test("reason line labels editorial pins and words source dates as checked, not new", () => {
+  const at = Date.parse("2026-11-20T12:00:00Z");
+  const curated = { rank: 1, reason: "curated", freshAt: at, source: "Guide Michelin" };
+  const pin = { rank: 0, reason: "admin", freshAt: Date.parse("2026-12-03T09:00:00Z") };
+  assert.equal(freshReasonLabel(curated, "sv"), "Michelin · kontrollerad 20 nov. 2026");
+  assert.equal(freshReasonLabel(curated, "en"), "Michelin · checked 20 Nov 2026");
+  assert.equal(freshReasonLabel(pin, "sv"), "Motkarta-redaktionen · tipsat 3 dec. 2026");
+  assert.equal(freshReasonLabel(pin, "en"), "Motkarta editors · picked 3 Dec 2026");
+  assert.equal(freshReasonLabel(undefined, "sv"), null);
+  for (const text of [freshReasonLabel(curated, "sv"), freshReasonLabel(curated, "en")]) {
+    assert.equal(/\b(ny|nytt|new|opened|öppnat)\b/i.test(text), false, "never implies a new opening");
+  }
+});
+
+test("visitor explainer avoids admin jargon and says what the date means", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const panel = await readFile(new URL("../src/components/FreshPicks.tsx", import.meta.url), "utf8");
+  const start = panel.indexOf("export function FreshPicksPanel");
+  const intro = panel.slice(start, panel.indexOf("\n}\n", start));
+  assert.equal(/snabbsp|fast-track/i.test(intro), false);
+  assert.match(intro, /senast kontrollerade källan/);
+  assert.match(intro, /last checked the source/);
 });

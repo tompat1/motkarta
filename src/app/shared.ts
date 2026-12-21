@@ -894,4 +894,4 @@ export function getPublicPlaceNote(
     : `Independent ${kindLabel} in ${areaLabel}.`;
 }
 
-export type SuperpowerMode = "add_place" | "add_review" | "add_photo" | "rate_place" | "add_source";
+export type SuperpowerMode = "add_place" | "add_review" | "add_photo" | "rate_place" | "add_source" | "fresh_pick";

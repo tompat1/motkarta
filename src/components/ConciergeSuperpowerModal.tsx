@@ -2,8 +2,9 @@ import React, { useMemo, useState } from "react";
 import type { EstablishmentType, PlaceInput } from "../../lib/scoring";
 import type { CuratedSource, Language, SuperpowerMode } from "../app/shared";
 import { curatedSourceTypes } from "../app/shared";
-import { Camera, Image, Link, PlusCircle, ShieldCheck, Sparkle, Star, Trash, UploadSimple } from "@phosphor-icons/react";
+import { Lightning, Camera, Image, Link, PlusCircle, ShieldCheck, Sparkle, Star, Trash, UploadSimple } from "@phosphor-icons/react";
 import { SearchablePlaceSelect } from "./SearchablePlaceSelect";
+import { FreshPickManager } from "./FreshPicks";
 import { addUserPhoto } from "../../lib/lazy-media";
 import { findDuplicatePlace } from "../app/place-filtering";
 
@@ -417,6 +418,12 @@ export function ConciergeSuperpowerModal({
             {mode === "add_photo" && "📷 Lägg till foto till ställe"}
             {mode === "rate_place" && "⭐ Betygsätt ställe"}
             {mode === "add_source" && sourceModalCopy.title}
+            {mode === "fresh_pick" && (
+              <span className="fresh-pick-modal-title">
+                <Lightning size={18} weight="bold" aria-hidden="true" />
+                {lang === "sv" ? "Snabbspåra till Färska tips" : "Fast-track to Fresh picks"}
+              </span>
+            )}
           </h3>
           <button type="button" className="icon-btn" onClick={onClose}>✕</button>
         </div>
@@ -922,6 +929,8 @@ export function ConciergeSuperpowerModal({
             </button>
           </form>
         )}
+
+        {mode === "fresh_pick" && <FreshPickManager places={places} activePlace={activePlace} lang={lang} />}
 
         {mode === "add_source" && (
           <form className="superpower-form" onSubmit={handleSubmitSource}>

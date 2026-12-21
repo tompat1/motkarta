@@ -35,6 +35,8 @@ type PlaceResultListProps = {
   totalScoreLabel: string;
   onSelectPlace: (place: ScoredPlace, index: number) => void;
   onToggleSave: (id: number) => void;
+  /** "Why this place appears" line; replaces the source badges when present. */
+  reasonFor?: (place: ScoredPlace) => string | null;
 };
 
 export function PlaceResultList({
@@ -53,6 +55,7 @@ export function PlaceResultList({
   totalScoreLabel,
   onSelectPlace,
   onToggleSave,
+  reasonFor,
 }: PlaceResultListProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const { visibleItems, startIndex, totalHeight, offsetY } = useWindowedList({
@@ -169,7 +172,9 @@ export function PlaceResultList({
                           : ""}
                   </small>
                   <strong>{place.name}</strong>
-                  {verifiedSources.length > 0 ? (
+                  {reasonFor?.(place) ? (
+                    <em className="place-fresh-reason">{reasonFor(place)}</em>
+                  ) : verifiedSources.length > 0 ? (
                     <div className="place-result-verified-badges">
                       <VerifiedSourceBadgeList sources={verifiedSources} lang={lang} maxVisible={2} variant="pill" />
                     </div>

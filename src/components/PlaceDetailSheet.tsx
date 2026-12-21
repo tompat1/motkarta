@@ -229,7 +229,6 @@ export function PlaceDetailSheet({
           {/* Main Title & Subtitle */}
           <div className="place-detail-identity">
             <h1 className="place-detail-title">{place.name}</h1>
-            <FreshPickToggle place={place} lang={lang} className="place-detail-fresh-pick" />
             {cuisines.length > 0 && onFilterByCuisine ? (
               <p className="place-detail-subtitle">
                 <span>{areaLabel} • </span>
@@ -346,6 +345,7 @@ export function PlaceDetailSheet({
                 );
               })()}
             </div>
+            <FreshPickToggle place={place} lang={lang} className="place-detail-fresh-pick" />
           </div>
 
           <hr className="place-detail-divider" />
