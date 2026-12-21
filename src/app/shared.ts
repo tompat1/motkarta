@@ -8,6 +8,7 @@ import type {
 import { getAreaAliases, isBroadStockholmArea, resolveStockholmRegion } from "../../lib/stockholm-regions.ts";
 export { getAreaAliases };
 import type { Mode, SortMode } from "./place-ranking.ts";
+import { dateSortModes, sortModes } from "./place-ranking.ts";
 export { cuisineOptionsFromPlaces, cuisineParts, resolveCuisineFilter } from "./cuisine-options.ts";
 export {
   comparePlaces,
@@ -16,6 +17,7 @@ export {
   modeScore,
   modes,
   sortModes,
+  dateSortModes,
   stockholmCenter,
   visibleModes,
 } from "./place-ranking.ts";
@@ -25,7 +27,7 @@ export const establishmentTypes = [
   "All places",
   "Curated",
   "Saved",
-  "Latest",
+  "Fresh",
   "Restaurant",
   "Bakery",
   "Café",
@@ -579,6 +581,7 @@ export function modeLabel(mode: Mode, lang: Language): string {
 
 export function sortModeLabel(sortMode: SortMode, lang: Language): string {
   if (sortMode === "Motkarta score") return lang === "sv" ? "Motkarta-poäng" : "Motkarta score";
+  if (sortMode === "Newest") return lang === "sv" ? "Nyast först" : "Newest first";
   if (sortMode === "Distance") return lang === "sv" ? "Avstånd" : "Distance";
   if (sortMode === "Alphabetical") return lang === "sv" ? "Alfabetiskt" : "Alphabetical";
   if (sortMode === "Surprise me") return lang === "sv" ? "Överraska mig" : "Surprise me";
@@ -642,11 +645,19 @@ export function logConciergeQuery(queryText: string, lang: Language) {
   }
 }
 
+/**
+ * Sort modes offered for a list. "Newest" only exists for Fresh picks, the one
+ * list with an editorial date (pin time or newest specialist-guide mention).
+ */
+export function sortModesForKind(kind: EstablishmentFilter): SortMode[] {
+  return kind === "Fresh" ? [...sortModes] : sortModes.filter((item) => !dateSortModes.includes(item));
+}
+
 export function kindFilterLabel(kind: EstablishmentFilter | string, lang: Language): string {
   if (kind === "All places") return translations[lang].allPlaces;
   if (kind === "Curated") return lang === "sv" ? "★ Handplockat" : "★ Curated";
   if (kind === "Saved") return lang === "sv" ? "Sparade ★" : "Saved ★";
-  if (kind === "Latest") return lang === "sv" ? "Senast tillagda" : "Latest added";
+  if (kind === "Fresh") return lang === "sv" ? "Färska tips" : "Fresh picks";
   if (kind === "Restaurant") return translations[lang].legendRestaurant;
   if (kind === "Bakery") return translations[lang].legendBakery;
   if (kind === "Café") return "Café";
@@ -697,7 +708,7 @@ export function preferencesFromQuery(query: string, kind: EstablishmentFilter): 
   ].filter((tag) => normalized.includes(tag));
 
   return {
-    kind: ["All places", "Curated", "Saved", "Latest"].includes(kind) ? undefined : (kind as EstablishmentType),
+    kind: ["All places", "Curated", "Saved", "Fresh"].includes(kind) ? undefined : (kind as EstablishmentType),
     tags,
     independentOnly: normalized.includes("independent") || normalized.includes("local"),
     purpose: normalized.includes("lunch")

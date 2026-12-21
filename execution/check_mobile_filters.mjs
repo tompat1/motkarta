@@ -24,7 +24,7 @@ try {
   const openFilters = page.locator('.mobile-filter-actions button[aria-haspopup="dialog"]');
   const dialog = page.getByRole('dialog', { name: 'Cuisine', exact: true });
   const count = async () => Number((await page.locator('.filter-apply-btn').innerText()).match(/\d+/)[0]);
-  const labels = ['All places', 'Saved ★', '⚡ Latest added', 'Restaurant', 'Bakery', 'Café', 'Specialty coffee'];
+  const labels = ['All places', 'Saved ★', 'Fresh picks', 'Restaurant', 'Bakery', 'Café', 'Specialty coffee'];
   assert.deepEqual(await types.getByRole('button').allTextContents(), labels);
   assert.deepEqual(await desktopTypes.locator('button').allTextContents(), labels);
   await openFilters.click();

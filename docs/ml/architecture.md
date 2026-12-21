@@ -99,12 +99,51 @@ Modes without backing public data (`Local favourites`, `Quality first`, `Recentl
 
 Mobile and desktop share the same canonical venue-type and cuisine selections.
 The mobile black panel renders the desktop type options, including Saved and
-Latest added; its popup uses the same data-derived cuisine options as desktop.
+Fresh picks; its popup uses the same data-derived cuisine options as desktop.
 Saved is a single type selection, so it cannot leave a hidden saved-only
 restriction after selecting another type. The legacy mobile tag sections and
 the nonfunctional Open now toggle were removed in September 2026. No live-hours
 evaluator is implemented. This UI parity change does not change scorer versions,
 ranking formulas, stored venue data, or recommendation event contracts.
+
+### Fresh picks (replaced "Latest added", December 2026)
+
+"Latest added" only checked whether a record had a `lastUpdated` sync
+timestamp, and visitors read it as "newly opened". It was replaced by the
+**Fresh picks** filter (`kind = "Fresh"`, sv "Färska tips"), owned by
+`lib/fresh-picks.ts` (`rankFreshPicks`). List membership and order:
+
+1. **Admin fast-tracks** first, newest pin first. Admins pin with one tap
+   (⚡ Fast-track on the desktop map card and the place sheet) or through the
+   search widget shown above the list while the filter is active. Pins are
+   stored in D1 `cms_content` under key `fresh_picks` through `/api/cms`
+   (public GET, admin-only POST, sanitized by `sanitizeFreshPicks`) and
+   expire after `FRESH_PICK_TTL_DAYS` (45). At most 60 pins are kept.
+2. **Curated freshness**, capped at `FRESH_CURATED_LIMIT` (40) within
+   `FRESH_CURATED_WINDOW_DAYS` (120). Sources are tiered by name. Specialist
+   guides (Michelin, White Guide, Husa & Orr, Burgerdudes, DN, SvD, Sveriges
+   Bästa, Stora Restaurangpriset, Allt om Mat, Vagabond, Spotted by Locals,
+   Specialty Coffee Sweden) qualify a place alone. Broad listings (Visit
+   Stockholm, Thatsup, Tasstipset, Stockholm City Break, editorial city
+   guides) qualify only with a second curated source. Freshness is dated
+   from specialist mentions when they exist, because broad listings are
+   re-crawled in bulk. Ordering: specialist-backed first, then mention day,
+   premium-source count, curated-source count, and the existing
+   recommendation score.
+
+While Fresh picks is active, the sort control also offers **Newest first**
+(`sortMode = "Newest"`, telemetry `newest`), ordered by `compareFreshNewest`.
+Admin pins are dated by their pin time and curated places by their newest
+specialist-guide mention (broad-listing date only when no specialist mention
+exists). Ties keep the editorial rank. Other lists have no editorial date, so
+the option is hidden there (`sortModesForKind`), and leaving Fresh picks resets
+the sort to Motkarta score. The default sort for Fresh picks stays the
+editorial order above.
+
+Fresh picks only decide membership and order for one filter. They do not change
+scorer versions, Motkarta scores, hidden-gem gates or stored venue data.
+Recommendation events record the filter as `kind = "fresh_picks"`. The
+retired `latest` value is still accepted for historical events.
 
 ### 3. Python scoring counterpart
 

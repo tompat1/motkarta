@@ -1,3 +1,5 @@
+import { sanitizeFreshPicks, type FreshPick } from "../../lib/fresh-picks.ts";
+
 export type Language = "sv" | "en";
 
 export const CMS_STORAGE_KEY = "motkarta_cms_overrides";
@@ -5,6 +7,7 @@ export const CMS_IMAGES_STORAGE_KEY = "motkarta_cms_images";
 export const CMS_AUTH_KEY = "motkarta_cms_auth";
 export const CMS_EDIT_MODE_KEY = "motkarta_cms_edit_mode";
 export const CMS_MERCH_STORAGE_KEY = "motkarta_cms_merch_items";
+export const CMS_FRESH_PICKS_STORAGE_KEY = "motkarta_cms_fresh_picks";
 
 export type MerchItem = {
   id: string;
@@ -247,6 +250,7 @@ export async function persistCmsPayloadToServer(payload: {
   overrides?: CmsOverrides;
   images?: CmsImageMap;
   merchItems?: MerchItem[] | null;
+  freshPicks?: FreshPick[] | null;
 }): Promise<{ ok: boolean; persistedToD1: boolean; error?: string }> {
   if (typeof window === "undefined" || typeof fetch !== "function") {
     return { ok: false, persistedToD1: false };
@@ -318,3 +322,21 @@ export function resetStoredMerchItems(): void {
   } catch {}
 }
 
+
+/** Local cache of the admin fast-track list; D1 (`/api/cms`) is authoritative. */
+export function readStoredFreshPicks(): FreshPick[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(CMS_FRESH_PICKS_STORAGE_KEY);
+    return raw ? sanitizeFreshPicks(JSON.parse(raw)) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function writeStoredFreshPicks(picks: FreshPick[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(CMS_FRESH_PICKS_STORAGE_KEY, JSON.stringify(picks));
+  } catch {}
+}

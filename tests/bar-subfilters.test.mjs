@@ -10,15 +10,15 @@ import {
 const rawPlacesData = JSON.parse(await readFile(new URL("../public/data/places.json", import.meta.url), "utf8"));
 const livePlaces = rawPlacesData.places ?? rawPlacesData;
 
-test("Latest added uses clean label without hardcoded emoji", () => {
-  assert.equal(kindFilterLabel("Latest", "sv"), "Senast tillagda");
-  assert.equal(kindFilterLabel("Latest", "en"), "Latest added");
+test("Fresh picks uses clean label without hardcoded emoji", () => {
+  assert.equal(kindFilterLabel("Fresh", "sv"), "Färska tips");
+  assert.equal(kindFilterLabel("Fresh", "en"), "Fresh picks");
 });
 
 test("result list header describes the active list context", () => {
   const base = { lang: "en", cuisine: allCuisines, selectedTags: [], hasQuery: false };
 
-  assert.equal(listContextLabel({ ...base, kind: "Latest" }), "Latest added");
+  assert.equal(listContextLabel({ ...base, kind: "Fresh" }), "Fresh picks");
   assert.equal(listContextLabel({ ...base, kind: "Restaurant" }), "Restaurant");
   assert.equal(listContextLabel({ ...base, kind: "Bakery" }), "Bakery");
   assert.equal(
@@ -31,14 +31,14 @@ test("result list header describes the active list context", () => {
   );
 });
 
-test("Latest added button renders Lightning icon instead of AI Sparkle icon", async () => {
+test("Fresh picks button renders Lightning icon instead of AI Sparkle icon", async () => {
   const mobileSource = await readFile(new URL("../src/components/MobileFilterBottomSheet.tsx", import.meta.url), "utf8");
   const desktopSource = await readFile(new URL("../src/App.tsx", import.meta.url), "utf8");
 
-  // Mobile bottom sheet uses Lightning for Latest, not Sparkle
-  assert.match(mobileSource, /item === "Latest" \? \(\s*<Lightning/);
-  // Desktop chips use Lightning for Latest, not Sparkle
-  assert.match(desktopSource, /item === "Latest" \? <Lightning/);
+  // Mobile bottom sheet uses Lightning for Fresh picks, not Sparkle (hidden gems)
+  assert.match(mobileSource, /item === "Fresh" \? \(\s*<Lightning/);
+  // Desktop chips use Lightning for Fresh picks, not Sparkle
+  assert.match(desktopSource, /item === "Fresh" \? <Lightning/);
 });
 
 test("Bar and drink sub-filters are exposed in desktop and mobile controls", async () => {

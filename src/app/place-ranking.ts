@@ -12,7 +12,9 @@ export const modes = [
   "Most verified",
 ] as const;
 
-export const sortModes = ["Motkarta score", "Distance", "Alphabetical", "Surprise me"] as const;
+export const sortModes = ["Motkarta score", "Newest", "Distance", "Alphabetical", "Surprise me"] as const;
+/** Sort modes that need list-specific dates and are only offered for those lists. */
+export const dateSortModes: readonly string[] = ["Newest"];
 export const stockholmCenter = { latitude: 59.3293, longitude: 18.0686 };
 
 export type Mode = (typeof modes)[number];

@@ -46,6 +46,7 @@ import { LazyPlaceMediaDrawer } from "./components/LazyPlaceMediaDrawer";
 import { VerificationBar } from "./components/VerificationBar";
 import { CmsProvider, useCms, CmsEditFlag, CmsImageEditFlag, CmsFooterControls } from "./app/cms";
 import { matchesEstablishmentFilter, matchesSearchQuery, findDuplicatePlace } from "./app/place-filtering";
+import { compareFreshNewest, freshPickKey, rankFreshPicks } from "../lib/fresh-picks";
 import { sanitizeAndAugmentPlaces } from "./app/place-sanitization";
 import { requestPosition, locationFailureMessage } from "./app/geolocation";
 import {
@@ -73,7 +74,7 @@ import {
   recommendationImpressionLimit,
   rounded,
   sortModeLabel,
-  sortModes,
+  sortModesForKind,
   stockholmCenter,
   translations,
   visibleModes,
@@ -164,6 +165,7 @@ import {
 } from "./components/MobileFilterBottomSheet";
 import { MobileRankControlSheet, type RankSheetType } from "./components/MobileRankControlSheet";
 import { PlaceDetailSheet } from "./components/PlaceDetailSheet";
+import { FreshPickToggle, FreshPicksPanel } from "./components/FreshPicks";
 import { PlaceFeedbackModal } from "./components/PlaceFeedbackModal";
 import { getStoredLikedPlaceIds } from "../lib/place-feedback";
 import { UserPhotoUploadModal } from "./components/UserPhotoUploadModal";
@@ -389,7 +391,7 @@ function AppContent({
 
   const [superpowerMode, setSuperpowerMode] = useState<SuperpowerMode | null>(null);
   const [superpowerInitialPlaceName, setSuperpowerInitialPlaceName] = useState<string | undefined>(undefined);
-  const { t, images: cmsImages } = useCms();
+  const { t, images: cmsImages, freshPicks } = useCms();
   const isAdminRoute = isAdminRoutePath();
 
   const [userRatings, setUserRatings] = useState<Record<number, number>>(() => {
@@ -1451,6 +1453,17 @@ function AppContent({
     return { conciergeGeoById: geoMap, conciergeDistanceById: distMap };
   }, [conciergeResponse]);
 
+  // "Newest first" only exists for Fresh picks; fall back when leaving that list.
+  useEffect(() => {
+    if (kind !== "Fresh" && sortMode === "Newest") setSortMode("Motkarta score");
+  }, [kind, sortMode]);
+
+  // Fresh picks: admin fast-tracks first, then the newest curated-guide mentions.
+  const freshRanking = useMemo(
+    () => rankFreshPicks(scoredPlaces, freshPicks, Date.now()),
+    [scoredPlaces, freshPicks],
+  );
+
   const ranked = useMemo(() => {
     const applyConciergeSort = (list: ScoredPlace[]) => {
       if (sortMode === "Motkarta score") return list;
@@ -1485,7 +1498,7 @@ function AppContent({
     const baseFilteredPlaces = scoredPlaces
       .filter((place) => !seasonalFilterActive || seasonalPlaceIds.has(place.id))
       .filter((place) => !selectedSourceFilter || getPlaceVerifiedSources(place).some((s) => s.id === selectedSourceFilter.id))
-      .filter((place) => matchesEstablishmentFilter(place, kind, savedPlaceIds))
+      .filter((place) => matchesEstablishmentFilter(place, kind, savedPlaceIds, freshRanking))
       .filter((place) => cuisine === allCuisines || cuisineParts(place).includes(cuisine))
       .filter((place) => {
         if (selectedTags.length === 0) return true;
@@ -1602,11 +1615,14 @@ function AppContent({
     );
 
     return modeFilteredPlaces.sort((a, b) => {
-      if (kind === "Latest" && sortMode === "Motkarta score") {
-        const dateA = new Date(a.lastUpdated ?? 0).getTime();
-        const dateB = new Date(b.lastUpdated ?? 0).getTime();
-        if (dateA !== dateB) return dateB - dateA;
-        return b.id - a.id;
+      if (kind === "Fresh" && sortMode === "Newest") {
+        const byDate = compareFreshNewest(freshRanking.get(freshPickKey(a)), freshRanking.get(freshPickKey(b)));
+        if (byDate !== 0) return byDate;
+      }
+      if (kind === "Fresh" && sortMode === "Motkarta score") {
+        const rankA = freshRanking.get(freshPickKey(a))?.rank ?? Number.MAX_SAFE_INTEGER;
+        const rankB = freshRanking.get(freshPickKey(b))?.rank ?? Number.MAX_SAFE_INTEGER;
+        if (rankA !== rankB) return rankA - rankB;
       }
       return comparePlaces(a, b, mode, sortMode, randomSeed, distanceOrigin);
     });
@@ -1618,6 +1634,7 @@ function AppContent({
       conciergeDistanceById,
       conciergeResponse,
       cuisine,
+      freshRanking,
       kind,
       selectedTags,
       mode,
@@ -3994,7 +4011,7 @@ function AppContent({
             <div className="mobile-controls-bar">
               <div className="mobile-controls-scroll" role="toolbar" aria-label={lang === "sv" ? "Filter och snabbval" : "Filters and quick selections"}>
                 <div className="mobile-type-filters" role="group" aria-label={t.typeFilterLabel}>
-                  {(["All places", "Latest"] as const)
+                  {(["All places", "Fresh"] as const)
                     .filter((item) => visibleEstablishmentTypes.includes(item))
                     .map((item) => {
                       const isActive = item === "All places" ? activeFilterCount === 0 : kind === item;
@@ -4161,7 +4178,7 @@ function AppContent({
                 {item === "Café" ? <Coffee size={18} weight="bold" aria-hidden="true" /> : null}
                 {item === "All places" ? <MapTrifold size={18} weight="bold" aria-hidden="true" /> : null}
                 {item === "Saved" ? <Star size={18} weight="bold" aria-hidden="true" /> : null}
-                {item === "Latest" ? <Lightning size={18} weight="bold" aria-hidden="true" /> : null}
+                {item === "Fresh" ? <Lightning size={18} weight="bold" aria-hidden="true" /> : null}
                 {kindFilterLabel(item, lang)}
               </button>
               );
@@ -4433,6 +4450,8 @@ function AppContent({
                   <p>{placesLoadingCopy.body}</p>
                 </div>
               ) : (
+                <>
+                {kind === "Fresh" ? <FreshPicksPanel places={scoredPlaces} ranking={freshRanking} lang={lang} /> : null}
                 <MobilePlaceCardList
                   places={listPlaces}
                   activePlace={active}
@@ -4448,6 +4467,7 @@ function AppContent({
                   onToggleSave={handleToggleSavePlace}
                   onResetFilters={handleResetMobileFilters}
                 />
+                </>
               )}
             </div>
           ) : null}
@@ -4792,6 +4812,7 @@ function AppContent({
                   })}
                 </div>
                 <div className="map-card-action-row">
+                  <FreshPickToggle place={active} lang={lang} />
                   <button
                     type="button"
                     className="map-card-add-photo-btn"
@@ -5055,7 +5076,7 @@ function AppContent({
               <label className="rank-control">
                 <span>{t.resultSortControlLabel}</span>
                 <select value={sortMode} onChange={(event) => setSortMode(event.target.value as SortMode)}>
-                  {sortModes.map((item) => (
+                  {sortModesForKind(kind).map((item) => (
                     <option key={item} value={item}>{sortModeLabel(item, lang)}</option>
                   ))}
                 </select>
@@ -5121,6 +5142,8 @@ function AppContent({
               ))}
             </div>
           ) : (
+            <>
+            {kind === "Fresh" ? <FreshPicksPanel places={scoredPlaces} ranking={freshRanking} lang={lang} /> : null}
             <PlaceResultList
               places={listPlaces}
               activePlace={active}
@@ -5151,6 +5174,7 @@ function AppContent({
               }}
               onToggleSave={handleToggleSavePlace}
             />
+            </>
           )}
         </aside>
       </section>
@@ -5374,6 +5398,7 @@ function AppContent({
         mode={mode}
         onSelectMode={setMode}
         sortMode={sortMode}
+        sortOptions={sortModesForKind(kind)}
         onSelectSortMode={setSortMode}
         onShuffle={() => setRandomSeed((val) => val + 1)}
         lang={lang}

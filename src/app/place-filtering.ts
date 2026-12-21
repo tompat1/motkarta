@@ -1,6 +1,7 @@
 import type { PlaceInput, ScoredPlace } from "../../lib/scoring";
 import { getAreaAliases, STOCKHOLM_REGIONS } from "../../lib/stockholm-regions.ts";
 import type { EstablishmentFilter } from "./shared";
+import { freshPickKey, type FreshRankEntry } from "../../lib/fresh-picks.ts";
 
 export function normalizeSearchKey(s: string): string {
   return s
@@ -64,6 +65,7 @@ export function matchesEstablishmentFilter(
   place: ScoredPlace,
   kind: EstablishmentFilter,
   savedPlaceIds: number[],
+  freshRanking: ReadonlyMap<string, FreshRankEntry> = new Map(),
 ) {
   if (kind === "All places") {
     return true;
@@ -74,14 +76,10 @@ export function matchesEstablishmentFilter(
   if (kind === "Saved") {
     return savedPlaceIds.includes(place.id);
   }
-  if (kind === "Latest") {
-    return isLatestAddedPlace(place);
+  if (kind === "Fresh") {
+    return freshRanking.has(freshPickKey(place));
   }
   return place.kind === kind;
-}
-
-export function isLatestAddedPlace(place: Pick<ScoredPlace, "lastUpdated">) {
-  return Boolean(place.lastUpdated);
 }
 
 export function isCuratedPlace(place: ScoredPlace) {

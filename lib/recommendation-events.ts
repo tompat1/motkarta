@@ -42,7 +42,9 @@ export const queryContextKinds = [
   "all_places",
   "curated",
   "saved",
+  // Retired "Latest added" filter; still accepted so historical events validate.
   "latest",
+  "fresh_picks",
   "restaurant",
   "bakery",
   "cafe",
@@ -85,7 +87,7 @@ export const queryContextRankingModes = [
   "expert_selected",
   "most_verified",
 ] as const;
-export const queryContextSortModes = ["motkarta_score", "best_match", "distance", "alphabetical", "surprise_me"] as const;
+export const queryContextSortModes = ["motkarta_score", "best_match", "newest", "distance", "alphabetical", "surprise_me"] as const;
 export const queryContextSurfaces = ["results", "map", "place_detail", "concierge"] as const;
 
 export type RecommendationEventType = (typeof recommendationEventTypes)[number];

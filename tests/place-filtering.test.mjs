@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { cuisineOptionsFromPlaces, resolveCuisineFilter } from "../src/app/cuisine-options.ts";
-import { isLatestAddedPlace, matchesEstablishmentFilter } from "../src/app/place-filtering.ts";
+import { matchesEstablishmentFilter } from "../src/app/place-filtering.ts";
 import { cuisineLabel } from "../src/app/shared.ts";
 
 function place(overrides = {}) {
@@ -19,23 +19,21 @@ function place(overrides = {}) {
   };
 }
 
-test("Latest added only includes places with lastUpdated", () => {
-  assert.equal(isLatestAddedPlace(place({ lastUpdated: "2026-09-04T11:00:00Z" })), true);
-  assert.equal(isLatestAddedPlace(place({ lastUpdated: "" })), false);
-  assert.equal(isLatestAddedPlace(place()), false);
-});
-
 test("establishment filter applies special and concrete type filters", () => {
   const restaurant = place({ id: 1, kind: "Restaurant" });
   const cafe = place({ id: 2, kind: "Café" });
   const curated = place({ id: 3, kind: "Restaurant", evidenceLabel: "Visit Stockholm guide" });
-  const latest = place({ id: 4, kind: "Bakery", lastUpdated: "2026-09-04T11:00:00Z" });
+  const fresh = place({ id: 4, kind: "Bakery" });
+  const synced = place({ id: 5, kind: "Bakery", lastUpdated: "2026-09-04T11:00:00Z" });
+  const freshRanking = new Map([["public:4", { rank: 0, reason: "admin", freshAt: 0 }]]);
 
   assert.equal(matchesEstablishmentFilter(restaurant, "Restaurant", []), true);
   assert.equal(matchesEstablishmentFilter(cafe, "Restaurant", []), false);
   assert.equal(matchesEstablishmentFilter(curated, "Curated", []), true);
-  assert.equal(matchesEstablishmentFilter(latest, "Latest", []), true);
-  assert.equal(matchesEstablishmentFilter(restaurant, "Latest", []), false);
+  assert.equal(matchesEstablishmentFilter(fresh, "Fresh", [], freshRanking), true);
+  // A sync timestamp alone no longer puts a place in the list.
+  assert.equal(matchesEstablishmentFilter(synced, "Fresh", [], freshRanking), false);
+  assert.equal(matchesEstablishmentFilter(restaurant, "Fresh", []), false);
   assert.equal(matchesEstablishmentFilter(cafe, "Saved", [2]), true);
 });
 

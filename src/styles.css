@@ -24262,3 +24262,174 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
     font-size: max(16px, 1rem) !important;
   }
 }
+
+/* ── Fresh picks (new & notable list + admin fast-track) ───────────── */
+.fresh-pick-toggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px dashed var(--color-signal);
+  border-radius: 6px;
+  background: var(--color-white);
+  color: var(--color-signal);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast);
+}
+.fresh-pick-toggle:hover,
+.fresh-pick-toggle:focus-visible {
+  background: var(--color-paper);
+}
+.fresh-pick-toggle.is-picked {
+  border-style: solid;
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+  color: var(--color-white);
+}
+.place-detail-fresh-pick {
+  margin-top: 8px;
+}
+
+.fresh-picks-panel {
+  margin: 0 0 12px;
+  border: 1px solid var(--color-mist);
+  background: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+.fresh-picks-intro {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 10px 12px;
+}
+.fresh-picks-intro svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-signal);
+}
+.fresh-picks-admin {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px dashed var(--color-signal);
+  background: var(--color-paper);
+}
+.fresh-picks-admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.fresh-picks-admin-head strong {
+  color: var(--color-signal);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.fresh-picks-admin-head span,
+.fresh-picks-empty {
+  color: var(--color-stone);
+  margin: 0;
+}
+.fresh-picks-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid var(--color-mist);
+  border-radius: 6px;
+  background: var(--color-white);
+}
+.fresh-picks-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 34px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+.fresh-picks-search:focus-within {
+  border-color: var(--color-ink);
+}
+.fresh-picks-suggestions,
+.fresh-picks-pins {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fresh-picks-suggestions {
+  border: 1px solid var(--color-mist);
+  border-radius: 6px;
+  background: var(--color-white);
+  overflow: hidden;
+}
+.fresh-picks-suggestions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fresh-picks-suggestions li + li button {
+  border-top: 1px solid var(--color-mist);
+}
+.fresh-picks-suggestions button:hover,
+.fresh-picks-suggestions button:focus-visible {
+  background: var(--color-paper);
+}
+.fresh-picks-suggestions em,
+.fresh-picks-pins em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--color-stone);
+}
+.fresh-picks-pins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fresh-picks-pins li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px 3px 9px;
+  border: 1px solid var(--color-signal);
+  border-radius: 999px;
+  background: var(--color-white);
+}
+.fresh-picks-pins em {
+  margin-left: 0;
+}
+.fresh-picks-pins button {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.fresh-picks-pins button:hover,
+.fresh-picks-pins button:focus-visible {
+  background: var(--color-signal);
+  color: var(--color-white);
+}

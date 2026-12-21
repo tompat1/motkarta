@@ -37,7 +37,7 @@ Prior to consolidation, the top mobile bar occupied ~160px of vertical space due
    - Horizontally scrollable carousel of the 7 core establishment types:
      1. `All places` (`Alla ställen`)
      2. `Saved ★` (`Sparade ★`)
-     3. `⚡ Latest added` (`⚡ Senast tillagda`)
+     3. `⚡ Fresh picks` (`⚡ Färska tips`): new and notable picks from curated guides plus admin fast-tracks (see `docs/ml/architecture.md`)
      4. `Restaurant` (`Restaurang`)
      5. `Bakery` (`Bageri`)
      6. `Café` (`Kafé`)

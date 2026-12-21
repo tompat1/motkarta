@@ -79,7 +79,7 @@ export function recommendationKindContext(kind: EstablishmentFilter): QueryConte
     "All places": "all_places",
     Curated: "curated",
     Saved: "saved",
-    Latest: "latest",
+    Fresh: "fresh_picks",
     Restaurant: "restaurant",
     Bakery: "bakery",
     Café: "cafe",
@@ -105,6 +105,7 @@ export function recommendationRankingModeContext(mode: Mode): QueryContextRankin
 export function recommendationSortModeContext(sortMode: SortMode): QueryContextSortMode {
   const values: Record<SortMode, QueryContextSortMode> = {
     "Motkarta score": "motkarta_score",
+    Newest: "newest",
     Distance: "distance",
     Alphabetical: "alphabetical",
     "Surprise me": "surprise_me",

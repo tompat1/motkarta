@@ -3,6 +3,7 @@ import type { AdminAuthMode } from "../../lib/admin-auth.ts";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { Language } from "./shared";
 import { translations } from "./shared";
+import { freshPickKey, toggleFreshPick as toggleFreshPickList, type FreshPick } from "../../lib/fresh-picks.ts";
 import {
   CMS_STORAGE_KEY,
   CMS_IMAGES_STORAGE_KEY,
@@ -24,6 +25,8 @@ import {
   writeStoredMerchItems,
   resetStoredMerchItems,
   persistCmsPayloadToServer,
+  readStoredFreshPicks,
+  writeStoredFreshPicks,
 } from "./cms-store";
 
 export {
@@ -101,6 +104,10 @@ export interface CmsContextType {
   setIsOverviewOpen: (open: boolean) => void;
   activeToast: string | null;
   setActiveToast: (msg: string | null) => void;
+  /** Admin fast-tracks for the Fresh picks filter (public read, admin write). */
+  freshPicks: FreshPick[];
+  isFreshPicked: (place: { id: number; idNamespace?: string }) => boolean;
+  toggleFreshPick: (place: { id: number; idNamespace?: string; name: string }) => void;
 }
 
 const CmsContext = createContext<CmsContextType | null>(null);
@@ -113,6 +120,11 @@ export function useCms(): CmsContextType {
   return ctx;
 }
 
+/** Like useCms, but returns null outside a CmsProvider (isolated component renders). */
+export function useOptionalCms(): CmsContextType | null {
+  return useContext(CmsContext);
+}
+
 export function CmsProvider({
   children,
   lang,
@@ -122,6 +134,8 @@ export function CmsProvider({
 }) {
   const [overrides, setOverrides] = useState<CmsOverrides>(readStoredCmsOverrides);
   const [images, setImages] = useState<CmsImageMap>(readStoredCmsImages);
+  const [freshPicks, setFreshPicks] = useState<FreshPick[]>(readStoredFreshPicks);
+  const freshPicksRef = useRef(freshPicks);
   const [isCmsAdmin, setIsCmsAdmin] = useState(false);
   const [isCmsEditMode, setIsCmsEditModeState] = useState(false);
   const authMode = useRef<AdminAuthMode | undefined>(undefined);
@@ -212,8 +226,14 @@ export function CmsProvider({
           overrides?: CmsOverrides;
           images?: CmsImageMap;
           merchItems?: MerchItem[] | null;
+          freshPicks?: FreshPick[];
         };
         if (!active || payload.source !== "d1") return;
+        if (Array.isArray(payload.freshPicks)) {
+          freshPicksRef.current = payload.freshPicks;
+          setFreshPicks(payload.freshPicks);
+          writeStoredFreshPicks(payload.freshPicks);
+        }
         if (payload.overrides && (payload.overrides.sv || payload.overrides.en)) {
           const nextOverrides: CmsOverrides = {
             sv: payload.overrides.sv ?? {},
@@ -450,6 +470,48 @@ export function CmsProvider({
     }
   }, []);
 
+  const applyFreshPicks = useCallback((next: FreshPick[]) => {
+    freshPicksRef.current = next;
+    setFreshPicks(next);
+    writeStoredFreshPicks(next);
+  }, []);
+
+  const isFreshPicked = useCallback(
+    (place: { id: number; idNamespace?: string }) => {
+      const key = freshPickKey(place);
+      return freshPicks.some((pick) => pick.key === key);
+    },
+    [freshPicks],
+  );
+
+  const toggleFreshPick = useCallback(
+    (place: { id: number; idNamespace?: string; name: string }) => {
+      const previous = freshPicksRef.current;
+      const next = toggleFreshPickList(previous, place, Date.now());
+      const added = next.some((pick) => pick.key === freshPickKey(place));
+      applyFreshPicks(next);
+      setActiveToast(
+        added
+          ? lang === "sv" ? `${place.name} snabbspårad till Färska tips.` : `${place.name} fast-tracked to Fresh picks.`
+          : lang === "sv" ? `${place.name} borttagen från Färska tips.` : `${place.name} removed from Fresh picks.`,
+      );
+      void persistCmsPayloadToServer({ freshPicks: next }).then((res) => {
+        if (!res.ok) {
+          // Only roll back if nothing else changed the list in the meantime.
+          if (freshPicksRef.current === next) applyFreshPicks(previous);
+          setActiveToast(
+            lang === "sv"
+              ? `Kunde inte spara Färska tips: ${res.error ?? "okänt fel"}`
+              : `Could not save Fresh picks: ${res.error ?? "unknown error"}`,
+          );
+        } else if (!res.persistedToD1) {
+          setActiveToast(lang === "sv" ? "Sparat lokalt (ingen D1-databas ansluten)." : "Saved locally (no D1 database bound).");
+        }
+      });
+    },
+    [applyFreshPicks, lang],
+  );
+
   // Compute merged translations dictionary
   const t = useMemo(() => {
     const base = translations[lang] || translations.sv;
@@ -485,6 +547,9 @@ export function CmsProvider({
     setIsOverviewOpen,
     activeToast,
     setActiveToast,
+    freshPicks,
+    isFreshPicked,
+    toggleFreshPick,
   };
 
   return (

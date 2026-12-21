@@ -19,6 +19,8 @@ interface MobileRankControlSheetProps {
   mode: Mode;
   onSelectMode: (mode: Mode) => void;
   sortMode: SortMode;
+  /** Sort modes valid for the current list; defaults to every mode. */
+  sortOptions?: readonly SortMode[];
   onSelectSortMode: (sortMode: SortMode) => void;
   onShuffle: () => void;
   lang: Language;
@@ -30,6 +32,7 @@ export function MobileRankControlSheet({
   mode,
   onSelectMode,
   sortMode,
+  sortOptions = sortModes,
   onSelectSortMode,
   onShuffle,
   lang,
@@ -141,7 +144,7 @@ export function MobileRankControlSheet({
 
           {sheetType === "sortera" && (
             <div className="mobile-rank-options-list" role="radiogroup" aria-label="Sortera ordning">
-              {sortModes.map((item) => {
+              {sortOptions.map((item) => {
                 const isSelected = sortMode === item;
                 return (
                   <button

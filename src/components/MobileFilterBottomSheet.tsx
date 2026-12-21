@@ -111,7 +111,7 @@ export function MobileFilterBottomSheet({
                     <MapTrifold size={16} weight="bold" aria-hidden="true" />
                   ) : item === "Saved" ? (
                     <Star size={16} weight="bold" aria-hidden="true" />
-                  ) : item === "Latest" ? (
+                  ) : item === "Fresh" ? (
                     <Lightning size={16} weight="bold" aria-hidden="true" />
                   ) : null}
                   <span>{kindFilterLabel(item, lang)}</span>

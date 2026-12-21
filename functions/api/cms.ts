@@ -1,4 +1,5 @@
 import { requireAdmin, type AdminAuthEnv } from "../../lib/admin-auth.ts";
+import { sanitizeFreshPicks, type FreshPick } from "../../lib/fresh-picks.ts";
 
 type D1Statement = {
   bind(...values: unknown[]): D1Statement;
@@ -91,6 +92,7 @@ async function loadCmsState(db: D1Database) {
     let overrides: { sv: Record<string, string>; en: Record<string, string> } = { sv: {}, en: {} };
     let images: Record<string, string> = {};
     let merchItems: unknown[] | null = null;
+    let freshPicks: FreshPick[] = [];
     let updatedAt: string | null = null;
 
     for (const row of results ?? []) {
@@ -108,15 +110,17 @@ async function loadCmsState(db: D1Database) {
           images = sanitizeImagesMap(parsed);
         } else if (row.key === "merch_items" && Array.isArray(parsed)) {
           merchItems = parsed;
+        } else if (row.key === "fresh_picks") {
+          freshPicks = sanitizeFreshPicks(parsed);
         }
       } catch {
         // Ignore malformed JSON row
       }
     }
 
-    return { overrides, images, merchItems, updatedAt };
+    return { overrides, images, merchItems, freshPicks, updatedAt };
   } catch {
-    return { overrides: { sv: {}, en: {} }, images: {}, merchItems: null, updatedAt: null };
+    return { overrides: { sv: {}, en: {} }, images: {}, merchItems: null, freshPicks: [], updatedAt: null };
   }
 }
 
@@ -141,7 +145,7 @@ export async function onRequestGet(context: EventContext<Env>) {
   const db = context.env.DB as D1Database | undefined;
   if (!db) {
     return Response.json(
-      { source: "unavailable", overrides: { sv: {}, en: {} }, images: {}, merchItems: null, updatedAt: null },
+      { source: "unavailable", overrides: { sv: {}, en: {} }, images: {}, merchItems: null, freshPicks: [], updatedAt: null },
       { headers: jsonHeaders },
     );
   }
@@ -218,6 +222,14 @@ export async function onRequestPost(context: EventContext<Env>) {
     } else {
       return Response.json({ error: "merchItems must be an array or null." }, { status: 400, headers: jsonHeaders });
     }
+  }
+
+  if (Object.prototype.hasOwnProperty.call(body, "freshPicks")) {
+    const rawPicks = body.freshPicks;
+    if (rawPicks !== null && !Array.isArray(rawPicks)) {
+      return Response.json({ error: "freshPicks must be an array or null." }, { status: 400, headers: jsonHeaders });
+    }
+    await upsertCmsKey(db, "fresh_picks", rawPicks === null ? null : sanitizeFreshPicks(rawPicks), updatedAt);
   }
 
   const state = await loadCmsState(db);
