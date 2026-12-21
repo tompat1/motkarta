@@ -171,15 +171,26 @@ test.describe("Mobile Full User Flows", () => {
     await mapTab.click();
     await expect(bottomSheet).not.toHaveClass(/is-expanded/);
     await expect(bottomSheet).toHaveClass(/is-hidden/);
-    const restorePill = page.locator(".mobile-restore-sheet-pill");
-    await expect(restorePill).toBeVisible();
+    // The floating "Visa lista" pill is gone: the Map tab itself now offers the list.
+    await expect(page.locator(".mobile-restore-sheet-pill")).toHaveCount(0);
+    await expect(mapTab).toHaveAttribute("data-shows", "list");
+    await expect(mapTab).toContainText(/Lista|List/);
 
-    // 3. Restoring brings the sheet back
-    await restorePill.click();
+    // 3. Tapping the tab again opens the list, and the tab flips back to Map
+    await mapTab.click();
     await expect(bottomSheet).not.toHaveClass(/is-hidden/);
+    await expect(bottomSheet).toHaveClass(/is-expanded/);
+    await expect(mapTab).toHaveAttribute("data-shows", "map");
+    await expect(mapTab).toContainText(/Kartan|Map/);
+    await expect(mapTab).toHaveClass(/is-active/);
+
+    // ...and once more returns to the map
+    await mapTab.click();
+    await expect(bottomSheet).toHaveClass(/is-hidden/);
+    await expect(mapTab).toHaveAttribute("data-shows", "list");
 
     // 5. When place slide-up is active on map, Map button closes it immediately
-    await viewToggleBtn.click();
+    await mapTab.click();
     const firstCard = page.locator(".mobile-photo-card").first();
     await expect(firstCard).toBeVisible({ timeout: 10000 });
     const cardTitle = firstCard.locator("h2").first();

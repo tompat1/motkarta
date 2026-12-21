@@ -19500,9 +19500,8 @@ footer {
   right: 0;
   height: calc(62px + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: #ffffff;
-  border-top: 1px solid #e2e8f0;
-  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.05);
+  background: var(--color-white, #fffdf8);
+  border-top: 1px solid var(--color-mist, #d8d4cb);
   display: flex;
   align-items: stretch;
   justify-content: space-around;
@@ -19515,17 +19514,20 @@ footer {
   }
 }
 
+/* Every tab uses the same monoline icon; state is colour plus the square bar, never a fill swap. */
 .mobile-toolbar-tab {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 4px;
+  min-height: 44px;
   background: none;
   border: none;
-  padding: 6px 0;
+  padding: 6px 0 8px;
   cursor: pointer;
-  color: #64748b;
+  color: var(--color-charcoal, #2b2b2b);
   position: relative;
   transition: color 0.15s ease;
   -webkit-tap-highlight-color: transparent;
@@ -19535,12 +19537,13 @@ footer {
   transform: scale(0.96);
 }
 
-.mobile-toolbar-tab.is-active {
-  color: #1a73e8;
+.mobile-toolbar-tab:focus-visible {
+  outline: 2px solid var(--color-water, #326bff);
+  outline-offset: -4px;
 }
 
-.mobile-tab-discover-active .mobile-toolbar-tab[data-tab="discover"].is-active {
-  color: #e53935;
+.mobile-toolbar-tab.is-active {
+  color: var(--color-water, #326bff);
 }
 
 .mobile-toolbar-icon-wrap {
@@ -19548,19 +19551,28 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.mobile-toolbar-icon-wrap svg {
+  display: block;
+  width: 24px;
+  height: 24px;
 }
 
 .mobile-toolbar-badge {
   position: absolute;
-  top: -4px;
-  right: -10px;
-  background: #2563eb;
-  color: #ffffff;
+  top: -5px;
+  right: -11px;
+  background: var(--color-ink, #111111);
+  color: var(--color-white, #fffdf8);
+  font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
   min-width: 16px;
   height: 16px;
-  border-radius: 9999px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -19571,21 +19583,22 @@ footer {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.01em;
-  margin-top: 3px;
   line-height: 1;
 }
 
 .mobile-toolbar-active-indicator {
   position: absolute;
-  bottom: 4px;
-  width: 28px;
-  height: 3px;
-  border-radius: 999px;
-  background: #1a73e8;
+  top: 0;
+  width: 32px;
+  height: 2px;
+  border-radius: 0;
+  background: var(--color-water, #326bff);
 }
 
-.mobile-tab-discover-active .mobile-toolbar-tab[data-tab="discover"] .mobile-toolbar-active-indicator {
-  background: #e53935;
+@media (prefers-reduced-motion: reduce) {
+  .mobile-toolbar-tab:active {
+    transform: none;
+  }
 }
 
 /* 2. Mobile Place Slide-Up Preview Sheet */
@@ -21129,26 +21142,6 @@ body.is-drawer-open .site-utilities > * {
     pointer-events: none;
   }
 
-  .mobile-restore-sheet-pill {
-    position: fixed;
-    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 940;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
-    background: var(--color-ink, #111111);
-    color: var(--color-paper, #f9f7f1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    cursor: pointer;
-    white-space: nowrap;
-  }
 
   .mobile-bottom-sheet.is-expanded {
     height: calc(100dvh - 156px - env(safe-area-inset-bottom, 0px));

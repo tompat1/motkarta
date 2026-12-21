@@ -929,6 +929,12 @@ function AppContent({
         if (typeof window !== "undefined") {
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
+      } else if (tab === "map" && mobileTab === "map" && mobileViewMode === "map") {
+        // The map tab is the map/list switch: on the map it opens the list.
+        setIsMobileBottomSheetHidden(false);
+        setConciergeAnswerCollapsed(true);
+        setSelected(null);
+        setMobileViewMode("list");
       } else if (tab === "map") {
         setActiveDesktopNav("map");
         setMobileViewMode("map");
@@ -979,7 +985,7 @@ function AppContent({
         scrollToMapWorkspace();
       }
     },
-    [kind, mode, scrollToMapWorkspace, selectKindFilter]
+    [kind, mobileTab, mobileViewMode, mode, scrollToMapWorkspace, selectKindFilter]
   );
 
   const [isSourcesLoading, setIsSourcesLoading] = useState(false);
@@ -5827,17 +5833,6 @@ function AppContent({
         askingLabel={conciergeProgress.currentStep.label}
       />
 
-      {isMobileBottomSheetHidden && mobileTab !== "discover" ? (
-        <button
-          type="button"
-          className="mobile-restore-sheet-pill"
-          onClick={() => setIsMobileBottomSheetHidden(false)}
-          aria-label={lang === "sv" ? "Visa lista" : "Show list"}
-        >
-          <CaretUp size={14} weight="bold" />
-          <span>{lang === "sv" ? "Visa lista" : "Show list"}</span>
-        </button>
-      ) : null}
 
       {renderFloatingConciergeDock()}
 
@@ -5845,6 +5840,7 @@ function AppContent({
         activeTab={mobileTab}
         onSelectTab={handleSelectMobileTab}
         savedCount={savedPlaceIds.length}
+        mapShowsList={mobileTab === "map" && mobileViewMode === "map"}
         lang={lang}
       />
 
