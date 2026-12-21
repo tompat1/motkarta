@@ -157,6 +157,12 @@ Every change touching mobile viewports must be verified against the following te
 
 ---
 
+## 5b. Bottom Toolbar & Floating Controls (`MobileAppToolbar.tsx`)
+
+- **Map tab is the map/list switch.** On a clear map (no place preview or detail open) it shows `ListBullets` + "Lista" and opens the list; in the list it shows `MapTrifold` + "Kartan" and returns to the map. With a preview open, the first tap only clears it. The tab carries `data-shows="list" | "map"`. There is no floating "Visa lista" pill.
+- **Icons:** one monoline weight (Phosphor regular, 1.5px at 24px) in every state, no fill swap. Active = Water + a 2px square bar on top; inactive = Charcoal. Pärlor uses the custom `GemIcon` (Phosphor geometry; Phosphor's `Diamond` reads as a road sign and `Sparkle` is the concierge mark).
+- **One concierge control on mobile:** the ✦ button in the search bar. The floating "Fråga oss" bubble is hidden below 769px; the contact form opens from ☰ → "Prata med oss" and drops its concierge tab there. Desktop keeps the bubble.
+
 ## 6. Mobile Map Basemap & Place Selection Behavior
 
 ### CARTO Voyager Raster Tiles

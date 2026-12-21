@@ -20999,7 +20999,7 @@ body.is-drawer-open .site-utilities > * {
   }
 
   .mobile-type-filters .quick-filter-pill.is-active {
-    background: #2563eb;
+    background: var(--color-water, #326bff);
     border-color: #ffffff;
     color: #ffffff;
   }
@@ -21262,10 +21262,21 @@ body.is-drawer-open .site-utilities > * {
     height: 42px;
   }
 
+  /* One concierge control on mobile: the ✦ in the search bar. The floating bubble goes;
+     the contact form opens from the ☰ menu ("Prata med oss") and drops its concierge tab. */
   .contact-toggle {
-    min-height: 42px;
-    padding: 0 14px;
-    font-size: 11px;
+    display: none;
+  }
+
+  .contact-panel-tab-concierge {
+    display: none;
+  }
+
+  .site-utilities .contact-panel {
+    position: fixed;
+    right: 14px;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    width: calc(100vw - 28px);
   }
 
   .mobile-empty-reset-inline-btn {

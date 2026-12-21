@@ -9,6 +9,11 @@ interface SiteUtilitiesProps {
   popularPrompts?: string[];
   asking?: boolean;
   askingLabel?: string;
+  /**
+   * Bumped to open the contact form from elsewhere (the mobile menu). On mobile the
+   * floating "Fråga oss" bubble is hidden: concierge lives in the search bar there.
+   */
+  contactRequest?: number;
 }
 
 export function SiteUtilities({
@@ -18,6 +23,7 @@ export function SiteUtilities({
   popularPrompts = [],
   asking = false,
   askingLabel,
+  contactRequest = 0,
 }: SiteUtilitiesProps) {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -62,6 +68,12 @@ export function SiteUtilities({
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  useEffect(() => {
+    if (!contactRequest) return;
+    setActiveChatTab("contact");
+    setIsContactOpen(true);
+  }, [contactRequest]);
 
   // Close contact panel when clicking outside
   useEffect(() => {
@@ -196,7 +208,7 @@ export function SiteUtilities({
                     type="button"
                     role="tab"
                     aria-selected={activeChatTab === "concierge"}
-                    className={`contact-panel-tab ${activeChatTab === "concierge" ? "is-active" : ""}`}
+                    className={`contact-panel-tab contact-panel-tab-concierge ${activeChatTab === "concierge" ? "is-active" : ""}`}
                     onClick={() => {
                       cancelPendingContactClose();
                       setActiveChatTab("concierge");

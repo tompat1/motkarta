@@ -114,6 +114,7 @@ import {
   Check,
   Clock,
   CaretUp,
+  ChatTeardropText,
   CaretDown,
   CircleNotch,
   Coffee,
@@ -348,6 +349,7 @@ function AppContent({
     }
   };
   const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false);
+  const [contactRequest, setContactRequest] = useState(0);
   const [mobileRankSheet, setMobileRankSheet] = useState<RankSheetType>(null);
   const [isPlaceDetailOpen, setIsPlaceDetailOpen] = useState(false);
   const [mapCardFeedbackType, setMapCardFeedbackType] = useState<"up" | "down" | null>(null);
@@ -4040,7 +4042,7 @@ function AppContent({
                         <button
                           key={item}
                           type="button"
-                          className={`quick-filter-pill ${isActive ? "is-active" : ""}`}
+                          className={`quick-filter-pill ${item === "Fresh" ? "is-editorial-cat" : ""} ${isActive ? "is-active" : ""}`}
                           aria-pressed={isActive}
                           onClick={() => {
                             if (item === "All places") {
@@ -5684,6 +5686,17 @@ function AppContent({
               </button>
               <button
                 type="button"
+                className="mobile-menu-action-btn mobile-menu-contact-btn"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  setContactRequest((count) => count + 1);
+                }}
+              >
+                <ChatTeardropText size={18} weight="bold" />
+                <span>{lang === "sv" ? "Prata med oss" : "Talk to us"}</span>
+              </button>
+              <button
+                type="button"
                 className="mobile-menu-action-btn"
                 onClick={() => {
                   setIsMobileMenuOpen(false);
@@ -5817,6 +5830,7 @@ function AppContent({
 
       <SiteUtilities
         lang={lang}
+        contactRequest={contactRequest}
         isDrawerOpen={isPlaceDetailOpen || isFilterSheetOpen || Boolean(mobileRankSheet) || isMobileMenuOpen}
         onAskConcierge={(promptText) => {
           setQuery(promptText);
