@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { FreshPickPill } from "./FreshPicks";
 import { Star } from "@phosphor-icons/react";
 import type { ScoredPlace } from "../../lib/scoring";
 import type { Language, Mode } from "../app/shared";
@@ -37,6 +38,8 @@ type PlaceResultListProps = {
   onToggleSave: (id: number) => void;
   /** "Why this place appears" line; replaces the source badges when present. */
   reasonFor?: (place: ScoredPlace) => string | null;
+  /** Shows the "Färskt tips" pill outside the Fresh view. */
+  isFreshPick?: (place: ScoredPlace) => boolean;
 };
 
 export function PlaceResultList({
@@ -56,6 +59,7 @@ export function PlaceResultList({
   onSelectPlace,
   onToggleSave,
   reasonFor,
+  isFreshPick,
 }: PlaceResultListProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const { visibleItems, startIndex, totalHeight, offsetY } = useWindowedList({
@@ -174,9 +178,12 @@ export function PlaceResultList({
                   <strong>{place.name}</strong>
                   {reasonFor?.(place) ? (
                     <em className="place-fresh-reason">{reasonFor(place)}</em>
-                  ) : verifiedSources.length > 0 ? (
+                  ) : verifiedSources.length > 0 || isFreshPick?.(place) ? (
                     <div className="place-result-verified-badges">
-                      <VerifiedSourceBadgeList sources={verifiedSources} lang={lang} maxVisible={2} variant="pill" />
+                      {isFreshPick?.(place) ? <FreshPickPill lang={lang} /> : null}
+                      {verifiedSources.length > 0 ? (
+                        <VerifiedSourceBadgeList sources={verifiedSources} lang={lang} maxVisible={isFreshPick?.(place) ? 1 : 2} variant="pill" />
+                      ) : null}
                     </div>
                   ) : null}
                 </span>

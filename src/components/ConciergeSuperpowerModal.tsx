@@ -122,6 +122,7 @@ export function ConciergeSuperpowerModal({
   onAddPlace,
   onAddReview,
   onAddPhoto,
+  onAdminPlaceCreated,
   onRatePlace,
   onAddSource,
   lang = "sv",
@@ -137,6 +138,8 @@ export function ConciergeSuperpowerModal({
   ) => void;
   onAddReview: (placeId: number, review: { author: string; rating: number; content: string; source: "Community Submission" }) => void;
   onAddPhoto: (placeId: number, photo: { url: string; thumbnailUrl: string; caption: string; credit?: string }) => void;
+  /** Admin fast-track: a venue created straight into the catalog. */
+  onAdminPlaceCreated?: (place: PlaceInput) => void;
   onRatePlace: (placeId: number, rating: number) => void;
   onAddSource?: (source: CuratedSource) => void;
   lang?: Language;
@@ -930,7 +933,7 @@ export function ConciergeSuperpowerModal({
           </form>
         )}
 
-        {mode === "fresh_pick" && <FreshPickManager places={places} activePlace={activePlace} lang={lang} />}
+        {mode === "fresh_pick" && <FreshPickManager places={places} activePlace={activePlace} lang={lang} onPlaceCreated={onAdminPlaceCreated} />}
 
         {mode === "add_source" && (
           <form className="superpower-form" onSubmit={handleSubmitSource}>

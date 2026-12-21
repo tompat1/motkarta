@@ -292,6 +292,20 @@ hidden-gem/mainstream training labels.
 Human labels require reviewer time and context. Preserve timestamp, notes,
 lifecycle transition and label export version.
 
+### Admin add-and-fast-track (2026-12-22)
+
+`create_place` from the Fresh picks window writes `candidate_source_type =
+'admin_entry'`, `lifecycle_state = 'verified'` and `validation_label = NULL`
+(sent as an explicit `null`; omitting the field keeps the editor's
+`known_hidden_gem` default). A fast-track is an editorial pick, not a
+hidden-gem or mainstream judgement, so it adds no human label to the review
+label export. Source evidence comes only from admin-confirmed matches
+against our saved curated lists, re-verified on the server:
+`evidence_sources.source_type` is `specialist_guide`, `editorial` or
+`curated_listing`; `source_name` is the source's own name; `captured_at` is the
+list's scrape date; `summary` names the matched list entry. See
+`docs/ml/architecture.md` ("Adding a new place straight into Fresh picks").
+
 ## Privacy and retention
 
 - Use rotating pseudonymous identifiers.

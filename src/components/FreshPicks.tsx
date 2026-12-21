@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Lightning, Check, X } from "@phosphor-icons/react";
+import { Lightning, Check, Plus, X } from "@phosphor-icons/react";
 import {
   FRESH_PICK_TTL_DAYS,
   activeFreshPicks,
@@ -10,6 +10,7 @@ import type { PlaceInput } from "../../lib/scoring";
 import type { Language } from "../app/shared";
 import { useOptionalCms } from "../app/cms";
 import { SearchablePlaceSelect } from "./SearchablePlaceSelect";
+import { FreshPlaceAdd } from "./FreshPlaceAdd";
 
 type PickablePlace = { id: number; idNamespace?: string; name: string };
 
@@ -76,6 +77,16 @@ export function FreshPicksPanel({ lang, onShowAll }: { lang: Language; onShowAll
   );
 }
 
+/** "Färskt tips" pill on a card or detail sheet; pairs with the source pills. */
+export function FreshPickPill({ lang }: { lang: Language }) {
+  return (
+    <span className="fresh-pick-pill">
+      <Lightning size={11} weight="bold" aria-hidden="true" />
+      {lang === "sv" ? "Färskt tips" : "Fresh pick"}
+    </span>
+  );
+}
+
 /**
  * Admin fast-track manager, opened from the + contribute menu. Pick a place
  * (preset to the place being viewed), pin it, and tidy the current pins. The
@@ -85,14 +96,41 @@ export function FreshPickManager({
   places,
   activePlace,
   lang,
+  onPlaceCreated,
 }: {
   places: PlaceInput[];
   activePlace: PlaceInput | null;
   lang: Language;
+  /** Adds an admin-created venue to the live catalog; enables "add a new place". */
+  onPlaceCreated?: (place: PlaceInput) => void;
 }) {
   const cms = useOptionalCms();
   const [selectedPlaceId, setSelectedPlaceId] = useState<number>(activePlace?.id ?? places[0]?.id ?? 0);
+  const [addingName, setAddingName] = useState<string | null>(null);
+  const [lastQuery, setLastQuery] = useState("");
   if (!cms?.isCmsAdmin) return null;
+
+  if (addingName !== null && onPlaceCreated) {
+    return (
+      <FreshPlaceAdd
+        places={places}
+        initialName={addingName}
+        lang={lang}
+        onCancel={() => setAddingName(null)}
+        onPinExisting={(place) => {
+          setSelectedPlaceId(place.id);
+          if (!cms.isFreshPicked(place)) cms.toggleFreshPick(place);
+          setAddingName(null);
+        }}
+        onCreated={(place) => {
+          onPlaceCreated(place);
+          cms.toggleFreshPick(place);
+          setSelectedPlaceId(place.id);
+          setAddingName(null);
+        }}
+      />
+    );
+  }
 
   const now = Date.now();
   const pins = activeFreshPicks(cms.freshPicks, now);
@@ -117,7 +155,16 @@ export function FreshPickManager({
         lang={lang}
         label={lang === "sv" ? "Välj ställe" : "Select place"}
         required
+        onQueryChange={setLastQuery}
+        onAddNew={onPlaceCreated ? (query) => setAddingName(query) : undefined}
+        addNewLabel={(query) => (lang === "sv" ? `Lägg till "${query}" som nytt ställe` : `Add "${query}" as a new place`)}
       />
+      {onPlaceCreated ? (
+        <button type="button" className="fresh-pick-add-new" onClick={() => setAddingName(lastQuery.trim())}>
+          <Plus size={14} weight="bold" aria-hidden="true" />
+          {lang === "sv" ? "Finns inte på kartan? Lägg till nytt ställe" : "Not on the map? Add a new place"}
+        </button>
+      ) : null}
       <button type="submit" className="superpower-submit-btn" disabled={!selected}>
         {selectedPicked ? <X size={16} weight="bold" aria-hidden="true" /> : <Lightning size={16} weight="bold" aria-hidden="true" />}
         {selectedPicked

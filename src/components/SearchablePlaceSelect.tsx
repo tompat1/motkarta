@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo, useId } from "react";
+import React, { useState, useRef, useEffect, useMemo, useId, useCallback } from "react";
 import type { PlaceInput } from "../../lib/scoring";
 import type { Language } from "../app/shared";
 import { CaretDown, Check, MagnifyingGlass, X } from "@phosphor-icons/react";
@@ -10,6 +10,10 @@ export interface SearchablePlaceSelectProps {
   lang?: Language;
   label?: string;
   required?: boolean;
+  /** Offered in the "no match" row, e.g. the admin's "add as a new place". */
+  onAddNew?: (query: string) => void;
+  addNewLabel?: (query: string) => string;
+  onQueryChange?: (query: string) => void;
 }
 
 export function SearchablePlaceSelect({
@@ -19,9 +23,18 @@ export function SearchablePlaceSelect({
   lang = "sv",
   label,
   required = false,
+  onAddNew,
+  addNewLabel,
+  onQueryChange,
 }: SearchablePlaceSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQueryState] = useState("");
+  const onQueryChangeRef = useRef(onQueryChange);
+  onQueryChangeRef.current = onQueryChange;
+  const setSearchQuery = useCallback((value: string) => {
+    setSearchQueryState(value);
+    onQueryChangeRef.current?.(value);
+  }, []);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
   // Unique ids so several pickers can share a page and screen readers can
   // follow the highlighted option (aria-activedescendant).
@@ -82,7 +95,8 @@ export function SearchablePlaceSelect({
     function handleClickOutside(event: MouseEvent | TouchEvent) {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setIsOpen(false);
-        setSearchQuery("");
+        // Clear quietly: the parent keeps the last typed text (e.g. for "add as new place").
+        setSearchQueryState("");
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -121,6 +135,9 @@ export function SearchablePlaceSelect({
         handleSelect(filteredPlaces[highlightedIndex].id);
       } else if (filteredPlaces.length > 0) {
         handleSelect(filteredPlaces[0].id);
+      } else if (onAddNew && searchQuery.trim()) {
+        setIsOpen(false);
+        onAddNew(searchQuery.trim());
       }
     } else if (e.key === "Escape") {
       e.preventDefault();
@@ -302,6 +319,19 @@ export function SearchablePlaceSelect({
                 {lang === "sv"
                   ? `Inga ställen matchar "${searchQuery}"`
                   : `No places match "${searchQuery}"`}
+                {onAddNew && searchQuery.trim() ? (
+                  <button
+                    type="button"
+                    className="searchable-place-add-new"
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => {
+                      setIsOpen(false);
+                      onAddNew(searchQuery.trim());
+                    }}
+                  >
+                    {addNewLabel ? addNewLabel(searchQuery.trim()) : lang === "sv" ? `Lägg till "${searchQuery.trim()}"` : `Add "${searchQuery.trim()}"`}
+                  </button>
+                ) : null}
               </li>
             )}
           </ul>

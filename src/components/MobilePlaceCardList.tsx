@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { FreshPickPill } from "./FreshPicks";
 import { LIST_SCROLL_BATCH_SIZE } from "../app/map-bounds";
 import {
   MapPin,
@@ -41,6 +42,8 @@ interface MobilePlaceCardListProps {
   onResetFilters?: () => void;
   /** "Why this place appears" line; replaces the source badges when present. */
   reasonFor?: (place: ScoredPlace) => string | null;
+  /** Shows the "Färskt tips" pill outside the Fresh view. */
+  isFreshPick?: (place: ScoredPlace) => boolean;
 }
 
 export function MobilePlaceCardList({
@@ -55,6 +58,7 @@ export function MobilePlaceCardList({
   onToggleSave,
   onResetFilters,
   reasonFor,
+  isFreshPick,
 }: MobilePlaceCardListProps) {
   const [photoMap, setPhotoMap] = useState<Record<number, string | null>>({});
   const listRef = useRef<HTMLDivElement>(null);
@@ -246,10 +250,14 @@ export function MobilePlaceCardList({
                   const reason = reasonFor?.(place);
                   if (reason) return <p className="mobile-photo-card-fresh-reason">{reason}</p>;
                   const verifiedSources = getPlaceVerifiedSources(place);
-                  if (verifiedSources.length === 0) return null;
+                  const fresh = isFreshPick?.(place) ?? false;
+                  if (verifiedSources.length === 0 && !fresh) return null;
                   return (
-                    <div style={{ marginBottom: "6px" }}>
-                      <VerifiedSourceBadgeList sources={verifiedSources} lang={lang} maxVisible={2} variant="pill" />
+                    <div className="mobile-photo-card-pills">
+                      {fresh ? <FreshPickPill lang={lang} /> : null}
+                      {verifiedSources.length > 0 ? (
+                        <VerifiedSourceBadgeList sources={verifiedSources} lang={lang} maxVisible={fresh ? 1 : 2} variant="pill" />
+                      ) : null}
                     </div>
                   );
                 })()}

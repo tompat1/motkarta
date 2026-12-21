@@ -2,6 +2,9 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import fs from "node:fs";
 import path from "node:path";
+import { confirmedSourceHits } from "./lib/place-lookup.ts";
+import { CURATED_SOURCE_LISTS } from "./lib/curated-source-lists.ts";
+import { mockGeocode, nominatimSearchUrl, parseNominatimResults } from "./lib/geocode.ts";
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
@@ -209,6 +212,56 @@ function viteAdminDevPlugin(): Plugin {
               exportLogAvailable: false,
             }),
           );
+        }
+
+        if (pathname === "/api/admin/geocode") {
+          const q = url.searchParams.get("q") ?? "";
+          if (process.env.MOTKARTA_E2E) {
+            res.statusCode = 200;
+            return res.end(JSON.stringify({ results: mockGeocode(q) }));
+          }
+          fetch(nominatimSearchUrl(q), { headers: { "user-agent": "Motkarta-admin/1.0", accept: "application/json" } })
+            .then((response) => response.json())
+            .then((rows) => {
+              res.statusCode = 200;
+              res.end(JSON.stringify({ results: parseNominatimResults(rows) }));
+            })
+            .catch(() => {
+              res.statusCode = 502;
+              res.end(JSON.stringify({ error: "Address lookup is unavailable right now.", results: [] }));
+            });
+          return;
+        }
+
+        if (pathname === "/api/admin/candidates" && req.method === "POST") {
+          // Local Vite has no D1: echo create_place so the admin add-and-fast-track flow runs end to end.
+          let body = "";
+          req.on("data", (chunk) => (body += chunk));
+          req.on("end", () => {
+            let payload: Record<string, unknown> = {};
+            try { payload = JSON.parse(body || "{}"); } catch { /* empty */ }
+            if (payload.action !== "create_place") {
+              res.statusCode = 200;
+              return res.end(JSON.stringify({ success: true }));
+            }
+            const name = String(payload.name ?? "").trim();
+            const area = String(payload.area ?? "Stockholm").trim() || "Stockholm";
+            const hits = confirmedSourceHits({ name, area }, Array.isArray(payload.sourceHitIds) ? payload.sourceHitIds : [], CURATED_SOURCE_LISTS);
+            const id = Date.now();
+            res.statusCode = 200;
+            res.end(JSON.stringify({
+              success: true,
+              candidate: {
+                id, name, area, kind: payload.kind ?? "Restaurant",
+                address: payload.address ?? null, website: payload.website ?? null, note: payload.note ?? "",
+                latitude: payload.latitude ?? 59.3293, longitude: payload.longitude ?? 18.0686,
+                lifecycleState: "verified", candidateSourceType: "admin_entry",
+                sourceHits: hits.map((hit) => ({ sourceId: hit.sourceId, evidenceName: hit.evidenceName, evidenceType: hit.evidenceType, url: hit.url, scrapedAt: hit.scrapedAt })),
+                createdAt: new Date().toISOString(),
+              },
+            }));
+          });
+          return;
         }
 
         if (pathname === "/api/admin/candidates") {

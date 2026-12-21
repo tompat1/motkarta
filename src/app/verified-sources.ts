@@ -16,6 +16,7 @@ export function getPlaceVerifiedSources(
   place: {
     tags?: string[];
     sourceFacts?: Array<{ source?: string; verification?: string }>;
+    evidenceSources?: Array<{ name?: string }>;
     sourceName?: string;
     evidenceLabel?: string;
     evidence?: unknown;
@@ -38,6 +39,8 @@ export function getPlaceVerifiedSources(
     : [];
   const facts = [
     ...(place.sourceFacts || []).map((f) => (f.source || "").toLowerCase()),
+    // Every D1 evidence row, not just the three names folded into evidenceLabel.
+    ...(place.evidenceSources || []).map((e) => (e?.name || "").toLowerCase()),
     (place.sourceName || "").toLowerCase(),
     (place.evidenceLabel || "").toLowerCase(),
     ...evidenceEntries,

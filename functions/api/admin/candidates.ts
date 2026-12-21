@@ -18,6 +18,8 @@ import { resolveStockholmRegion } from "../../../lib/stockholm-regions.ts";
 import { normalize } from "../../../lib/concierge/facts.ts";
 import { isExcludedCatalogPlace } from "../../../lib/catalog-exclusions.ts";
 import { getPlaceVerifiedSources } from "../../../src/app/verified-sources.ts";
+import { confirmedSourceHits, findCatalogMatches, type CuratedSourceHit } from "../../../lib/place-lookup.ts";
+import { CURATED_SOURCE_LISTS } from "../../../lib/curated-source-lists.ts";
 
 type D1RunResult = {
   success?: boolean;
@@ -428,12 +430,52 @@ async function createPlace(db: D1Database, payload: Record<string, unknown>, val
       { headers: jsonHeaders, status: 400 },
     );
   }
-  const validationLabel = rawValidationLabel ?? "known_hidden_gem";
+  // An explicit null means "no judgement" (the Fresh picks fast-track): no label is
+  // stored or exported. Omitting the field keeps the editor's historic default.
+  const validationLabel = payload.validationLabel === null ? null : rawValidationLabel ?? "known_hidden_gem";
   const rawPriceLevel = normalizePriceLevel(payload.priceLevel ?? payload.price_level);
   if (rawPriceLevel === "invalid") {
     return Response.json({ error: "Invalid price level." }, { headers: jsonHeaders, status: 400 });
   }
   const priceLevel = rawPriceLevel;
+
+  // "Is it already here?" Every lifecycle state counts, so a removed or candidate
+  // venue is reopened instead of duplicated. The admin can override after checking.
+  if (payload.allowDuplicate !== true) {
+    const existing = await db
+      .prepare("SELECT id, name, district AS area, address, latitude, longitude, lifecycle_state AS lifecycleState FROM establishments")
+      .all<{ id: number; name: string; area: string | null; address: string | null; latitude: number | null; longitude: number | null; lifecycleState: string | null }>();
+    const hasPin = typeof payload.latitude === "number" && typeof payload.longitude === "number";
+    const matches = findCatalogMatches(
+      { name, area, latitude: hasPin ? lat : null, longitude: hasPin ? lng : null },
+      (existing.results ?? []).map((row) => ({ ...row, area: row.area ?? undefined, address: row.address ?? undefined, lifecycleState: row.lifecycleState ?? undefined })),
+    ).filter((match) => match.match !== "similar");
+    if (matches.length) {
+      const first = matches[0].place;
+      return Response.json(
+        {
+          error: `"${first.name}" (${first.area ?? "Stockholm"}) finns redan i katalogen.`,
+          duplicate: true,
+          matches: matches.map((match) => ({
+            id: match.place.id,
+            name: match.place.name,
+            area: match.place.area ?? null,
+            lifecycleState: match.place.lifecycleState ?? null,
+            match: match.match,
+            distanceM: match.distanceM,
+          })),
+        },
+        { headers: jsonHeaders, status: 409 },
+      );
+    }
+  }
+
+  // Only source hits a fresh scan of our saved lists still returns are recorded.
+  const sourceHits: CuratedSourceHit[] = confirmedSourceHits(
+    { name, area },
+    Array.isArray(payload.sourceHitIds) ? payload.sourceHitIds : [],
+    CURATED_SOURCE_LISTS,
+  );
 
   const now = new Date().toISOString();
   const newId = Date.now();
@@ -461,6 +503,25 @@ async function createPlace(db: D1Database, payload: Record<string, unknown>, val
     .bind(newId, now)
     .run()
     .catch(() => {});
+
+  for (const hit of sourceHits) {
+    await db
+      .prepare(
+        `INSERT INTO evidence_sources (establishment_id, source_type, source_name, url, confidence, captured_at, summary)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`
+      )
+      .bind(
+        newId,
+        hit.evidenceType,
+        hit.evidenceName,
+        hit.url,
+        hit.evidenceType === "specialist_guide" ? 0.9 : hit.evidenceType === "editorial" ? 0.8 : 0.5,
+        hit.scrapedAt,
+        `Listad i ${hit.label}: ${hit.entryName}${hit.detail ? ` · ${hit.detail}` : ""}. Bekräftad av admin vid tillägg.`,
+      )
+      .run()
+      .catch(() => {});
+  }
 
   if (typeof payload.cuisine === "string" && payload.cuisine.trim()) {
     await syncEstablishmentCuisineTags(db, newId, payload.cuisine.trim()).catch(() => {});
@@ -501,8 +562,9 @@ async function createPlace(db: D1Database, payload: Record<string, unknown>, val
         mergedIntoEstablishmentId: null,
         updatedAt: now,
         createdAt: now,
-        evidenceCount: 1,
-        evidenceSourceTypes: "admin_entry",
+        evidenceCount: 1 + sourceHits.length,
+        evidenceSourceTypes: ["admin_entry", ...sourceHits.map((hit) => hit.evidenceType)].join(","),
+        sourceHits: sourceHits.map((hit) => ({ sourceId: hit.sourceId, evidenceName: hit.evidenceName, evidenceType: hit.evidenceType, url: hit.url, scrapedAt: hit.scrapedAt })),
         latestEvidenceAt: now,
         possibleDuplicateCount: 0,
         possibleDuplicates: "",

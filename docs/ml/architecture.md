@@ -184,6 +184,60 @@ back to crawl dates and the "kontrollerad" wording. Next safe step: record
 the edition, award or article date per GT item from the source itself, then
 hand-check the top 10 again.
 
+#### Adding a new place straight into Fresh picks (admin, December 2026)
+
+From the "Snabbspåra till Färska tips" window an admin can add a venue that is
+not on the map yet ("Lägg till 'X' som nytt ställe"). It is one form
+(`src/components/FreshPlaceAdd.tsx`): name, type, address with a draggable pin,
+optional website and a one-line note. Saving creates the venue and pins it for
+45 days.
+
+Before saving, two checks run as the admin types (`lib/place-lookup.ts`):
+
+- **On the map:** `findCatalogMatches` compares the name against every loaded
+  place and its aliases, ignoring accents and generic words ("Restaurang",
+  "Bar"). It matches whole words, never fragments of letters. A one-word
+  overlap counts only near the pin (150 m) or in the same district. An exact
+  name close by blocks saving and offers "Snabbspåra det" instead. On save,
+  `create_place` repeats the check against every D1 establishment in any
+  lifecycle state (removed and rejected rows too). On a hit it returns 409
+  with the rows, and the admin can override with `allowDuplicate`.
+- **In our sources:** `scanCuratedSources` matches the name against the saved
+  curated source lists (`lib/curated-source-lists.ts`, mirroring `GT_SOURCES`
+  in `scripts/enrich_curated_sources.py` plus Thatsup, City Break, the
+  Specialty Coffee registry and the Visit Stockholm API snapshot). It does not
+  fetch the live sites; the admin sees each list's scrape date. Tasstipset is
+  excluded because it may never create venues.
+
+Data boundaries:
+
+- A source hit is a suggestion, never evidence on its own. Only hits the admin
+  ticks are sent (`sourceHitIds`), and the server keeps only ids that a fresh
+  scan of the same name still returns (`confirmedSourceHits`). A forged id
+  cannot add a source.
+- Confirmed hits become `evidence_sources` rows with the source's own name
+  (so the usual source pill appears) and type `specialist_guide` (Michelin,
+  White Guide, Husa, Burgerdudes, Sveriges Bästa, Restaurangpriset,
+  Specialkaffe), `editorial` (DN, SvD, Allt om Mat, Vagabond, Spotted by Locals,
+  Visit Stockholm) or `curated_listing` (Thatsup, City Break). `captured_at` is
+  the list's scrape date, not the save date.
+- **Handplockat only when a source lists it:** the place qualifies for
+  ★ Handplockat (`isCuratedPlace`) only through a `specialist_guide` or
+  `editorial` row. The admin pick itself (`admin_entry`) is a human label, not
+  independent evidence. `curated_listing` rows show their pill but do not make
+  a place Handplockat.
+- No hidden-gem claim: this flow sends an explicit `validationLabel: null`, so
+  no label is stored (instead of `create_place`'s default `known_hidden_gem`)
+  and nothing reaches the training-label export. The hidden-gem gates decide
+  from evidence as usual.
+- The address lookup (`/api/admin/geocode`, admin only) sends only the typed
+  address to OpenStreetMap Nominatim, bounded to greater Stockholm, under a
+  generic app name. Local and e2e runs use `mockGeocode`.
+
+Every place in Fresh picks also carries a "Färskt tips" pill on cards and in
+the detail sheet outside the Fresh view (`isFreshPick`). Source pills now read
+every `evidenceSources` row, not just the three names in `evidenceLabel`.
+
 Fresh picks only decide membership and order for one filter. They do not change
 scorer versions, Motkarta scores, hidden-gem gates or stored venue data.
 Recommendation events record the filter as `kind = "fresh_picks"`. The

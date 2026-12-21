@@ -1483,6 +1483,9 @@ function AppContent({
     [freshRanking, kind, lang],
   );
 
+  // Outside the Fresh view a pinned or freshly listed place still carries the pill.
+  const isFreshPick = useCallback((place: { id: number; idNamespace?: string }) => freshRanking.has(freshPickKey(place)), [freshRanking]);
+
   const ranked = useMemo(() => {
     const applyConciergeSort = (list: ScoredPlace[]) => {
       if (sortMode === "Motkarta score") return list;
@@ -2524,6 +2527,16 @@ function AppContent({
     }
   }
 
+  // Admin fast-track: the venue is already saved in D1; show it now (and pinned)
+  // without waiting for the next catalog load, which returns the same d1 id.
+  const handleAdminPlaceCreated = (newPlace: PlaceInput) => {
+    const [sanitizedPlace] = sanitizeAndAugmentPlaces([newPlace]);
+    const placeToAdd = sanitizedPlace ?? newPlace;
+    setPlaces((prev) => [placeToAdd, ...prev.filter((place) => !(place.id === placeToAdd.id && place.idNamespace === placeToAdd.idNamespace))]);
+    setSelected(placeToAdd.id);
+    setMapFocusRequest({ id: placeToAdd.id, timestamp: Date.now() });
+  };
+
   const handleAddPlaceSuperpower = (
     newPlace: PlaceInput,
     initialPhoto?: { url: string; thumbnailUrl: string; caption: string; credit?: string },
@@ -2751,6 +2764,7 @@ function AppContent({
             activePlace={active}
             onClose={() => setSuperpowerMode(null)}
             onAddPlace={handleAddPlaceSuperpower}
+          onAdminPlaceCreated={handleAdminPlaceCreated}
             onAddReview={handleAddReviewSuperpower}
             onAddPhoto={handleAddPhotoSuperpower}
             onRatePlace={handleRatePlaceSuperpower}
@@ -4478,6 +4492,7 @@ function AppContent({
                 <MobilePlaceCardList
                   places={listPlaces}
                   reasonFor={freshReasonFor}
+                  isFreshPick={isFreshPick}
                   activePlace={active}
                   savedPlaceIds={savedPlaceIds}
                   likedPlaceIds={likedPlaceIds}
@@ -5170,6 +5185,7 @@ function AppContent({
             <PlaceResultList
               places={listPlaces}
               reasonFor={freshReasonFor}
+                  isFreshPick={isFreshPick}
               activePlace={active}
               savedPlaceIds={savedPlaceIds}
               userLocation={userLocation}
@@ -5373,6 +5389,7 @@ function AppContent({
             setSuperpowerInitialPlaceName(undefined);
           }}
           onAddPlace={handleAddPlaceSuperpower}
+          onAdminPlaceCreated={handleAdminPlaceCreated}
           onAddReview={handleAddReviewSuperpower}
           onAddPhoto={handleAddPhotoSuperpower}
           onRatePlace={handleRatePlaceSuperpower}
@@ -5437,6 +5454,7 @@ function AppContent({
       {active ? (
         <PlaceDetailSheet
           place={active}
+          isFreshPick={isFreshPick(active)}
           isOpen={isPlaceDetailOpen}
           isSaved={savedPlaceIds.includes(active.id)}
           isLiked={likedPlaceIds.includes(active.id)}

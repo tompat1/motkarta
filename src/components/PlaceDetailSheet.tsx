@@ -37,7 +37,7 @@ import { cuisineLabel, cuisineParts, formatDistance, distanceFromPoint, isIntern
 import { LazyPlaceMediaDrawer } from "./LazyPlaceMediaDrawer";
 import { PlaceFeedbackModal } from "./PlaceFeedbackModal";
 import { MotkartaScoreWidget } from "./MotkartaScoreWidget";
-import { FreshPickToggle } from "./FreshPicks";
+import { FreshPickPill, FreshPickToggle } from "./FreshPicks";
 import { buildDirectionsUrl } from "../../lib/map-links";
 
 const DUMMY_PLACE_IMAGE_URL = "/motkarta_drop_divided_black_red.svg";
@@ -50,6 +50,8 @@ interface PlaceDetailSheetProps {
   userRating: number;
   userLocation?: { latitude: number; longitude: number } | null;
   lang: Language;
+  /** In Fresh picks right now: shows the "Färskt tips" pill. */
+  isFreshPick?: boolean;
   onClose: () => void;
   onToggleSave: (id: number) => void;
   onRatePlace: (id: number, rating: number) => void;
@@ -68,6 +70,7 @@ export function PlaceDetailSheet({
   userRating,
   userLocation,
   lang,
+  isFreshPick = false,
   onClose,
   onToggleSave,
   onRatePlace,
@@ -345,6 +348,7 @@ export function PlaceDetailSheet({
                 );
               })()}
             </div>
+            {isFreshPick ? <div className="place-detail-fresh-pill"><FreshPickPill lang={lang} /></div> : null}
             <FreshPickToggle place={place} lang={lang} className="place-detail-fresh-pick" />
           </div>
 
