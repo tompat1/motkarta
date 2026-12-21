@@ -413,3 +413,49 @@ activation; old document hashes are not evidence that removed defaults are true.
   - **`evidence.confidence` derivation**: Upgrades monotonically to `High` when corroborated by `>= 2` independent curated sources, `>= 1` independent curated source + street address + website/hours, or `>= 0.6` structured profile completeness (preserving `Thatsup`'s separate-corroboration requirement).
   - **Discovery signals & reasons**: Recomputes `low_local_visibility` (`not has_website and independent_curated_count == 0`), `verified_open`, and `complete_profile` from live venue fields and synchronizes `discoveryReasons` so enriched/curated venues never display stale `"it has lower local visibility"` badges.
   - **Curated editorial notes & street addresses**: Visit Stockholm Open API (CC BY 4.0) sync and D1/static catalog merges upgrade generic `"from OpenStreetMap"` boilerplate notes and short/area-only addresses while preserving explicit admin edits.
+
+## Source publication dates (`publishedAt`, 2026-12-21)
+
+`SourceFact` (and D1 `place_source_facts.fact_json`, `lib/concierge/contracts.ts`
+`SourceFact`) gains an optional `publishedAt`. It sits beside `capturedAt` and
+has a different meaning:
+
+| Field | Meaning | Set by |
+| --- | --- | --- |
+| `capturedAt` | When Motkarta fetched the source (crawl or snapshot time). Required. | Every producer |
+| `publishedAt` | When the source itself dated the mention: the article date, the award date, or the first guide edition that listed the place. Optional. | Only when the source exposes it |
+
+- **Format:** `YYYY` (edition or award year), `YYYY-MM`, or `YYYY-MM-DD`.
+  Timestamps are truncated to their UTC date. Precision is kept as given, so
+  the UI can word the date honestly ("listad 2026").
+- **Validation** (`motkarta/source_dates.py` `normalize_published_at`, mirrored
+  in `lib/fresh-picks.ts` `parsePublishedAt`): the value must parse, the year
+  must be at least 1900, and the period start must be no later than the fact's
+  `capturedAt`, because we cannot have seen a mention before it was published.
+  Invalid values are dropped and never overwrite a stored valid date.
+- **Never** derive it from `capturedAt`, `lastUpdated`, sitemap `lastmod` or a
+  page's modified time, and never estimate it. A guide edition that merely
+  still lists a long-standing venue is not that venue's `publishedAt`. Use the
+  first edition or award that featured it.
+- **Producers:**
+  - Ground-truth items in `data/*_ground_truth.json` and
+    `data/visit_stockholm_api_places.json` may carry `publishedAt`.
+    `scripts/enrich_curated_sources.py` (`record_published_at`) copies it onto
+    the matching fact and refreshes existing facts on re-runs.
+  - Records in `data/curated_open_places.json` may carry `publishedAt`.
+    `scripts/sync_curated_sources.py` then emits one fact,
+    `{placeId}:curated:{source}`, with `capturedAt = lastUpdated`, and merges
+    it onto an existing place by fact id. Records without a date get no fact.
+  - `execution/scrape_spotted_by_locals.py` reads the spot page's JSON-LD
+    `datePublished`, `article:published_time` meta or
+    `<time itemprop="datePublished">` (`extract_published_at_from_html`).
+- **Allowed use:** a neutral provenance fact. It feeds only Fresh picks list
+  membership, order and the card's reason line
+  ([architecture](architecture.md#fresh-picks-replaced-latest-added-december-2026)).
+  It does not change scorer versions, Motkarta scores, evidence values,
+  hidden-gem gates or recommendation event contracts. No schema migration is
+  needed: `evidence_sources` rows have no `publishedAt` column, and adding one
+  would need a reviewed migration.
+- **Data status at introduction:** no committed ground-truth file exposes a
+  date yet, so no `publishedAt` values exist in the catalog. Tests enforce
+  that any committed value parses and precedes its capture date.

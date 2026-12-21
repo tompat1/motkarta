@@ -56,17 +56,22 @@ function daysLeft(pick: FreshPick, now: number) {
 }
 
 /** Visitor-facing explainer shown above the Fresh picks list. */
-export function FreshPicksPanel({ lang }: { lang: Language }) {
+export function FreshPicksPanel({ lang, onShowAll }: { lang: Language; onShowAll?: () => void }) {
   return (
     <section className="fresh-picks-panel" aria-label={lang === "sv" ? "Om Färska tips" : "About Fresh picks"}>
       <p className="fresh-picks-intro">
         <Lightning size={14} weight="bold" aria-hidden="true" />
         <span>
           {lang === "sv"
-            ? "Ställen som specialistguider som Michelin, White Guide och Husa Guide nyligen bekräftat, plus tips från Motkarta-redaktionen. Datumet på varje ställe visar när vi senast kontrollerade källan."
-            : "Places recently confirmed by specialist guides such as Michelin, White Guide and Husa Guide, plus picks from the Motkarta editors. The date on each place shows when we last checked the source."}
+            ? "Det senaste från specialistguider som Michelin, White Guide och Husa Guide, plus tips från Motkarta-redaktionen."
+            : "The latest from specialist guides such as Michelin, White Guide and Husa Guide, plus picks from the Motkarta editors."}
         </span>
       </p>
+      {onShowAll ? (
+        <button type="button" className="fresh-picks-show-all" onClick={onShowAll}>
+          {lang === "sv" ? "Visa alla ställen" : "Show all places"}
+        </button>
+      ) : null}
     </section>
   );
 }

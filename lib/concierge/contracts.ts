@@ -17,6 +17,8 @@ export type QueryContext = { language?: Locale; location?: Coordinates; radiusKm
 export type SourceFact = {
   id: string; placeId: number; field: string; value: string;
   source: string; url?: string; license?: string; capturedAt?: string;
+  /** The source's own article/award/first-listing date (YYYY, YYYY-MM or YYYY-MM-DD), when it exposes one. */
+  publishedAt?: string;
   verification: 'listed' | 'verified'; verifiedAt?: string;
 };
 export type EvidenceSource = { id: string; name: string; type: string; url?: string; capturedAt?: string; summary?: string };

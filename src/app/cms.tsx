@@ -3,7 +3,7 @@ import type { AdminAuthMode } from "../../lib/admin-auth.ts";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { Language } from "./shared";
 import { translations } from "./shared";
-import { freshPickKey, toggleFreshPick as toggleFreshPickList, type FreshPick } from "../../lib/fresh-picks.ts";
+import { freshPickKey, restoreFreshPick, toggleFreshPick as toggleFreshPickList, type FreshPick } from "../../lib/fresh-picks.ts";
 import {
   CMS_STORAGE_KEY,
   CMS_IMAGES_STORAGE_KEY,
@@ -75,6 +75,8 @@ import {
   UploadSimple,
   X,
 } from "@phosphor-icons/react";
+
+type ToastAction = { label: string; run: () => void };
 
 export interface CmsContextType {
   t: typeof translations.sv & Record<string, string>;
@@ -167,6 +169,24 @@ export function CmsProvider({
   });
   const [isOverviewOpen, setIsOverviewOpen] = useState(false);
   const [activeToast, setActiveToast] = useState<string | null>(null);
+  // Optional action on the current toast (Ångra / Försök igen). It is tied to
+  // the message it was shown with, so a later plain setActiveToast() message
+  // never inherits a stale action.
+  const [actionToast, setActionToast] = useState<(ToastAction & { message: string }) | null>(null);
+  const toastAction = actionToast && actionToast.message === activeToast ? actionToast : null;
+  const [isToastHeld, setIsToastHeld] = useState(false);
+  const showToast = useCallback((message: string | null, action: ToastAction | null = null) => {
+    setActiveToast(message);
+    setActionToast(message && action ? { ...action, message } : null);
+  }, []);
+
+  // Auto-dismiss: 4 s, or 8 s when the toast offers an action. Hovering or
+  // focusing the toast holds it open; the timer restarts on release.
+  useEffect(() => {
+    if (!activeToast || isToastHeld) return;
+    const timer = window.setTimeout(() => showToast(null), toastAction ? 8000 : 4000);
+    return () => window.clearTimeout(timer);
+  }, [activeToast, isToastHeld, showToast, toastAction]);
 
   useEffect(() => {
     let active = true;
@@ -484,32 +504,65 @@ export function CmsProvider({
     [freshPicks],
   );
 
-  const toggleFreshPick = useCallback(
-    (place: { id: number; idNamespace?: string; name: string }) => {
-      const previous = freshPicksRef.current;
-      const next = toggleFreshPickList(previous, place, Date.now());
-      const added = next.some((pick) => pick.key === freshPickKey(place));
+  /**
+   * Applies a new pin list optimistically and persists it. On failure the
+   * change is rolled back (if nothing else changed meanwhile) and the toast
+   * offers a retry.
+   */
+  const commitFreshPicks = useCallback(
+    (next: FreshPick[], rollback: FreshPick[], message: string, action: ToastAction | null) => {
       applyFreshPicks(next);
-      setActiveToast(
-        added
-          ? lang === "sv" ? `${place.name} snabbspårad till Färska tips.` : `${place.name} fast-tracked to Fresh picks.`
-          : lang === "sv" ? `${place.name} borttagen från Färska tips.` : `${place.name} removed from Fresh picks.`,
-      );
+      showToast(message, action);
       void persistCmsPayloadToServer({ freshPicks: next }).then((res) => {
         if (!res.ok) {
-          // Only roll back if nothing else changed the list in the meantime.
-          if (freshPicksRef.current === next) applyFreshPicks(previous);
-          setActiveToast(
+          if (freshPicksRef.current === next) applyFreshPicks(rollback);
+          showToast(
             lang === "sv"
-              ? `Kunde inte spara Färska tips: ${res.error ?? "okänt fel"}`
-              : `Could not save Fresh picks: ${res.error ?? "unknown error"}`,
+              ? "Färska tips kunde inte sparas. Kontrollera anslutningen och försök igen."
+              : "Fresh picks could not be saved. Check your connection and try again.",
+            {
+              label: lang === "sv" ? "Försök igen" : "Try again",
+              run: () => commitFreshPicksRef.current?.(next, rollback, message, action),
+            },
           );
         } else if (!res.persistedToD1) {
-          setActiveToast(lang === "sv" ? "Sparat lokalt (ingen D1-databas ansluten)." : "Saved locally (no D1 database bound).");
+          showToast(lang === "sv" ? "Sparat lokalt (ingen D1-databas ansluten)." : "Saved locally (no D1 database bound).");
         }
       });
     },
-    [applyFreshPicks, lang],
+    [applyFreshPicks, lang, showToast],
+  );
+  const commitFreshPicksRef = useRef(commitFreshPicks);
+  commitFreshPicksRef.current = commitFreshPicks;
+
+  const toggleFreshPick = useCallback(
+    (place: { id: number; idNamespace?: string; name: string }) => {
+      const before = freshPicksRef.current;
+      const key = freshPickKey(place);
+      const next = toggleFreshPickList(before, place, Date.now());
+      const added = next.some((pick) => pick.key === key);
+      const undo: ToastAction = {
+        label: lang === "sv" ? "Ångra" : "Undo",
+        run: () => {
+          const current = freshPicksRef.current;
+          commitFreshPicks(
+            restoreFreshPick(current, before, key),
+            current,
+            lang === "sv" ? `Ångrat: ${place.name}.` : `Undone: ${place.name}.`,
+            null,
+          );
+        },
+      };
+      commitFreshPicks(
+        next,
+        before,
+        added
+          ? lang === "sv" ? `${place.name} tillagd i Färska tips.` : `${place.name} added to Fresh picks.`
+          : lang === "sv" ? `${place.name} borttagen från Färska tips.` : `${place.name} removed from Fresh picks.`,
+        undo,
+      );
+    },
+    [commitFreshPicks, lang],
   );
 
   // Compute merged translations dictionary
@@ -639,9 +692,41 @@ export function CmsProvider({
 
       {/* Ephemeral Toast Notification */}
       {activeToast && (
-        <div className="cms-toast" role="status" aria-live="polite">
+        <div
+          className="cms-toast"
+          role="status"
+          aria-live="polite"
+          onMouseEnter={() => setIsToastHeld(true)}
+          onMouseLeave={() => setIsToastHeld(false)}
+          onFocus={() => setIsToastHeld(true)}
+          onBlur={() => setIsToastHeld(false)}
+        >
           <span>{activeToast}</span>
-          <button type="button" onClick={() => setActiveToast(null)}>✕</button>
+          {toastAction ? (
+            <button
+              type="button"
+              className="cms-toast-action"
+              onClick={() => {
+                const action = toastAction;
+                showToast(null);
+                setIsToastHeld(false);
+                action.run();
+              }}
+            >
+              {toastAction.label}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className="cms-toast-close"
+            aria-label={lang === "sv" ? "Stäng meddelandet" : "Dismiss message"}
+            onClick={() => {
+              showToast(null);
+              setIsToastHeld(false);
+            }}
+          >
+            <X size={14} weight="bold" aria-hidden="true" />
+          </button>
         </div>
       )}
     </CmsContext.Provider>

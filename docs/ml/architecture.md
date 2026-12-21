@@ -117,7 +117,11 @@ timestamp, and visitors read it as "newly opened". It was replaced by the
    admin-only "Färskt tips" item in the + contribute menu (and the matching
    desktop contribute chips), which opens a picker preset to the place being
    viewed plus the current pins, or with the quiet toggle at the end of the
-   place sheet's identity block. Visitors never see these controls. Pins are
+   place sheet's identity block. Visitors never see these controls. Every pin
+   or removal shows a toast with "Ångra" (undo), which restores the pin
+   exactly, including its original date (`restoreFreshPick`). A failed save
+   rolls back and offers "Försök igen" (retry). Toasts close after 4 s, or 8 s
+   with an action, and stay open while hovered or focused. Pins are
    stored in D1 `cms_content` under key `fresh_picks` through `/api/cms`
    (public GET, admin-only POST, sanitized by `sanitizeFreshPicks`) and
    expire after `FRESH_PICK_TTL_DAYS` (45). At most 60 pins are kept.
@@ -129,29 +133,56 @@ timestamp, and visitors read it as "newly opened". It was replaced by the
    Stockholm, Thatsup, Tasstipset, Stockholm City Break, editorial city
    guides) qualify only with a second curated source. Freshness is dated
    from specialist mentions when they exist, because broad listings are
-   re-crawled in bulk. Ordering: specialist-backed first, then mention day,
-   premium-source count, curated-source count, and the existing
-   recommendation score.
+   re-crawled in bulk. Each mention is dated by the guide's own
+   `publishedAt` (article, award or first-listing date; see
+   [data contracts](data-contracts.md#source-publication-dates-publishedat-2026-12-21))
+   when the source exposes one, otherwise by our `capturedAt` crawl time.
+   Within the chosen tier, a place with any guide date is dated by its newest
+   guide date. A newer crawl date never overrides it, so a venue listed
+   since 2019 stays out even when it was re-crawled last week. Guide dates
+   use `FRESH_PUBLISHED_WINDOW_DAYS` (365), because yearly editions are dated
+   to 1 January. Crawl dates keep the 120-day window. A `publishedAt` later
+   than its own `capturedAt`, or one that does not parse, is ignored and the
+   mention falls back to its crawl date. Ordering: specialist-backed first,
+   then guide-dated before crawl-dated, then mention day, premium-source
+   count, curated-source count, and the existing recommendation score.
 
 While Fresh picks is active, the sort control also offers **Newest first**
 (`sortMode = "Newest"`, telemetry `newest`), ordered by `compareFreshNewest`.
 Admin pins are dated by their pin time and curated places by their newest
 specialist-guide mention (broad-listing date only when no specialist mention
-exists). Ties keep the editorial rank. Other lists have no editorial date, so
+exists). Genuine dates (pins and guide `publishedAt`) sort before crawl-dated
+places, since a crawl date is not a sign of newness. Ties keep the editorial
+rank. Other lists have no editorial date, so
 the option is hidden there (`sortModesForKind`), and leaving Fresh picks resets
 the sort to Motkarta score. The default sort for Fresh picks stays the
 editorial order above.
 
 Every Fresh picks card shows a "why this place appears" line
-(`freshReasonLabel`) in place of its source badges. Curated places read
-"Michelin · kontrollerad 20 nov. 2026", and admin pins carry the editorial
-label "Motkarta-redaktionen · tipsat 3 dec. 2026" (DESIGN.md 3.3). Source
-labels match the source chips (`curatedSourceLabel`). **Known limitation:**
-`capturedAt` is when we fetched the source, not when the guide published or
-awarded the place. That is why the copy says "checked" (kontrollerad), never
-"new". A hand-check on 2026-12-21 found the whole top 10 from one crawl batch
-(18–20 Nov 2026) of long-established venues. Storing guide publish or award
-dates is the open follow-up that would make the list genuinely "new".
+(`freshReasonLabel`) in place of its source badges. Each `FreshRankEntry`
+carries a `dateKind` (`pinned`, `published` or `captured`) and, for guide
+dates, a `datePrecision` (`year`, `month` or `day`). Guide-dated places read
+"Michelin · listad 2026" (or "listad mars 2026", "listad 12 mars 2026"; en
+"listed …"). Crawl-dated places read "Michelin · kontrollerad 20 nov. 2026"
+("checked"). Admin pins read "Motkarta-redaktionen · tipsat 3 dec. 2026"
+(DESIGN.md 3.3). Neither curated wording ever says "new". Source labels
+match the source chips (`curatedSourceLabel`). The panel explainer says the
+date is the guide's listing date, or our last check when the guide gives none.
+
+**Known limitation (updated 2026-12-21):** the hand-check that day found the
+whole top 10 from one crawl batch (18–20 Nov 2026) of long-established
+venues, because freshness was dated only by `capturedAt`. The pipeline now
+carries `publishedAt` from every curated producer
+(`scripts/enrich_curated_sources.py` ground-truth items,
+`scripts/sync_curated_sources.py` records, and
+`execution/scrape_spotted_by_locals.py`, which reads the spot page's own
+`datePublished`). None of the committed ground-truth files expose a date yet,
+though. No Michelin, White Guide, DN, SvD or other GT item has one, and no
+date was invented to fill the gap. Until guide dates are added to the ground
+truth, or the Spotted by Locals scraper is re-run, the live list still falls
+back to crawl dates and the "kontrollerad" wording. Next safe step: record
+the edition, award or article date per GT item from the source itself, then
+hand-check the top 10 again.
 
 Fresh picks only decide membership and order for one filter. They do not change
 scorer versions, Motkarta scores, hidden-gem gates or stored venue data.

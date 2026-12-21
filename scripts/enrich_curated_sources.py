@@ -19,6 +19,7 @@ from motkarta.catalog_reconcile import (  # noqa: E402
     is_generic_osm_note,
     reconcile_place_evidence_and_signals,
 )
+from motkarta.source_dates import apply_published_at  # noqa: E402
 from motkarta.stockholm_boundary import is_stockholm_municipality_place, passes_map_publication_gate  # noqa: E402
 
 PLACES_FILE = ROOT / "public" / "data" / "places.json"
@@ -38,6 +39,21 @@ THATSUP_NAME_ALIASES = {
     "ag": ["restaurangag"],
     "astoria": ["brasserieastoria"],
 }
+
+
+def record_published_at(source_facts: list[dict], fact_id: str, published_at: object) -> None:
+    """Copy the source's own publication date onto a fact (see motkarta/source_dates.py).
+
+    Ground-truth items may carry `publishedAt` (article/award date or first
+    listing edition) when the source exposes one. Existing facts are refreshed
+    so a date added to the ground truth later still reaches the catalog.
+    """
+    if published_at in (None, ""):
+        return
+    for fact in source_facts:
+        if fact.get("id") == fact_id:
+            apply_published_at(fact, published_at)
+            return
 
 
 def norm(s: str) -> str:
@@ -226,6 +242,7 @@ def enrich_thatsup_places(places: list[dict]) -> tuple[int, int]:
                     "field": "category",
                     "value": category_label,
                 })
+            record_published_at(s_facts, fact_id, gt.get("publishedAt"))
             matched_count += 1
 
     return matched_count, added_count
@@ -441,6 +458,7 @@ def enrich_visit_stockholm_api_places(places: list[dict]) -> tuple[int, int]:
                     "field": "category",
                     "value": str(item.get("label") or "Visit Stockholm Open API (CC BY 4.0)"),
                 })
+            record_published_at(s_facts, fact_id, item.get("publishedAt"))
             matched_count += 1
 
     return matched_count, added_count
@@ -550,6 +568,7 @@ def enrich_stockholm_city_break_places(places: list[dict]) -> tuple[int, int]:
                     "field": "category",
                     "value": category_label,
                 })
+            record_published_at(s_facts, fact_id, gt.get("publishedAt"))
             matched_count += 1
 
     return matched_count, added_count
@@ -950,6 +969,7 @@ def main() -> None:
                         "field": "category",
                         "value": gt.get("category", gt.get("classification", source_name)),
                     })
+                record_published_at(s_facts, fact_id, gt.get("publishedAt"))
                 count += 1
         enriched_counts[source_name] = count
 

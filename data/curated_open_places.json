@@ -1,5 +1,5 @@
 {
-  "policy": "Curated open-source records may add or enrich places as source-attributed neutral metadata. No ratings, review counts, Google value fields, price levels, popularity, ranking, copied review text, or synthetic engagement are allowed here.",
+  "policy": "Curated open-source records may add or enrich places as source-attributed neutral metadata. No ratings, review counts, Google value fields, price levels, popularity, ranking, copied review text, or synthetic engagement are allowed here. Optional publishedAt (YYYY, YYYY-MM or YYYY-MM-DD) is the guide's own article, award or first-listing date and may only be set when the source shows it; never copy lastUpdated or a crawl date into it.",
   "places": [
     {
       "sourceId": "visit-stockholm:mxco",

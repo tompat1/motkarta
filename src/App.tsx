@@ -4043,6 +4043,7 @@ function AppContent({
                             }
                           }}
                         >
+                          {item === "Fresh" ? <Lightning size={14} weight="bold" aria-hidden="true" /> : null}
                           {kindFilterLabel(item, lang)}
                         </button>
                       );
@@ -4435,7 +4436,7 @@ function AppContent({
                 >
                   <div className="mobile-ddl-text">
                     <span className="mobile-ddl-label">SORTERA</span>
-                    <span className="mobile-ddl-value">{sortModeLabel(sortMode, lang)}</span>
+                    <span className="mobile-ddl-value">{sortModeLabel(sortMode, lang, kind)}</span>
                   </div>
                   <CaretDown size={14} weight="bold" className="mobile-ddl-caret" />
                 </button>
@@ -4464,7 +4465,7 @@ function AppContent({
                 </div>
               ) : (
                 <>
-                {kind === "Fresh" ? <FreshPicksPanel lang={lang} /> : null}
+                {kind === "Fresh" ? <FreshPicksPanel lang={lang} onShowAll={() => selectKindFilter("All places")} /> : null}
                 <MobilePlaceCardList
                   places={listPlaces}
                   reasonFor={freshReasonFor}
@@ -5090,7 +5091,7 @@ function AppContent({
                 <span>{t.resultSortControlLabel}</span>
                 <select value={sortMode} onChange={(event) => setSortMode(event.target.value as SortMode)}>
                   {sortModesForKind(kind).map((item) => (
-                    <option key={item} value={item}>{sortModeLabel(item, lang)}</option>
+                    <option key={item} value={item}>{sortModeLabel(item, lang, kind)}</option>
                   ))}
                 </select>
                 <small>{t.resultSortControlHint}</small>
@@ -5156,7 +5157,7 @@ function AppContent({
             </div>
           ) : (
             <>
-            {kind === "Fresh" ? <FreshPicksPanel lang={lang} /> : null}
+            {kind === "Fresh" ? <FreshPicksPanel lang={lang} onShowAll={() => selectKindFilter("All places")} /> : null}
             <PlaceResultList
               places={listPlaces}
               reasonFor={freshReasonFor}
@@ -5224,7 +5225,7 @@ function AppContent({
             </button>
             {isCmsAdmin ? (
               <button type="button" className="superpower-chip-btn is-admin" onClick={() => setSuperpowerMode("fresh_pick")}>
-                <Lightning size={14} weight="bold" /> {lang === "sv" ? "Snabbspåra till Färska tips" : "Fast-track to Fresh picks"}
+                <Lightning size={14} weight="bold" /> {lang === "sv" ? "Färskt tips" : "Fresh pick"}
               </button>
             ) : null}
           </div>
@@ -5418,6 +5419,7 @@ function AppContent({
         onSelectMode={setMode}
         sortMode={sortMode}
         sortOptions={sortModesForKind(kind)}
+        kind={kind}
         onSelectSortMode={setSortMode}
         onShuffle={() => setRandomSeed((val) => val + 1)}
         lang={lang}

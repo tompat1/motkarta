@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from "react";
+import React, { useState, useRef, useEffect, useMemo, useId } from "react";
 import type { PlaceInput } from "../../lib/scoring";
 import type { Language } from "../app/shared";
 import { CaretDown, Check, MagnifyingGlass, X } from "@phosphor-icons/react";
@@ -23,6 +23,12 @@ export function SearchablePlaceSelect({
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
+  // Unique ids so several pickers can share a page and screen readers can
+  // follow the highlighted option (aria-activedescendant).
+  const baseId = useId();
+  const inputId = `${baseId}-input`;
+  const listId = `${baseId}-list`;
+  const optionId = (index: number) => `${baseId}-option-${index}`;
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -125,6 +131,11 @@ export function SearchablePlaceSelect({
 
   // Scroll highlighted item into view
   useEffect(() => {
+    if (isOpen && highlightedIndex < 0 && filteredPlaces.length > 0) setHighlightedIndex(0);
+    if (!isOpen && highlightedIndex >= 0) setHighlightedIndex(-1);
+  }, [filteredPlaces.length, highlightedIndex, isOpen]);
+
+  useEffect(() => {
     if (highlightedIndex >= 0 && listRef.current) {
       const items = listRef.current.querySelectorAll(".searchable-place-option");
       const target = items[highlightedIndex] as HTMLElement | undefined;
@@ -149,7 +160,7 @@ export function SearchablePlaceSelect({
       data-testid="searchable-place-group"
     >
       {label ? (
-        <label htmlFor="searchable-place-input">
+        <label htmlFor={inputId}>
           {label} {required ? "*" : ""}
         </label>
       ) : null}
@@ -169,7 +180,7 @@ export function SearchablePlaceSelect({
           </div>
 
           <input
-            id="searchable-place-input"
+            id={inputId}
             data-testid="searchable-place-input"
             ref={inputRef}
             type="text"
@@ -193,6 +204,8 @@ export function SearchablePlaceSelect({
             aria-expanded={isOpen}
             aria-haspopup="listbox"
             aria-autocomplete="list"
+            aria-controls={listId}
+            aria-activedescendant={isOpen && highlightedIndex >= 0 && highlightedIndex < filteredPlaces.length ? optionId(highlightedIndex) : undefined}
             role="combobox"
           />
 
@@ -245,6 +258,7 @@ export function SearchablePlaceSelect({
             className="searchable-place-dropdown"
             data-testid="searchable-place-dropdown"
             ref={listRef}
+            id={listId}
             role="listbox"
           >
             {filteredPlaces.length > 0 ? (
@@ -256,6 +270,7 @@ export function SearchablePlaceSelect({
                 return (
                   <li
                     key={place.id}
+                    id={optionId(index)}
                     role="option"
                     aria-selected={isSelected}
                     data-testid={`searchable-place-option-${place.id}`}
@@ -283,7 +298,7 @@ export function SearchablePlaceSelect({
                 );
               })
             ) : (
-              <li className="searchable-place-empty">
+              <li className="searchable-place-empty" role="presentation" aria-live="polite">
                 {lang === "sv"
                   ? `Inga ställen matchar "${searchQuery}"`
                   : `No places match "${searchQuery}"`}

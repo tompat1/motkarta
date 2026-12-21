@@ -9,6 +9,7 @@ import {
   type Mode,
   type SortMode,
   type Language,
+  type EstablishmentFilter,
 } from "../app/shared";
 
 export type RankSheetType = "visa" | "sortera" | "formula" | null;
@@ -21,6 +22,7 @@ interface MobileRankControlSheetProps {
   sortMode: SortMode;
   /** Sort modes valid for the current list; defaults to every mode. */
   sortOptions?: readonly SortMode[];
+  kind?: EstablishmentFilter;
   onSelectSortMode: (sortMode: SortMode) => void;
   onShuffle: () => void;
   lang: Language;
@@ -33,6 +35,7 @@ export function MobileRankControlSheet({
   onSelectMode,
   sortMode,
   sortOptions = sortModes,
+  kind,
   onSelectSortMode,
   onShuffle,
   lang,
@@ -159,7 +162,7 @@ export function MobileRankControlSheet({
                     }}
                   >
                     <div className="mobile-rank-option-text">
-                      <span className="mobile-rank-option-label">{sortModeLabel(item, lang)}</span>
+                      <span className="mobile-rank-option-label">{sortModeLabel(item, lang, kind)}</span>
                     </div>
                     {isSelected ? <Check size={18} weight="bold" className="mobile-rank-check" /> : null}
                   </button>

@@ -8,11 +8,15 @@ to bypass Cloudflare WAF, mapping them against Motkarta catalog places and enric
 import json
 import os
 import re
+import sys
 import time
 from datetime import datetime, UTC
 from typing import Any
 import cloudscraper
 import bs4
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from motkarta.source_dates import apply_published_at, extract_published_at_from_html  # noqa: E402
 
 PLACES_PATH = os.path.join(os.path.dirname(__file__), "..", "public", "data", "places.json")
 OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "..", "public", "data", "spotted_by_locals.json")
@@ -74,7 +78,9 @@ def scrape_spot_detail(scraper: cloudscraper.CloudScraper, url: str) -> dict[str
             "url": url,
             "summary": summary,
             "paragraphs": paragraphs[:3],
-            "category": "Hidden Gem Spot"
+            "category": "Hidden Gem Spot",
+            # The spot article's own publish date (JSON-LD/meta), never lastmod.
+            "publishedAt": extract_published_at_from_html(r.text, datetime.now(UTC).isoformat()),
         }
     except Exception as err:
         print(f"  Failed scraping {url}: {err}")
@@ -115,6 +121,7 @@ def match_spots_with_places(spots: list[dict[str, Any]], places: list[dict[str, 
             "spotName": spot["name"],
             "url": spot["url"],
             "summary": spot["summary"],
+            "publishedAt": spot.get("publishedAt"),
             "matchedPlaceId": matched_place["id"] if matched_place else None,
             "matchedPlaceName": matched_place["name"] if matched_place else None,
             "district": matched_place.get("area") if matched_place else None,
@@ -168,6 +175,9 @@ def enrich_catalog_places(matched_spots: list[dict[str, Any]], places_data: dict
                 "url": m["url"],
                 "capturedAt": now_ts
             })
+        for fact in source_facts:
+            if fact.get("id") == fact_id:
+                apply_published_at(fact, m.get("publishedAt"))
             
         place["lastUpdated"] = now_iso
         enriched_count += 1

@@ -12072,6 +12072,7 @@ footer {
   background: var(--color-ink);
   color: var(--color-paper);
   border: none;
+  min-height: 44px; /* DESIGN.md 11.8 minimum */
   padding: 10px 18px;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -12088,6 +12089,11 @@ footer {
 .superpower-submit-btn:hover {
   background: var(--color-water);
   color: #ffffff;
+}
+
+.superpower-submit-btn:focus-visible {
+  outline: 2px solid var(--color-water);
+  outline-offset: 2px;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -12119,7 +12125,13 @@ footer {
 
 .searchable-place-input-wrapper.is-focused {
   border-color: var(--color-water);
-  box-shadow: 0 0 0 2px rgba(43, 107, 122, 0.2);
+}
+
+/* System focus ring (DESIGN.md 11.9): 2px Water, 2px offset. */
+.searchable-place-input-wrapper:focus-within {
+  border-color: var(--color-water);
+  outline: 2px solid var(--color-water);
+  outline-offset: 2px;
 }
 
 .searchable-place-icon {
@@ -12136,6 +12148,7 @@ footer {
 .superpower-form-group input.searchable-place-input {
   flex: 1;
   min-width: 0;
+  min-height: 46px; /* + 2px border = 48px field (DESIGN.md 11.9) */
   border: none;
   outline: none;
   background: transparent;
@@ -12147,8 +12160,8 @@ footer {
 }
 
 .superpower-form-group input.searchable-place-input::placeholder {
-  color: var(--color-charcoal);
-  opacity: 0.55;
+  color: var(--color-stone); /* 4.58:1 on White; the old 55% Charcoal was ~3.4:1 */
+  opacity: 1;
   font-family: var(--font-body);
 }
 
@@ -12156,6 +12169,8 @@ footer {
 .searchable-place-toggle-btn {
   background: transparent;
   border: none;
+  min-width: 44px;
+  min-height: 44px;
   padding: 6px 10px;
   display: flex;
   align-items: center;
@@ -12169,6 +12184,12 @@ footer {
 .searchable-place-clear-btn:hover,
 .searchable-place-toggle-btn:hover {
   color: var(--color-ink);
+}
+
+.searchable-place-clear-btn:focus-visible,
+.searchable-place-toggle-btn:focus-visible {
+  outline: 2px solid var(--color-water);
+  outline-offset: -2px;
 }
 
 .searchable-place-dropdown {
@@ -18458,20 +18479,31 @@ footer {
 .cms-toast {
   position: fixed;
   bottom: 84px;
-  left: 24px;
+  left: 50%;
+  translate: -50% 0;
   z-index: 10010;
-  background: #0f172a;
-  color: #ffffff;
-  padding: 12px 18px;
-  border-radius: 12px;
-  border: 1px solid rgba(220, 38, 38, 0.6);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  /* left: 50% would otherwise cap shrink-to-fit width at half the viewport. */
+  width: max-content;
+  max-width: min(560px, calc(100vw - 32px));
+  box-sizing: border-box;
+  background: var(--color-ink);
+  color: var(--color-white);
+  padding: 8px 8px 8px 16px;
+  border-radius: 0;
+  border: 1px solid var(--color-ink);
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.28);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   font-family: var(--font-mono, monospace);
   font-size: 12px;
-  animation: cmsToastSlide 0.3s ease;
+  line-height: 1.4;
+  animation: cmsToastSlide 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cms-toast > span {
+  flex: 1;
+  min-width: 0;
 }
 
 @keyframes cmsToastSlide {
@@ -18486,11 +18518,49 @@ footer {
 }
 
 .cms-toast button {
+  min-height: 44px;
   background: none;
-  border: none;
-  color: #94a3b8;
+  border: 1px solid transparent;
+  color: var(--color-white);
+  font: inherit;
   cursor: pointer;
-  font-size: 14px;
+}
+
+.cms-toast .cms-toast-action {
+  padding: 0 14px;
+  border-color: var(--color-white);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.cms-toast .cms-toast-action:hover,
+.cms-toast .cms-toast-action:focus-visible {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.cms-toast .cms-toast-close {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+}
+
+.cms-toast .cms-toast-close:hover,
+.cms-toast .cms-toast-close:focus-visible {
+  border-color: var(--color-white);
+}
+
+.cms-toast button:focus-visible {
+  outline: 2px solid var(--color-water);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cms-toast {
+    animation: none;
+  }
 }
 
 /* CMS Merch Product Management Styles */
@@ -24271,7 +24341,7 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 34px;
+  min-height: 44px;
   padding: 7px 11px;
   border: 1px solid var(--color-mist);
   border-radius: 0;
@@ -24289,6 +24359,11 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
 .fresh-pick-toggle:hover,
 .fresh-pick-toggle:focus-visible {
   border-color: var(--color-ink);
+}
+.fresh-pick-toggle:focus-visible,
+.fresh-picks-pins button:focus-visible {
+  outline: 2px solid var(--color-water);
+  outline-offset: 2px;
 }
 .fresh-pick-toggle.is-picked {
   border-color: var(--color-ink);
@@ -24324,7 +24399,14 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
   line-height: 1.5;
   color: var(--color-ink);
 }
+.fresh-picks-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
 .fresh-picks-intro {
+  flex: 1 1 260px;
   display: flex;
   gap: 8px;
   align-items: flex-start;
@@ -24354,12 +24436,12 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
   color: var(--color-ink);
 }
 .fresh-pick-manager-pins h4 span {
-  color: var(--color-stone);
+  color: var(--color-charcoal); /* Stone on Paper is 4.10:1; Charcoal passes */
   font-variant-numeric: tabular-nums;
 }
 .fresh-picks-empty {
   margin: 0;
-  color: var(--color-stone);
+  color: var(--color-charcoal);
 }
 .fresh-picks-pins {
   display: flex;
@@ -24383,6 +24465,7 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
   font-variant-numeric: tabular-nums;
 }
 .fresh-picks-pins button {
+  position: relative;
   display: inline-grid;
   place-items: center;
   width: 28px;
@@ -24391,6 +24474,15 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
   background: transparent;
   color: var(--color-ink);
   cursor: pointer;
+}
+/* 44x44 hit area around the 28px visual, so chips stay compact. */
+.fresh-picks-pins button::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.fresh-picks-pins {
+  row-gap: 16px; /* keeps neighbouring hit areas from overlapping */
 }
 .fresh-picks-pins button:hover,
 .fresh-picks-pins button:focus-visible {
@@ -24428,4 +24520,25 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.fresh-picks-show-all {
+  min-height: 44px;
+  margin: 0 4px 0 0;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.fresh-picks-show-all:hover { color: var(--color-water); }
+.fresh-picks-show-all:focus-visible {
+  outline: 2px solid var(--color-water);
+  outline-offset: 2px;
 }

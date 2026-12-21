@@ -10,7 +10,12 @@ import {
   toggleFreshPick,
   compareFreshNewest,
   curatedSourceLabel,
+  curatedFreshness,
   freshReasonLabel,
+  parsePublishedAt,
+  FRESH_CURATED_WINDOW_DAYS,
+  FRESH_PUBLISHED_WINDOW_DAYS,
+  restoreFreshPick,
 } from "../lib/fresh-picks.ts";
 import { sortModeLabel, sortModesForKind } from "../src/app/shared.ts";
 import { onRequestGet as getCms, onRequestPost as postCms } from "../functions/api/cms.ts";
@@ -235,7 +240,8 @@ test("Newest first orders by pin time or specialist mention date, not editorial 
   // Editorial order: pin, then specialist-backed by date, then broad-only.
   assert.deepEqual([...ranking.keys()], ["public:4", "public:2", "public:1", "public:3"]);
   const newest = [...ranking.keys()].sort((a, b) => compareFreshNewest(ranking.get(a), ranking.get(b)));
-  assert.deepEqual(newest, ["public:3", "public:2", "public:4", "public:1"]);
+  // Pins carry a genuine date, so they sort before crawl-dated places.
+  assert.deepEqual(newest, ["public:4", "public:3", "public:2", "public:1"]);
   assert.ok(compareFreshNewest(ranking.get("public:1"), undefined) < 0, "unranked places sort last");
 });
 
@@ -288,12 +294,209 @@ test("reason line labels editorial pins and words source dates as checked, not n
   }
 });
 
-test("visitor explainer avoids admin jargon and says what the date means", async () => {
+test("visitor explainer avoids admin jargon, stays short and offers a way out", async () => {
   const { readFile } = await import("node:fs/promises");
   const panel = await readFile(new URL("../src/components/FreshPicks.tsx", import.meta.url), "utf8");
   const start = panel.indexOf("export function FreshPicksPanel");
   const intro = panel.slice(start, panel.indexOf("\n}\n", start));
   assert.equal(/snabbsp|fast-track/i.test(intro), false);
-  assert.match(intro, /senast kontrollerade källan/);
-  assert.match(intro, /last checked the source/);
+  // The reason line on each place carries the date wording (listad / kontrollerad); the intro stays one sentence.
+  for (const sentence of intro.match(/"(Det senaste[^"]*|The latest[^"]*)"/g) ?? []) {
+    assert.ok(sentence.length < 130, `intro too long: ${sentence}`);
+  }
+  assert.match(intro, /Visa alla ställen/);
+  assert.match(intro, /Show all places/);
+});
+
+test("default sort is named for what Fresh picks does with it", async () => {
+  const { sortModeLabel } = await import("../src/app/shared.ts");
+  assert.equal(sortModeLabel("Motkarta score", "sv", "Fresh"), "Utvalt först");
+  assert.equal(sortModeLabel("Motkarta score", "en", "Fresh"), "Top picks first");
+  assert.equal(sortModeLabel("Motkarta score", "sv", "All places"), "Motkarta-poäng");
+});
+
+// --- Guide publication dates (publishedAt) versus crawl dates (capturedAt) ---
+
+test("parsePublishedAt keeps precision, rejects malformed and post-capture dates", () => {
+  assert.deepEqual(parsePublishedAt("2026"), { at: Date.UTC(2026, 0, 1), precision: "year" });
+  assert.deepEqual(parsePublishedAt("2026-03"), { at: Date.UTC(2026, 2, 1), precision: "month" });
+  assert.deepEqual(parsePublishedAt("2026-03-12"), { at: Date.UTC(2026, 2, 12), precision: "day" });
+  assert.equal(parsePublishedAt("2026-03-12T08:30:00Z")?.precision, "day");
+  for (const bad of ["", "soon", "26", "2026-13", "2026-02-31", "1850", 2026, null, undefined]) {
+    assert.equal(parsePublishedAt(bad), null, `rejects ${String(bad)}`);
+  }
+  const captured = Date.parse("2026-11-18T12:00:00Z");
+  assert.equal(parsePublishedAt("2026-12-01", captured), null, "cannot be published after we captured it");
+  assert.equal(parsePublishedAt("2026-11-18", captured)?.precision, "day");
+});
+
+test("a guide publication date is preferred over the crawl date of the same mention", () => {
+  const fresh = curatedFreshness(
+    place(1, { sourceFacts: [{ source: "Guide Michelin", capturedAt: iso(30), publishedAt: "2026-06-02" }] }),
+  );
+  assert.equal(fresh.dateKind, "published");
+  assert.equal(fresh.datePrecision, "day");
+  assert.equal(fresh.freshAt, Date.UTC(2026, 5, 2));
+
+  const crawlOnly = curatedFreshness(place(2, { sourceFacts: [{ source: "Guide Michelin", capturedAt: iso(30) }] }));
+  assert.equal(crawlOnly.dateKind, "captured");
+  assert.equal(crawlOnly.freshAt, NOW - 30 * DAY);
+  assert.equal(crawlOnly.datePrecision, undefined);
+});
+
+test("an old guide date keeps a long-listed venue out even when it was crawled recently", () => {
+  const ranking = rankFreshPicks(
+    [
+      place(1, {
+        sourceFacts: [
+          { source: "Guide Michelin", capturedAt: iso(31), publishedAt: "2019" },
+          { source: "White Guide", capturedAt: iso(31) },
+        ],
+      }),
+    ],
+    [],
+    NOW,
+  );
+  assert.equal(ranking.size, 0, "a 2019 listing is not fresh, whatever the crawl date");
+});
+
+test("top of the list orders by genuine guide dates before one crawl batch", () => {
+  // Reproduces the 2026-12-21 hand-check: one crawl batch (18-20 Nov) of
+  // long-established venues, plus a few places whose guides expose real dates.
+  const batch = (day) => new Date(Date.UTC(2026, 10, day, 12)).toISOString();
+  const places = [
+    place(1, { name: "Crawl A", sourceFacts: [{ source: "Guide Michelin", capturedAt: batch(20) }] }),
+    place(2, { name: "Crawl B", sourceFacts: [{ source: "White Guide", capturedAt: batch(19) }] }),
+    place(3, { name: "Crawl C", sourceFacts: [{ source: "Burgerdudes", capturedAt: batch(18) }] }),
+    place(4, {
+      name: "Award March",
+      sourceFacts: [{ source: "Stora Restaurangpriset", capturedAt: batch(18), publishedAt: "2026-03-09" }],
+    }),
+    place(5, {
+      name: "Article Oct",
+      evidenceSources: [{ name: "Dagens Nyheter", capturedAt: batch(19), publishedAt: "2026-10-04T06:00:00Z" }],
+    }),
+    place(6, { name: "Edition 2026", sourceFacts: [{ source: "Guide Michelin", capturedAt: batch(20), publishedAt: "2026" }] }),
+    place(7, { name: "Broad dated", sourceFacts: [
+      { source: "Visit Stockholm", capturedAt: batch(20), publishedAt: "2026-11-01" },
+      { source: "Thatsup Stockholm", capturedAt: batch(20) },
+    ] }),
+  ];
+  const ranking = rankFreshPicks(places, [], NOW);
+  assert.deepEqual(
+    [...ranking.keys()],
+    ["public:5", "public:4", "public:6", "public:1", "public:2", "public:3", "public:7"],
+    "guide-dated specialist places by guide date, then the crawl batch, then broad-only",
+  );
+  assert.equal(ranking.get("public:5")?.dateKind, "published");
+  assert.equal(ranking.get("public:6")?.datePrecision, "year");
+  assert.equal(ranking.get("public:1")?.dateKind, "captured");
+
+  const newest = [...ranking.keys()].sort((a, b) => compareFreshNewest(ranking.get(a), ranking.get(b)));
+  // Newest first: every genuine guide date (even broad-only) before crawl dates.
+  assert.deepEqual(newest, ["public:7", "public:5", "public:4", "public:6", "public:1", "public:2", "public:3"]);
+});
+
+test("guide dates use the yearly window; crawl dates keep the short window", () => {
+  assert.ok(FRESH_PUBLISHED_WINDOW_DAYS > FRESH_CURATED_WINDOW_DAYS);
+  const ranking = rankFreshPicks(
+    [
+      place(1, { sourceFacts: [{ source: "White Guide", capturedAt: iso(1), publishedAt: iso(200).slice(0, 10) }] }),
+      place(2, { sourceFacts: [{ source: "White Guide", capturedAt: iso(200) }] }),
+      place(3, { sourceFacts: [{ source: "White Guide", capturedAt: iso(1), publishedAt: iso(400).slice(0, 10) }] }),
+    ],
+    [],
+    NOW,
+  );
+  assert.deepEqual([...ranking.keys()], ["public:1"]);
+});
+
+test("an invalid or impossible guide date falls back to the crawl date", () => {
+  const ranking = rankFreshPicks(
+    [
+      place(1, { sourceFacts: [{ source: "Guide Michelin", capturedAt: iso(5), publishedAt: "not a date" }] }),
+      place(2, { sourceFacts: [{ source: "Guide Michelin", capturedAt: iso(5), publishedAt: iso(1) }] }),
+    ],
+    [],
+    NOW,
+  );
+  assert.equal(ranking.get("public:1")?.dateKind, "captured");
+  assert.equal(ranking.get("public:2")?.dateKind, "captured", "published after capture is ignored");
+});
+
+test("reason line says listed for guide dates at their precision, checked for crawl dates", () => {
+  const year = { rank: 1, reason: "curated", freshAt: Date.UTC(2026, 0, 1), dateKind: "published", datePrecision: "year", source: "Guide Michelin" };
+  const month = { ...year, freshAt: Date.UTC(2026, 2, 1), datePrecision: "month", source: "Dagens Nyheter" };
+  const day = { ...year, freshAt: Date.UTC(2026, 2, 12), datePrecision: "day", source: "White Guide Nordic" };
+  const crawl = { rank: 2, reason: "curated", freshAt: Date.parse("2026-11-20T12:00:00Z"), dateKind: "captured", source: "Guide Michelin" };
+  assert.equal(freshReasonLabel(year, "sv"), "Michelin · listad 2026");
+  assert.equal(freshReasonLabel(year, "en"), "Michelin · listed 2026");
+  assert.equal(freshReasonLabel(month, "sv"), "DN · listad mars 2026");
+  assert.equal(freshReasonLabel(month, "en"), "DN · listed March 2026");
+  assert.equal(freshReasonLabel(day, "sv"), "White Guide · listad 12 mars 2026");
+  assert.equal(freshReasonLabel(day, "en"), "White Guide · listed 12 Mar 2026");
+  assert.equal(freshReasonLabel(crawl, "sv"), "Michelin · kontrollerad 20 nov. 2026");
+  assert.equal(freshReasonLabel(crawl, "en"), "Michelin · checked 20 Nov 2026");
+  for (const entry of [year, month, day]) {
+    for (const lang of ["sv", "en"]) {
+      const text = freshReasonLabel(entry, lang);
+      assert.equal(/kontrollerad|checked/.test(text), false, "guide dates are not worded as our check");
+      assert.equal(/\b(ny|nytt|new|opened|öppnat)\b/i.test(text), false, "never implies a new opening");
+    }
+  }
+});
+
+test("undo restores the exact pin, including its original date and position", () => {
+  const a = { key: "public:1", id: 1, name: "A", pinnedAt: iso(10) };
+  const b = { key: "public:2", id: 2, name: "B", pinnedAt: iso(20) };
+  const c = { key: "public:3", id: 3, name: "C", pinnedAt: iso(30) };
+  const before = [a, b, c];
+  const removed = toggleFreshPick(before, b, NOW);
+  assert.deepEqual(restoreFreshPick(removed, before, "public:2"), before, "removal undone with original pinnedAt and order");
+
+  const added = toggleFreshPick(before, { id: 9, name: "Z" }, NOW);
+  assert.deepEqual(restoreFreshPick(added, before, "public:9"), before, "addition undone");
+
+  // A later, unrelated change survives the undo.
+  const later = toggleFreshPick(removed, { id: 7, name: "Later" }, NOW);
+  assert.deepEqual(restoreFreshPick(later, before, "public:2").map((pick) => pick.key), ["public:7", "public:1", "public:2", "public:3"]);
+});
+
+test("toast auto-dismisses, can be held open, and offers undo and retry", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const cms = await readFile(new URL("../src/app/cms.tsx", import.meta.url), "utf8");
+  assert.match(cms, /window\.setTimeout\(\(\) => showToast\(null\), toastAction \? 8000 : 4000\)/);
+  assert.match(cms, /if \(!activeToast \|\| isToastHeld\) return;/);
+  assert.match(cms, /onMouseEnter=\{\(\) => setIsToastHeld\(true\)\}/);
+  assert.match(cms, /label: lang === "sv" \? "Ångra" : "Undo"/);
+  assert.match(cms, /label: lang === "sv" \? "Försök igen" : "Try again"/);
+  assert.match(cms, /aria-label=\{lang === "sv" \? "Stäng meddelandet" : "Dismiss message"\}/);
+});
+
+test("place picker is a wired combobox with a visible Enter target", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const picker = await readFile(new URL("../src/components/SearchablePlaceSelect.tsx", import.meta.url), "utf8");
+  assert.match(picker, /useId\(\)/, "unique ids, so several pickers can share a page");
+  assert.match(picker, /aria-controls=\{listId\}/);
+  assert.match(picker, /aria-activedescendant=\{/);
+  assert.match(picker, /id=\{optionId\(index\)\}/);
+  assert.match(picker, /<label htmlFor=\{inputId\}>/);
+  assert.match(picker, /if \(isOpen && highlightedIndex < 0 && filteredPlaces\.length > 0\) setHighlightedIndex\(0\)/,
+    "Enter never selects an unhighlighted row");
+});
+
+test("admin Fresh-picks controls meet target, focus and contrast minimums", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
+  const rule = (selector) => {
+    const start = css.indexOf(`${selector} {`);
+    assert.ok(start >= 0, `missing rule ${selector}`);
+    return css.slice(start, css.indexOf("}", start));
+  };
+  assert.match(rule(".fresh-pick-toggle"), /min-height: 44px/);
+  assert.match(rule(".superpower-submit-btn"), /min-height: 44px/);
+  assert.match(rule(".superpower-form-group input.searchable-place-input"), /min-height: 46px/);
+  assert.match(rule(".fresh-picks-pins button::before"), /inset: -8px/, "28px visual + 8px each side = 44px hit area");
+  assert.match(rule(".searchable-place-input-wrapper:focus-within"), /outline: 2px solid var\(--color-water\)/);
+  assert.doesNotMatch(rule(".fresh-picks-empty"), /color-stone/, "Stone on Paper is only 4.10:1");
 });

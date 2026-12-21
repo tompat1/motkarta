@@ -24,6 +24,7 @@ from motkarta.stockholm_boundary import is_stockholm_municipality_place
 from motkarta.catalog_exclusions import is_excluded_catalog_name
 from motkarta.catalog_reconcile import is_generic_osm_note, reconcile_place_evidence_and_signals
 from motkarta.dog_friendly import is_tasstipset_source
+from motkarta.source_dates import normalize_published_at
 from scripts.fetch_tasstipset_dog_places import enrich_tasstipset_places
 
 
@@ -204,8 +205,37 @@ def neutral_place(record: dict[str, Any]) -> dict[str, Any]:
     }
     if record.get("website"):
         place["website"] = clean_text(record.get("website"))
+    published_fact = curated_published_fact(place["id"], record)
+    if published_fact:
+        place["sourceFacts"] = [published_fact]
     place.update(NEUTRAL_VALUE_FIELDS)
     return drop_empty(place)
+
+
+def curated_published_fact(place_id: int, record: dict[str, Any]) -> dict[str, Any] | None:
+    """Source fact carrying the guide's own publication date, when the record has one.
+
+    `publishedAt` is the guide's article/award date or first listing edition
+    (see motkarta/source_dates.py). Records without a valid one get no fact,
+    so Fresh picks keep dating them by capture time only.
+    """
+    captured_at = clean_text(record.get("lastUpdated"))
+    published_at = normalize_published_at(record.get("publishedAt"), captured_at or None)
+    if not published_at:
+        return None
+    source_name = clean_text(record.get("sourceName"))
+    fact = {
+        "id": f"{place_id}:curated:{normalized_name(source_name)}",
+        "placeId": place_id,
+        "field": "category",
+        "value": clean_text(record.get("evidenceLabel") or source_name),
+        "source": source_name,
+        "url": clean_text(record.get("sourceUrl")),
+        "verification": "listed",
+        "capturedAt": captured_at,
+        "publishedAt": published_at,
+    }
+    return drop_empty(fact)
 
 
 def merge_existing_place(existing: dict[str, Any], curated: dict[str, Any]) -> dict[str, Any]:
@@ -218,6 +248,15 @@ def merge_existing_place(existing: dict[str, Any], curated: dict[str, Any]) -> d
             merged[key] = curated[key]
 
     merged["tags"] = sorted(set([*existing.get("tags", []), *curated.get("tags", [])]))
+    curated_facts = curated.get("sourceFacts") or []
+    if curated_facts:
+        place_id = existing.get("id", curated.get("id"))
+        facts = [dict(fact) for fact in existing.get("sourceFacts") or []]
+        for fact in curated_facts:
+            rebased = {**fact, "placeId": place_id, "id": fact["id"].replace(f"{curated.get('id')}:", f"{place_id}:", 1)}
+            facts = [item for item in facts if item.get("id") != rebased["id"]]
+            facts.append(rebased)
+        merged["sourceFacts"] = facts
     merged["evidence"] = {**existing.get("evidence", {}), **curated.get("evidence", {})}
     merged["engagement"] = NEUTRAL_ENGAGEMENT.copy()
     merged.update(NEUTRAL_VALUE_FIELDS)

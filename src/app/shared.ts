@@ -579,7 +579,9 @@ export function modeLabel(mode: Mode, lang: Language): string {
   return mode;
 }
 
-export function sortModeLabel(sortMode: SortMode, lang: Language): string {
+export function sortModeLabel(sortMode: SortMode, lang: Language, kind?: EstablishmentFilter): string {
+  // In Fresh picks the default order is editorial (pins, then specialist-backed), not the score.
+  if (sortMode === "Motkarta score" && kind === "Fresh") return lang === "sv" ? "Utvalt först" : "Top picks first";
   if (sortMode === "Motkarta score") return lang === "sv" ? "Motkarta-poäng" : "Motkarta score";
   if (sortMode === "Newest") return lang === "sv" ? "Nyast först" : "Newest first";
   if (sortMode === "Distance") return lang === "sv" ? "Avstånd" : "Distance";
