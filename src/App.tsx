@@ -920,6 +920,7 @@ function AppContent({
     }
   }, []);
 
+  const isMobileMapClear = mobileTab === "map" && mobileViewMode === "map" && selected === null && !isPlaceDetailOpen;
   const handleSelectMobileTab = useCallback(
     (tab: MobileTab) => {
       setMobileTab(tab);
@@ -929,8 +930,9 @@ function AppContent({
         if (typeof window !== "undefined") {
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
-      } else if (tab === "map" && mobileTab === "map" && mobileViewMode === "map") {
-        // The map tab is the map/list switch: on the map it opens the list.
+      } else if (tab === "map" && isMobileMapClear) {
+        // The map tab is the map/list switch: on a clear map it opens the list.
+        // With a place preview or detail open, it first clears them (branch below).
         setIsMobileBottomSheetHidden(false);
         setConciergeAnswerCollapsed(true);
         setSelected(null);
@@ -985,7 +987,7 @@ function AppContent({
         scrollToMapWorkspace();
       }
     },
-    [kind, mobileTab, mobileViewMode, mode, scrollToMapWorkspace, selectKindFilter]
+    [isMobileMapClear, kind, mode, scrollToMapWorkspace, selectKindFilter]
   );
 
   const [isSourcesLoading, setIsSourcesLoading] = useState(false);
@@ -5840,7 +5842,7 @@ function AppContent({
         activeTab={mobileTab}
         onSelectTab={handleSelectMobileTab}
         savedCount={savedPlaceIds.length}
-        mapShowsList={mobileTab === "map" && mobileViewMode === "map"}
+        mapShowsList={isMobileMapClear}
         lang={lang}
       />
 
