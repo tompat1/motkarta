@@ -1,0 +1,163 @@
+{
+  "source": "OpenStreetMap Overpass API",
+  "license": "OpenStreetMap data is available under the Open Database License (ODbL).",
+  "query": "[out:json][timeout:60];nwr[\"craft\"~\"coffee_roaster\"](59.05,17.55,59.65,18.75);out center tags;",
+  "fetchedAt": "2026-12-22T00:15:00+00:00",
+  "osmBase": "2026-12-21T23:59:03Z",
+  "roasters": [
+    {
+      "osm": "node/2698629348",
+      "name": "Drop Coffee Roasters",
+      "address": null,
+      "lat": 59.3169067,
+      "lon": 18.0628136
+    },
+    {
+      "osm": "node/7557292748",
+      "name": "Lykke kaffegårdar",
+      "address": "Hauptvägen 21",
+      "lat": 59.2579156,
+      "lon": 18.0760029
+    },
+    {
+      "osm": "node/8783633450",
+      "name": "Muttley & Jack's",
+      "address": "Fortvägen 1-7",
+      "lat": 59.3980797,
+      "lon": 18.4375558
+    },
+    {
+      "osm": "node/9380291438",
+      "name": "Stockholm Roast",
+      "address": "Hallvägen 9",
+      "lat": 59.2920039,
+      "lon": 18.0774736
+    },
+    {
+      "osm": "node/11248431737",
+      "name": "Volca Coffee Roaster",
+      "address": null,
+      "lat": 59.3286234,
+      "lon": 18.0466801
+    },
+    {
+      "osm": "node/12688499728",
+      "name": "Pascal",
+      "address": null,
+      "lat": 59.3461878,
+      "lon": 18.0351139
+    },
+    {
+      "osm": "node/13339046836",
+      "name": "Höga Kusten Kaffe Rosteri",
+      "address": null,
+      "lat": 59.3336686,
+      "lon": 18.0376822
+    },
+    {
+      "osm": "node/14017861150",
+      "name": "Kersh",
+      "address": null,
+      "lat": 59.3168126,
+      "lon": 18.072158
+    },
+    {
+      "osm": "node/14356709677",
+      "name": "Café Rialto och Kungsholmens kafferosteri",
+      "address": null,
+      "lat": 59.33705,
+      "lon": 18.0257982
+    },
+    {
+      "osm": "node/14357430284",
+      "name": "Ziiip Coffee",
+      "address": "Lyftkransvägen 7A",
+      "lat": 59.21956,
+      "lon": 18.15351
+    },
+    {
+      "osm": "node/14357430285",
+      "name": "Standout Coffee",
+      "address": "Frihamnsgatan 28",
+      "lat": 59.34095,
+      "lon": 18.11659
+    },
+    {
+      "osm": "node/14357430287",
+      "name": "Ostindia Rosteriet",
+      "address": "Fredenvägen 11",
+      "lat": 59.56541,
+      "lon": 18.05348
+    },
+    {
+      "osm": "node/14357430288",
+      "name": "Karma Coffee",
+      "address": null,
+      "lat": 59.3401823,
+      "lon": 18.0685194
+    },
+    {
+      "osm": "node/14357430289",
+      "name": "Kafferosteriet Koppar",
+      "address": "Radiovägen 28",
+      "lat": 59.24029,
+      "lon": 18.21029
+    },
+    {
+      "osm": "node/14357430290",
+      "name": "Kaffemissionären",
+      "address": null,
+      "lat": 59.3159474,
+      "lon": 18.0722824
+    },
+    {
+      "osm": "node/14357430291",
+      "name": "K.W. Karlberg Kafferosteri",
+      "address": "Murarvägen 2",
+      "lat": 59.33908,
+      "lon": 18.24912
+    },
+    {
+      "osm": "node/14357430292",
+      "name": "Järna Rosteri",
+      "address": "Maskinvägen 5",
+      "lat": 59.09545,
+      "lon": 17.57984
+    },
+    {
+      "osm": "node/14357430293",
+      "name": "Johan & Nyström",
+      "address": "Lyftkransvägen 11",
+      "lat": 59.21944,
+      "lon": 18.15339
+    },
+    {
+      "osm": "node/14357430294",
+      "name": "Ingarö Rosteri",
+      "address": "Återvallsvägen 1A",
+      "lat": 59.27256,
+      "lon": 18.46888
+    },
+    {
+      "osm": "node/14357430295",
+      "name": "Gåshaga Kafferosteri",
+      "address": "Gåshaga Brygga 1",
+      "lat": 59.35547,
+      "lon": 18.23088
+    },
+    {
+      "osm": "node/14357452646",
+      "name": "White Cockatoo Kafferosteri",
+      "address": "Mjödvägen 6",
+      "lat": 59.56253,
+      "lon": 17.55826
+    },
+    {
+      "osm": "node/14458693930",
+      "name": "Arvid Nordquist",
+      "address": "Enköpingsvägen 100",
+      "lat": 59.4518684,
+      "lon": 17.8318982
+    }
+  ]
+}

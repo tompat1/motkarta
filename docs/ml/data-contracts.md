@@ -473,3 +473,13 @@ has a different meaning:
 - **Data status at introduction:** no committed ground-truth file exposes a
   date yet, so no `publishedAt` values exist in the catalog. Tests enforce
   that any committed value parses and precedes its capture date.
+
+## OSM roastery enrichment and coordinate repair (2026-12-22)
+
+- `scripts/enrich_osm_roasteries.py` reads the ODbL snapshot `data/raw/osm_coffee_roasters.json` (OSM `craft=coffee_roaster` in greater Stockholm, with `fetchedAt` and `osmBase`; refresh with `--fetch`).
+- Only coffee places (kinds Specialty coffee, Café, Bakery) are considered. A place is marked when a tagged roaster with a matching name sits within 150 m (`on_site`), or when a roaster carries exactly the place's brand name somewhere else (`brand`).
+- A marked place gets `specialty.ownRoastery = true`, the `Own roastery` tag, and one English note sentence ending in `(OpenStreetMap)`. Notes that already mention roasting are left as they are, and reruns are idempotent.
+- Names are never changed, because names key de-duplication and source matching.
+- This is a neutral, grounded attribute. It feeds the existing `ownRoastery` term of the specialty score and does not touch `specialistGuide`, `independentEditorial`, validation labels or hidden-gem gates.
+- The hand-typed coordinates in `scripts/normalize_specialty_coffee.py` were replaced with OSM venue coordinates. Standout Coffee had been placed in the water off Gärdet. `tests_python/test_osm_roasteries.py` asserts that it is within 50 m of its OSM node.
+- Known gaps, not fixed here: the gold-standard script still asserts brew methods, `verificationSources: 3` and `specialistGuide: 1.0` that no source backs. Pascal Kaffebar 517376147 duplicates 3010513455, about 106 m apart.

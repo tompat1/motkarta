@@ -85893,7 +85893,7 @@
       "kind": "Specialty coffee",
       "cuisine": "coffee shop",
       "area": "Södermalm",
-      "note": "Café from OpenStreetMap. Cuisine tag: coffee shop.",
+      "note": "Café from OpenStreetMap. Cuisine tag: coffee shop. Roasts its own coffee at its roastery on Lyftkransvägen 11 (OpenStreetMap).",
       "tags": [
         "Café",
         "Central Stockholm",
@@ -153618,7 +153618,7 @@
       "kind": "Specialty coffee",
       "cuisine": "",
       "area": "Vasastan",
-      "note": "A block from busy Odenplan, on a quiet corner, you'll find Café Pascal. In 2019 the coffee house won the prestigious Gulddraken award for best café in Stockholm. Great coffee and sandwiches with shrimp or porchetta to die for!",
+      "note": "A block from busy Odenplan, on a quiet corner, you'll find Café Pascal. In 2019 the coffee house won the prestigious Gulddraken award for best café in Stockholm. Great coffee and sandwiches with shrimp or porchetta to die for! Roasts its own coffee at its roastery (OpenStreetMap).",
       "tags": [
         "Café",
         "Central Stockholm",
@@ -153633,7 +153633,8 @@
         "Curated",
         "Anders Husa",
         "World's 50 Best Discovery",
-        "Visit Stockholm"
+        "Visit Stockholm",
+        "Own roastery"
       ],
       "is_hidden_gem": true,
       "is_structural_anomaly": false,
@@ -153692,7 +153693,7 @@
       "y": 47.38,
       "specialty": {
         "specialtyVerified": true,
-        "ownRoastery": false,
+        "ownRoastery": true,
         "traceableCoffee": true,
         "filterCoffee": true,
         "espressoBased": true,
@@ -161592,7 +161593,7 @@
       "kind": "Café",
       "cuisine": "cake",
       "area": "Södermalm",
-      "note": "Café Pascal has four locations; Odenplan and Gävlegatan in Vasastan, Skånegatan on Södermalm, and Sturegatan in Östermalm. All are defined by their generous sandwiches, a large selection of pastries, and freshly brewed coffee.",
+      "note": "Café Pascal has four locations; Odenplan and Gävlegatan in Vasastan, Skånegatan on Södermalm, and Sturegatan in Östermalm. All are defined by their generous sandwiches, a large selection of pastries, and freshly brewed coffee. Roasts its own coffee at its roastery (OpenStreetMap).",
       "tags": [
         "Café",
         "Cake",
@@ -161604,7 +161605,8 @@
         "Curated",
         "Anders Husa",
         "World's 50 Best Discovery",
-        "Visit Stockholm"
+        "Visit Stockholm",
+        "Own roastery"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -259384,12 +259386,13 @@
       "kind": "Café",
       "cuisine": "",
       "area": "Kungsholmen",
-      "note": "Café from OpenStreetMap.",
+      "note": "Café from OpenStreetMap. Roasts its own coffee at its roastery on Lyftkransvägen 11 (OpenStreetMap).",
       "tags": [
         "Café",
         "Central Stockholm",
         "OpenStreetMap",
-        "Opening hours"
+        "Opening hours",
+        "Own roastery"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -306249,11 +306252,12 @@
       "kind": "Specialty coffee",
       "cuisine": "",
       "area": "Söderort",
-      "note": "Specialty coffee from OpenStreetMap.",
+      "note": "Specialty coffee from OpenStreetMap. Roasts its own coffee on site (OpenStreetMap).",
       "tags": [
         "OpenStreetMap",
         "Specialty coffee",
-        "Söderort"
+        "Söderort",
+        "Own roastery"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -306311,7 +306315,7 @@
       "y": 78.55,
       "specialty": {
         "specialtyVerified": false,
-        "ownRoastery": false,
+        "ownRoastery": true,
         "traceableCoffee": false,
         "filterCoffee": true,
         "espressoBased": true,
@@ -321109,7 +321113,8 @@
         "Website",
         "Söderort",
         "Visit Stockholm",
-        "Curated"
+        "Curated",
+        "Own roastery"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -321166,7 +321171,7 @@
       "y": 65.92,
       "specialty": {
         "specialtyVerified": false,
-        "ownRoastery": false,
+        "ownRoastery": true,
         "traceableCoffee": false,
         "filterCoffee": true,
         "espressoBased": true,
@@ -344332,14 +344337,15 @@
       "kind": "Café",
       "cuisine": "",
       "area": "Östermalm",
-      "note": "Café Pascal has four locations; Odenplan and Gävlegatan in Vasastan, Skånegatan on Södermalm, and Sturegatan in Östermalm. All are defined by their generous sandwiches, a large selection of pastries, and freshly brewed coffee.",
+      "note": "Café Pascal has four locations; Odenplan and Gävlegatan in Vasastan, Skånegatan on Södermalm, and Sturegatan in Östermalm. All are defined by their generous sandwiches, a large selection of pastries, and freshly brewed coffee. Roasts its own coffee at its roastery (OpenStreetMap).",
       "tags": [
         "Café",
         "Central Stockholm",
         "OpenStreetMap",
         "Opening hours",
         "Visit Stockholm",
-        "Curated"
+        "Curated",
+        "Own roastery"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
@@ -382664,7 +382670,8 @@
         "Curated",
         "Anders Husa",
         "World's 50 Best Discovery",
-        "Visit Stockholm"
+        "Visit Stockholm",
+        "Own roastery"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": true,
@@ -389389,7 +389396,7 @@
       "kind": "Specialty coffee",
       "cuisine": "",
       "area": "Kungsholmen",
-      "note": "Specialty coffee from OpenStreetMap.",
+      "note": "Specialty coffee from OpenStreetMap. Roasts its own coffee on site (OpenStreetMap).",
       "tags": [
         "Central Stockholm",
         "Filter",
@@ -400355,14 +400362,15 @@
       "kind": "Café",
       "cuisine": "",
       "area": "Södermalm",
-      "note": "At Kersh, they serve their own coffee alongside fika and traditional Swedish snacks. The café, located in a former tobacco shop, has quickly become a popular gathering spot in Södermalm. In addition to the food and drinks, visitors appreciate the music and the welcoming atmosphere.",
+      "note": "At Kersh, they serve their own coffee alongside fika and traditional Swedish snacks. The café, located in a former tobacco shop, has quickly become a popular gathering spot in Södermalm. In addition to the food and drinks, visitors appreciate the music and the welcoming atmosphere. Roasts its own coffee on site (OpenStreetMap).",
       "tags": [
         "Café",
         "Central Stockholm",
         "OpenStreetMap",
         "Opening hours",
         "Visit Stockholm",
-        "Curated"
+        "Curated",
+        "Own roastery"
       ],
       "is_hidden_gem": false,
       "is_structural_anomaly": true,
@@ -411041,8 +411049,8 @@
       "sourceName": "Specialty Coffee Sweden Registry",
       "sourceUrl": "https://specialtycoffee.se",
       "evidenceLabel": "Specialty Coffee Sweden Registry",
-      "latitude": 59.3134,
-      "longitude": 18.0832,
+      "latitude": 59.31209,
+      "longitude": 18.07885,
       "x": 66.64,
       "y": 58,
       "ratingAverage": 0,
@@ -411147,12 +411155,13 @@
       "cuisine": "specialty coffee",
       "area": "Östermalm",
       "address": "Sturegatan 8, Stockholm",
-      "note": "Gold standard specialty coffee venue in Östermalm.",
+      "note": "Gold standard specialty coffee venue in Östermalm. Roasts its own coffee at its roastery (OpenStreetMap).",
       "tags": [
         "Filter",
         "Single origin",
         "Specialty Coffee Sweden Registry",
-        "Specialty coffee"
+        "Specialty coffee",
+        "Own roastery"
       ],
       "sourceName": "Specialty Coffee Sweden Registry",
       "sourceUrl": "https://specialtycoffee.se",
@@ -411191,7 +411200,7 @@
       },
       "specialty": {
         "specialtyVerified": true,
-        "ownRoastery": false,
+        "ownRoastery": true,
         "traceableCoffee": true,
         "filterCoffee": true,
         "espressoBased": true,
@@ -411232,7 +411241,7 @@
       "cuisine": "specialty coffee",
       "area": "Gärdet",
       "address": "Frihamnsgatan 23, Stockholm",
-      "note": "Gold standard specialty coffee venue in Östermalm.",
+      "note": "Gold standard specialty coffee venue in Östermalm. Roasts its own coffee on site (OpenStreetMap).",
       "tags": [
         "Filter",
         "Own roastery",
@@ -411243,8 +411252,8 @@
       "sourceName": "Specialty Coffee Sweden Registry",
       "sourceUrl": "https://specialtycoffee.se",
       "evidenceLabel": "Specialty Coffee Sweden Registry",
-      "latitude": 59.3478,
-      "longitude": 18.1189,
+      "latitude": 59.34095,
+      "longitude": 18.11659,
       "x": 73.78,
       "y": 45.26,
       "ratingAverage": 0,
@@ -435365,7 +435374,8 @@
         "Curated",
         "Kungsholmen",
         "Café",
-        "Wi-Fi"
+        "Wi-Fi",
+        "Own roastery"
       ],
       "evidenceLabel": "Featured in Visit Stockholm Open API (CC BY 4.0)",
       "evidence": {

@@ -44,3 +44,8 @@ Any venue whose name, category, tags, or cuisine contains keywords like `grill`,
 Commercial retail coffee chains and mass-market pod stores are strictly barred from receiving specialty coffee classification or being recommended:
 - **Excluded**: `Nespresso`, `Kahls` / `Kahls The & Kaffehandel`, `Wayne's Coffee`, `Espresso House`, `Starbucks`, `Bönor & Blad`, `Pressbyrån`, `7-Eleven`.
 - Commercial chains receive a `-9999` score penalty in RAG retrieval and are filtered out of map/list views.
+
+## Coordinates and roastery flag
+
+- Never hand-type coordinates for a venue. Take them from the OSM venue node, or from the admin geocoder plus a pin check. Typed coordinates once put Standout Coffee in the sea.
+- "Own roastery" comes from OpenStreetMap `craft=coffee_roaster` via `scripts/enrich_osm_roasteries.py`. It is stated in the venue note and never added to the venue name.
