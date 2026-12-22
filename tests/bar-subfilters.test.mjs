@@ -181,10 +181,29 @@ test("bar chips match whole words, not letters inside other words", async () => 
   assert.equal(matchesBarFeature({ note: "Food and drinks all day." }, "Cocktail bar"), false);
   assert.equal(matchesBarFeature({ tags: ["Wine bar"] }, "Wine bar"), true);
   assert.equal(matchesBarFeature({ note: "Liten vinbar med naturviner." }, "Wine bar"), true);
-  assert.equal(matchesBarFeature({ name: "Omnipollos Flora", note: "Hantverksöl och pizza." }, "Pub & beer"), true);
-  assert.equal(matchesBarFeature({ note: "Klassiska cocktails." }, "Cocktail bar"), true);
+  const omnipollo = rawPlacesData.places.find((p) => p.name === "Omnipollos Flora");
+  assert.equal(matchesBarFeature(omnipollo, "Pub & beer"), true);
+  assert.equal(matchesBarFeature({ note: "Hantverksöl och pizza." }, "Pub & beer"), false);
+  // A restaurant that serves wine or beer is not a wine bar or a pub.
+  const ateljen = rawPlacesData.places.find((p) => p.name === "Ateljéns Pizza Slakthusområdet");
+  assert.ok(ateljen?.note.includes("vin och öl"));
+  assert.equal(matchesBarFeature(ateljen, "Wine bar"), false);
+  assert.equal(matchesBarFeature(ateljen, "Pub & beer"), false);
+  assert.equal(matchesBarFeature({ note: "Klassiska cocktails till maten." }, "Cocktail bar"), false);
+  assert.equal(matchesBarFeature({ tags: ["Bar", "Cocktails"] }, "Cocktail bar"), true);
+  assert.equal(matchesBarFeature({ tags: ["Restaurant", "Cocktails"] }, "Cocktail bar"), false);
+  assert.equal(matchesBarFeature({ name: "Kasten Bistro & Vinbar" }, "Wine bar"), true);
+  // Strict: serving wine or cocktails does not make a restaurant a bar.
+  assert.equal(matchesBarFeature({ name: "Carls Food & Wine", tags: ["Restaurant"] }, "Wine bar"), false);
+  assert.equal(matchesBarFeature({ tags: ["Restaurant"], note: "Fin vinlista och sommelier." }, "Wine bar"), false);
+  assert.equal(matchesBarFeature({ name: "Bar Montan", tags: ["Bar", "Natural Wine"] }, "Wine bar"), true);
+  assert.equal(matchesBarFeature({ note: "Cozy wine bar Alba welcomed its first guests." }, "Wine bar"), true);
+  // A description naming another venue does not count.
+  assert.equal(matchesBarFeature({ note: "Fem år tog det för gänget bakom vinbaren Savant att hitta rätt lokal." }, "Wine bar"), false);
+  assert.equal(matchesBarFeature({ note: "A laid-back speakeasy with late-night energy." }, "Cocktail bar"), true);
   assert.equal(barFeatureFor("Vinbar"), "Wine bar");
   assert.equal(barFeatureFor("Dog friendly"), null);
   const wineBars = rawPlacesData.places.filter((p) => matchesBarFeature(p, "Wine bar"));
-  assert.ok(wineBars.length > 50, "real wine places still match");
+  assert.ok(wineBars.length > 30, "real wine bars still match");
+  assert.ok(wineBars.some((p) => p.name === "Kungsholmens Vinbar"));
 });

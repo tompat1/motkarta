@@ -306262,13 +306262,12 @@
       "is_hidden_gem": false,
       "is_structural_anomaly": false,
       "discoveryReasons": [
-        "it appears independent",
-        "it has lower local visibility"
+        "it appears independent"
       ],
       "discoverySignals": {
         "independent_business": true,
         "underrepresented_cuisine": false,
-        "low_local_visibility": true,
+        "low_local_visibility": false,
         "verified_open": false,
         "complete_profile": false,
         "recently_updated": false
@@ -306294,9 +306293,9 @@
         "recentReviews": 0,
         "credibleReviewers": 0,
         "inspectionStatus": 60,
-        "verifiedAttributes": 0,
+        "verifiedAttributes": 56.67,
         "dataFreshness": 80,
-        "confidence": "Low"
+        "confidence": "High"
       },
       "engagement": {
         "searchImpressions": 0,
