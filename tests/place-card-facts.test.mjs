@@ -9,7 +9,7 @@ import {
   visibleTagLabels,
   wifiFact,
 } from "../src/app/place-card-facts.ts";
-import { isInternalDiagnosticNote, getPublicPlaceNote, ownRoasteryLabel } from "../src/app/shared.ts";
+import { isInternalDiagnosticNote, getPublicPlaceNote, ownRoasteryLabel, placeFactLine } from "../src/app/shared.ts";
 
 test("place card facts render placeholders without inventing missing facts", () => {
   assert.deepEqual(openingHoursFact({}, "en"), {
@@ -96,8 +96,9 @@ test("getPublicPlaceNote hides internal pipeline notes and provides clean user-f
     area: "Kungsholmen",
     note: "Bakery imported from OpenStreetMap. Needs source enrichment before quality scoring.",
   };
-  assert.equal(getPublicPlaceNote(dogBakeryWithDiagnostic, "sv"), "Oberoende bageri i Kungsholmen.");
-  assert.equal(getPublicPlaceNote(dogBakeryWithDiagnostic, "en"), "Independent bakery in Kungsholmen.");
+  // No real description: the line is built from facts, never from ranking reasons.
+  assert.equal(getPublicPlaceNote(dogBakeryWithDiagnostic, "sv"), "Bageri i Kungsholmen.");
+  assert.equal(getPublicPlaceNote(dogBakeryWithDiagnostic, "en"), "Bakery in Kungsholmen.");
 
   const genuinePlace = {
     name: "Lillebrors Bageri",
@@ -131,4 +132,24 @@ test("roasting coffee places say so on the card, and the roastery note stays vis
   const note = "Micro-roastery and coffee shop on Hauptvägen in Hökarängen. Roasts its own coffee on site.";
   assert.equal(isInternalDiagnosticNote(note), false);
   assert.equal(getPublicPlaceNote({ note, discoveryReasons: ["it appears independent"] }, "en"), note);
+});
+
+test("cards without a description get a fact line instead of a ranking reason", () => {
+  const grill = {
+    kind: "Restaurant", cuisine: "turkish;kebab", address: "Svartlösavägen 52, Stockholm", area: "Söderort",
+    note: "Restaurant from OpenStreetMap.", discoveryReasons: ["it appears independent"],
+  };
+  assert.equal(getPublicPlaceNote(grill, "en"), "Turkish and kebab on Svartlösavägen.");
+  assert.equal(getPublicPlaceNote(grill, "sv"), "Turkiskt och kebab på Svartlösavägen.");
+  const roaster = { kind: "Specialty coffee", cuisine: "coffee_shop", specialty: { ownRoastery: true }, address: "Torsgatan 2", area: "Vasastan" };
+  assert.equal(placeFactLine(roaster, "sv"), "Specialkaffe med eget rosteri på Torsgatan.");
+  assert.equal(placeFactLine(roaster, "en"), "Specialty coffee with its own roastery on Torsgatan.");
+  const noStreet = { kind: "Café", address: "Central Stockholm, Stockholm", area: "Central Stockholm",
+    nearestTransit: [{ name: "Rådhuset", distanceM: 300 }] };
+  assert.equal(placeFactLine(noStreet, "sv"), "Café nära Rådhuset.");
+  const farStation = { ...noStreet, nearestTransit: [{ name: "Rådhuset", distanceM: 1500 }] };
+  assert.equal(placeFactLine(farStation, "en"), "Café in Central Stockholm.");
+  // A cuisine with no Swedish label is left out of the Swedish line rather than shown in English.
+  assert.equal(placeFactLine({ kind: "Restaurant", cuisine: "gastropub", address: "Svartlösavägen 52" }, "sv"), "Restaurang på Svartlösavägen.");
+  for (const lang of ["sv", "en"]) assert.doesNotMatch(placeFactLine(grill, lang), /independent|oberoende/i);
 });

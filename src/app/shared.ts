@@ -130,6 +130,20 @@ export function cuisineLabel(value: string, lang: Language = "sv"): string {
       pub: "Pub & Ölbar",
       beer: "Pub & Ölbar",
       grill: "Grill & BBQ",
+      barbecue: "Grill & BBQ",
+      american: "Amerikanskt",
+      turkish: "Turkiskt",
+      persian: "Persiskt",
+      scandinavian: "Skandinaviskt",
+      mediterranean: "Medelhavsmat",
+      international: "Internationellt",
+      "steak house": "Stekhus",
+      fish: "Fisk & skaldjur",
+      sausage: "Korv",
+      meat: "Kött",
+      cake: "Tårtor & kakor",
+      "ice cream": "Glass",
+      breakfast: "Frukost",
       pasta: "Pasta",
       sandwich: "Smörgåsar & Mackor",
       greek: "Grekiskt",
@@ -880,27 +894,76 @@ export function isInternalDiagnosticNote(note: string | undefined | null): boole
   );
 }
 
-export function getPublicPlaceNote(
-  place: { note?: string; discoveryReasons?: string[]; evidenceLabel?: string; kind?: string; area?: string },
-  lang: Language = "sv"
-): string {
+type PlaceNoteInput = {
+  note?: string;
+  kind?: string;
+  area?: string;
+  address?: string;
+  cuisine?: string;
+  specialty?: { ownRoastery?: boolean } | null;
+  tags?: string[];
+  nearestTransit?: { name?: string; distanceM?: number }[] | null;
+};
+
+/** Cuisine values that only repeat the place type, so they add nothing to the line. */
+const REDUNDANT_CUISINES = new Set(["coffee shop", "coffee", "cafe", "café", "bakery", "restaurant", "bar", "regional"]);
+/** Cuisine words that read the same in Swedish and English. */
+const SHARED_CUISINE_WORDS = new Set([
+  "pizza", "sushi", "kebab", "pasta", "ramen", "tapas", "dim sum", "poke", "falafel", "bistro", "tex-mex", "bubble tea", "fine dining",
+]);
+
+/** Up to two cuisines in the visitor's language; Swedish skips cuisines with no Swedish label. */
+function factCuisines(place: PlaceNoteInput, lang: Language): string[] {
+  const out: string[] = [];
+  for (const raw of (place.cuisine ?? "").split(/[;,]/)) {
+    const key = raw.trim().toLowerCase().replaceAll("_", " ");
+    if (!key || REDUNDANT_CUISINES.has(key)) continue;
+    const label = cuisineLabel(key, lang);
+    // An unlabelled cuisine comes back the same in both languages: English in a Swedish line.
+    if (lang === "sv" && label === cuisineLabel(key, "en") && !SHARED_CUISINE_WORDS.has(key)) continue;
+    if (!out.some((existing) => existing.toLowerCase() === label.toLowerCase())) out.push(label);
+    if (out.length === 2) break;
+  }
+  return out;
+}
+
+/** The street name from an address with a house number ("Svartlösavägen 52, Stockholm" -> "Svartlösavägen"). */
+function factStreet(address: string | undefined): string | null {
+  const first = (address ?? "").split(",")[0]?.trim() ?? "";
+  if (!/\d/.test(first)) return null;
+  const street = first.replace(/\s+\d[\dA-Za-z\s\-–]*$/u, "").trim();
+  return /\p{L}{3,}/u.test(street) ? street : null;
+}
+
+/**
+ * The card line for a place without a real description, built only from facts
+ * we hold: cuisine (or type), own roastery, and street or nearest station.
+ * For example "Grill & BBQ på Svartlösavägen." or "Specialty coffee with its own
+ * roastery on Hauptvägen." Ranking reasons stay under "Why this recommendation?".
+ */
+export function placeFactLine(place: PlaceNoteInput, lang: Language = "sv"): string {
+  const cuisines = factCuisines(place, lang);
+  const joiner = lang === "sv" ? " och " : " and ";
+  let head = cuisines.length
+    ? cuisines.map((label, index) => (index === 0 ? label : label.toLowerCase())).join(joiner)
+    : lang === "sv" && place.kind === "Specialty coffee"
+      ? "Specialkaffe"
+      : kindFilterLabel(place.kind ?? "ställe", lang);
+  if (ownRoasteryLabel(place, lang)) head += lang === "sv" ? " med eget rosteri" : " with its own roastery";
+
+  const street = factStreet(place.address);
+  if (street) return `${head} ${lang === "sv" ? "på" : "on"} ${street}.`;
+  const station = (place.nearestTransit ?? []).find((stop) => stop?.name && (stop.distanceM ?? Infinity) <= 800);
+  if (station?.name) return `${head} ${lang === "sv" ? "nära" : "near"} ${station.name}.`;
+  if (place.area) return `${head} ${lang === "sv" ? "i" : "in"} ${place.area}.`;
+  return `${head}.`;
+}
+
+export function getPublicPlaceNote(place: PlaceNoteInput, lang: Language = "sv"): string {
   if (place.note && !isInternalDiagnosticNote(place.note)) {
     return place.note.trim();
   }
-  if (place.discoveryReasons && place.discoveryReasons.length > 0) {
-    const candidate = place.discoveryReasons[0];
-    if (candidate && !isInternalDiagnosticNote(candidate)) {
-      return candidate.charAt(0).toUpperCase() + candidate.slice(1);
-    }
-  }
-  if (place.evidenceLabel && !isInternalDiagnosticNote(place.evidenceLabel) && place.evidenceLabel !== "No source evidence yet") {
-    return place.evidenceLabel;
-  }
-  const kindLabel = kindFilterLabel(place.kind ?? "ställe", lang).toLowerCase();
-  const areaLabel = place.area ?? "Stockholm";
-  return lang === "sv"
-    ? `Oberoende ${kindLabel} i ${areaLabel}.`
-    : `Independent ${kindLabel} in ${areaLabel}.`;
+  return placeFactLine(place, lang);
 }
 
 export type SuperpowerMode = "add_place" | "add_review" | "add_photo" | "rate_place" | "add_source" | "fresh_pick";
