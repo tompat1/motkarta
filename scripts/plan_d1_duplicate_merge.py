@@ -119,7 +119,11 @@ def sql_text(value: Any) -> str:
     return "'" + str(value).replace("'", "''") + "'"
 
 
-def build_sql(batch: str, auto: list[dict[str, Any]]) -> tuple[str, str]:
+PUBLISHED_LIVE = "SELECT id FROM establishments WHERE duplicate_resolution IS NULL AND lifecycle_state IN ('baseline','verified','featured')"
+
+
+def build_sql(batch: str, auto: list[dict[str, Any]], live: str = PUBLISHED_LIVE, merged_set: str = "") -> tuple[str, str]:
+    """`live` selects the ids a pair may still be merged from; `merged_set` adds columns to the merged row's update."""
     b = sql_text(batch)
     now = "strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
     lines = [
@@ -137,7 +141,6 @@ def build_sql(batch: str, auto: list[dict[str, Any]]) -> tuple[str, str]:
         lines.append(f"INSERT OR IGNORE INTO audit_merge_map (batch, drop_id, keep_id) VALUES {values};")
     # Guard: skip pairs whose rows changed since the plan was made (already merged, unpublished or gone).
     # A row with any duplicate decision (merged, or kept separate by an admin) is never touched.
-    live = "SELECT id FROM establishments WHERE duplicate_resolution IS NULL AND lifecycle_state IN ('baseline','verified','featured')"
     # Rows already merged by an earlier run of this batch stay, so a second run changes nothing.
     lines.append(
         f"DELETE FROM audit_merge_map WHERE batch = {b} AND (drop_id NOT IN ({live}) OR keep_id NOT IN ({live}))"
@@ -202,7 +205,7 @@ def build_sql(batch: str, auto: list[dict[str, Any]]) -> tuple[str, str]:
         f" WHERE id IN (SELECT keep_id FROM audit_merge_fills WHERE batch = {b} AND col = 'osm');"
     )
     lines.append(
-        f"UPDATE establishments SET duplicate_resolution = 'merged', merged_into_establishment_id = {keep_of('establishments.id')},"
+        f"UPDATE establishments SET duplicate_resolution = 'merged', merged_into_establishment_id = {keep_of('establishments.id')},{merged_set}"
         f" updated_at = {now} WHERE id IN {in_map} AND duplicate_resolution IS NULL;"
     )
     # Saved lists keep their places: a dropped id becomes the kept id (once, in the same position).
