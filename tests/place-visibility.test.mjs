@@ -67,12 +67,12 @@ test("publication identity handles namespaces, branches, aliases and legacy impo
 test("pending_confirmation queue surfaces unconfirmed candidates and places missing coordinates with user submissions first", async (t) => {
   const { env, sqlite } = await database(t);
   sqlite.prepare(`INSERT INTO establishments
-    (id, name, type, district, description, latitude, longitude, lifecycle_state, candidate_source_type, created_at, updated_at)
+    (id, name, type, district, description, latitude, longitude, lifecycle_state, candidate_source_type, created_at, updated_at, address)
     VALUES
-    (101, 'New User Tip', 'Café', 'Södermalm', '', NULL, NULL, 'candidate', 'user_submission', '2026-11-20', '2026-11-20'),
-    (102, 'Imported Candidate', 'Restaurant', 'Vasastan', '', 59.34, 18.05, 'candidate', 'osm_baseline', '2026-11-21', '2026-11-21'),
-    (103, 'Missing Coords Baseline', 'Bakery', 'Östermalm', '', NULL, NULL, 'baseline', 'osm_baseline', '2026-11-19', '2026-11-19'),
-    (104, 'Closed Candidate', 'Restaurant', 'Solna', '', NULL, NULL, 'candidate', 'user_submission', '2026-11-22', '2026-11-22')`)
+    (101, 'New User Tip', 'Café', 'Södermalm', '', NULL, NULL, 'candidate', 'user_submission', '2026-11-20', '2026-11-20', NULL),
+    (102, 'Imported Candidate', 'Restaurant', 'Vasastan', '', 59.34, 18.05, 'candidate', 'osm_baseline', '2026-11-21', '2026-11-21', 'Odengatan 9'),
+    (103, 'Missing Coords Baseline', 'Bakery', 'Östermalm', '', NULL, NULL, 'baseline', 'osm_baseline', '2026-11-19', '2026-11-19', NULL),
+    (104, 'Closed Candidate', 'Restaurant', 'Solna', '', NULL, NULL, 'candidate', 'user_submission', '2026-11-22', '2026-11-22', NULL)`)
     .run();
   sqlite.prepare(`UPDATE establishments SET validation_label = 'closed_wrong_category' WHERE id = 104`).run();
 
@@ -80,6 +80,29 @@ test("pending_confirmation queue surfaces unconfirmed candidates and places miss
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.deepEqual(body.candidates.map((p) => p.name), ["New User Tip", "Imported Candidate", "Missing Coords Baseline"]);
+});
+
+test("imported candidates without data wait in queue_needs_data and strong candidates lead the pending queue", async (t) => {
+  const { env, sqlite } = await database(t);
+  sqlite.prepare(`INSERT INTO establishments
+    (id, name, type, district, description, latitude, longitude, address, website, opening_hours, lifecycle_state, candidate_source_type, created_at, updated_at)
+    VALUES
+    (301, 'Tip Without Data', 'Café', 'Södermalm', '', NULL, NULL, NULL, NULL, NULL, 'candidate', 'user_submission', '2026-11-01', '2026-11-01'),
+    (302, 'Address Only', 'Restaurant', 'Vasastan', '', 59.34, 18.05, 'Odengatan 1', NULL, NULL, 'candidate', 'municipal_unmatched', '2026-11-25', '2026-11-25'),
+    (303, 'Strong Candidate', 'Restaurant', 'Vasastan', '', 59.34, 18.05, 'Odengatan 2', 'https://strong.example', NULL, 'candidate', 'google_metadata', '2026-11-02', '2026-11-02'),
+    (304, 'Hours Only', 'Bar', 'Vasastan', '', 59.34, 18.05, NULL, 'https://hours.example', 'Mo-Su 16:00-01:00', 'candidate', 'osm_unmatched', '2026-11-03', '2026-11-03'),
+    (305, 'No Position', 'Restaurant', 'Kungsholmen', '', NULL, NULL, 'Fleminggatan 1', 'https://nopos.example', NULL, 'candidate', 'osm_unmatched', '2026-11-04', '2026-11-04'),
+    (306, 'Nothing Known', 'Restaurant', 'Kungsholmen', '', 59.33, 18.03, '  ', NULL, NULL, 'candidate', 'osm_unmatched', '2026-11-05', '2026-11-05')`)
+    .run();
+
+  const pending = await (await candidates({ request: request("/api/admin/candidates?state=pending_confirmation"), env })).json();
+  assert.deepEqual(pending.candidates.map((p) => p.name), ["Tip Without Data", "Strong Candidate", "Hours Only", "Address Only"]);
+
+  const waiting = await (await candidates({ request: request("/api/admin/candidates?state=queue_needs_data"), env })).json();
+  assert.deepEqual(waiting.candidates.map((p) => p.name).sort(), ["No Position", "Nothing Known"]);
+
+  const searched = await (await candidates({ request: request("/api/admin/candidates?state=queue_needs_data&q=Nothing"), env })).json();
+  assert.deepEqual(searched.candidates.map((p) => p.name), ["Nothing Known"]);
 });
 
 test("featured queue automatically includes venues with 2+ verified source badges", async (t) => {

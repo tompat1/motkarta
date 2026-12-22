@@ -49,7 +49,7 @@ type Env = {
 } & AdminAuthEnv;
 
 type ValidationLabel = NonNullable<PlaceInput["validationLabel"]>;
-type CandidateStateFilter = PlaceLifecycleState | "pending_confirmation" | "unresolved_region" | "needs_input" | "ml_dashboard" | "all" | "removed";
+type CandidateStateFilter = PlaceLifecycleState | "pending_confirmation" | "queue_needs_data" | "unresolved_region" | "needs_input" | "ml_dashboard" | "all" | "removed";
 type AdminAction =
   | "promote"
   | "merge_duplicate"
@@ -102,7 +102,7 @@ type EstablishmentLookupRow = {
 };
 
 const lifecycleStates: PlaceLifecycleState[] = ["baseline", "candidate", "verified", "featured"];
-const stateFilters: CandidateStateFilter[] = [...lifecycleStates, "pending_confirmation", "unresolved_region", "needs_input", "ml_dashboard", "all", "removed"];
+const stateFilters: CandidateStateFilter[] = [...lifecycleStates, "pending_confirmation", "queue_needs_data", "unresolved_region", "needs_input", "ml_dashboard", "all", "removed"];
 const adminActions: AdminAction[] = [
   "promote",
   "merge_duplicate",
@@ -188,6 +188,7 @@ export async function onRequestGet(context: EventContext<Env>) {
     if (
       stateParam === "candidate" ||
       stateParam === "pending_confirmation" ||
+      stateParam === "queue_needs_data" ||
       stateParam === "featured" ||
       duplicatesOnly
     ) {
@@ -823,6 +824,28 @@ async function tableExists(db: D1Database, table: string) {
   return Boolean(results?.[0]?.name);
 }
 
+/**
+ * An imported candidate a reviewer cannot decide on yet: no map position, or
+ * neither address nor website. It waits in the "missing data" tab, out of the
+ * main queue. User tips always stay in the main queue.
+ */
+export function sqlQueueNeedsData(alias = "e") {
+  return `(${alias}.lifecycle_state = 'candidate'
+    AND COALESCE(${alias}.candidate_source_type, '') != 'user_submission'
+    AND (${alias}.latitude IS NULL OR ${alias}.longitude IS NULL
+      OR (COALESCE(TRIM(${alias}.address), '') = '' AND COALESCE(TRIM(${alias}.website), '') = '')))`;
+}
+
+const pendingQueueOrder = `
+  GROUP BY e.id
+  ORDER BY CASE WHEN e.candidate_source_type = 'user_submission' THEN 0 ELSE 1 END ASC,
+           CASE WHEN COALESCE(TRIM(e.address), '') != '' AND COALESCE(TRIM(e.website), '') != '' THEN 0 ELSE 1 END ASC,
+           CASE WHEN COALESCE(TRIM(e.opening_hours), '') != '' THEN 0 ELSE 1 END ASC,
+           COALESCE(e.created_at, e.updated_at, '') DESC,
+           e.id DESC
+  LIMIT ?
+`;
+
 function buildCandidateSelect(options: CandidateQueryOptions) {
   const duplicateCountSql = options.includeDuplicates ? "NULL" : "0";
   const duplicateMatchesSql = options.includeDuplicates ? "NULL" : "''";
@@ -915,23 +938,17 @@ async function loadCandidates(
       return results ?? [];
     }
 
-    if (state === "pending_confirmation") {
-      const pendingOrder = `
-        GROUP BY e.id
-        ORDER BY CASE WHEN e.candidate_source_type = 'user_submission' THEN 0 ELSE 1 END ASC,
-                 COALESCE(e.created_at, e.updated_at, '') DESC,
-                 e.id DESC
-        LIMIT ?
-      `;
+    if (state === "pending_confirmation" || state === "queue_needs_data") {
       const pendingWhere = `
         WHERE (${searchClause})
           AND COALESCE(e.validation_label, '') != 'closed_wrong_category'
           AND COALESCE(e.chain_status, '') != 'chain'
           AND COALESCE(e.duplicate_resolution, '') != 'merged'
           AND (e.lifecycle_state = 'candidate' OR e.latitude IS NULL OR e.longitude IS NULL)
+          AND ${state === "queue_needs_data" ? "" : "NOT "}${sqlQueueNeedsData("e")}
       `;
       const { results } = await db
-        .prepare(`${select} ${pendingWhere} ${pendingOrder}`)
+        .prepare(`${select} ${pendingWhere} ${pendingQueueOrder}`)
         .bind(qPattern, qPattern, qPattern, qPattern, trimmedQuery, limit)
         .all<CandidateRow>();
       return results ?? [];
@@ -993,21 +1010,15 @@ async function loadCandidates(
     return results ?? [];
   }
 
-  if (state === "pending_confirmation") {
-    const pendingOrder = `
-      GROUP BY e.id
-      ORDER BY CASE WHEN e.candidate_source_type = 'user_submission' THEN 0 ELSE 1 END ASC,
-               COALESCE(e.created_at, e.updated_at, '') DESC,
-               e.id DESC
-      LIMIT ?
-    `;
+  if (state === "pending_confirmation" || state === "queue_needs_data") {
     const pendingWhere = `
       WHERE COALESCE(e.validation_label, '') != 'closed_wrong_category'
         AND COALESCE(e.chain_status, '') != 'chain'
         AND COALESCE(e.duplicate_resolution, '') != 'merged'
         AND (e.lifecycle_state = 'candidate' OR e.latitude IS NULL OR e.longitude IS NULL)
+        AND ${state === "queue_needs_data" ? "" : "NOT "}${sqlQueueNeedsData("e")}
     `;
-    const { results } = await db.prepare(`${select}${pendingWhere} ${pendingOrder}`).bind(limit).all<CandidateRow>();
+    const { results } = await db.prepare(`${select}${pendingWhere} ${pendingQueueOrder}`).bind(limit).all<CandidateRow>();
     return results ?? [];
   }
 

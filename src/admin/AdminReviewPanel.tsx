@@ -44,7 +44,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 
-type AdminStateFilter = PlaceLifecycleState | "pending_confirmation" | "unresolved_region" | "needs_input" | "ml_dashboard" | "all" | "removed";
+type AdminStateFilter = PlaceLifecycleState | "pending_confirmation" | "queue_needs_data" | "unresolved_region" | "needs_input" | "ml_dashboard" | "all" | "removed";
 type ConcourseRailTab = "desk" | "queue" | "duplicates" | "coverage" | "sources" | "ml" | "runbooks";
 type AdminValidationLabel = NonNullable<PlaceInput["validationLabel"]>;
 type DashboardQueueFocus = "all" | "new" | "hidden_gem_ready" | "missing_cuisine" | "needs_evidence" | "duplicates";
@@ -179,7 +179,7 @@ export {
   localizeD1QuotaMessage,
 };
 
-const adminStateFilters: AdminStateFilter[] = ["pending_confirmation", "all", "removed", "candidate", "baseline", "verified", "featured", "unresolved_region", "needs_input"];
+const adminStateFilters: AdminStateFilter[] = ["pending_confirmation", "queue_needs_data", "all", "removed", "candidate", "baseline", "verified", "featured", "unresolved_region", "needs_input"];
 
 export function AdminReviewPanel({
   lang = "sv",
@@ -2545,7 +2545,7 @@ export function AdminReviewPanel({
                             setQueueFocus("all");
                             setStateFilter(state);
                             setRailTab(
-                              state === "pending_confirmation" || state === "candidate" ? "queue" : "desk",
+                              state === "pending_confirmation" || state === "queue_needs_data" || state === "candidate" ? "queue" : "desk",
                             );
                           }}
                         >
@@ -3466,6 +3466,7 @@ function lifecycleStateLabel(state: AdminStateFilter | string, lang: Language) {
     verified: { sv: "Verifierad", en: "Verified" },
     featured: { sv: "Utvald", en: "Featured" },
     pending_confirmation: { sv: "Att bekräfta", en: "Pending approval" },
+    queue_needs_data: { sv: "Kö: saknar data", en: "Queue: missing data" },
     unresolved_region: { sv: "Saknar region", en: "Needs Region" },
     needs_input: { sv: "Saknar uppgifter", en: "Needs Info" },
     ml_dashboard: { sv: "🤖 ML & Modeller", en: "🤖 ML & Models" },
@@ -3518,8 +3519,12 @@ function stateFilterHelpText(filter: AdminStateFilter, lang: Language): string {
   switch (filter) {
     case "pending_confirmation":
       return lang === "sv"
-        ? "Att bekräfta: Nya platser (användartips, kandidater eller platser utan koordinater) som ännu inte syns på kartan och kräver manuell bekräftelse innan publicering."
-        : "Pending approval: New places (user submissions, candidates, or places missing coordinates) not yet shown on the map that require manual confirmation before publishing.";
+        ? "Att bekräfta: Nya platser (användartips, kandidater eller platser utan koordinater) som ännu inte syns på kartan och kräver manuell bekräftelse innan publicering. Användartips visas först, sedan platser med adress och webbplats och sedan platser med öppettider."
+        : "Pending approval: New places (user submissions, candidates, or places missing coordinates) not yet shown on the map that require manual confirmation before publishing. User tips come first, then places with an address and website, then places with opening hours.";
+    case "queue_needs_data":
+      return lang === "sv"
+        ? "Kö: saknar data: Importerade kandidater utan kartposition, eller utan både adress och webbplats. De väntar här tills uppgifterna finns, så att Att bekräfta bara visar platser du kan ta ställning till. Användartips stannar alltid i Att bekräfta."
+        : "Queue: missing data: Imported candidates with no map position, or with neither address nor website. They wait here until the facts exist, so Pending approval only shows places you can decide on. User tips always stay in Pending approval.";
     case "candidate":
       return lang === "sv"
         ? "Kandidater: Nya förslag från OSM, livsmedelskontroll och guider. Prioritera rader med '✨ X användartips' och kontrollera att platsen har minst 2 oberoende källor för dolda pärlor."
