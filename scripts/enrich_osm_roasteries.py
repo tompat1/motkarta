@@ -42,7 +42,11 @@ GENERIC = {
     "cafe", "kafe", "coffee", "kaffe", "roasters", "roaster", "roastery", "rosteri", "rosteriet",
     "kafferosteri", "kafferosteriet", "bar", "kaffebar", "and", "och", "the", "stockholm", "ab",
 }
-NOTE_MARK = "(OpenStreetMap)"
+# The app hides notes that read as pipeline placeholders (src/app/shared.ts
+# isInternalDiagnosticNote), so the sentence must not name the data source,
+# and a placeholder note is replaced rather than extended.
+PLACEHOLDER_NOTE = re.compile(r"openstreetmap|imported from|google places|gold standard specialty coffee venue", re.I)
+ALREADY_SAID = re.compile(r"roast|rost", re.I)
 
 
 def normalize(value: str) -> str:
@@ -103,9 +107,9 @@ def match_roaster(place: dict[str, Any], roasters: list[dict[str, Any]]) -> tupl
 
 def roastery_sentence(kind: str, roaster: dict[str, Any]) -> str:
     if kind == "on_site":
-        return f"Roasts its own coffee on site {NOTE_MARK}."
+        return "Roasts its own coffee on site."
     where = f" on {roaster['address']}" if roaster.get("address") else ""
-    return f"Roasts its own coffee at its roastery{where} {NOTE_MARK}."
+    return f"Roasts its own coffee at its own roastery{where}."
 
 
 def apply(places: list[dict[str, Any]], roasters: list[dict[str, Any]]) -> list[str]:
@@ -123,10 +127,11 @@ def apply(places: list[dict[str, Any]], roasters: list[dict[str, Any]]) -> list[
         if isinstance(place.get("specialty"), dict):
             place["specialty"]["ownRoastery"] = True
         note = (place.get("note") or "").strip()
-        # Skip notes that already say so ("Their coffee is roasted at ...").
-        if NOTE_MARK not in note and not re.search(r"roast|rost", note, re.IGNORECASE):
-            sentence = roastery_sentence(kind, roaster)
-            place["note"] = f"{note} {sentence}".strip() if note else sentence
+        sentence = roastery_sentence(kind, roaster)
+        if not note or PLACEHOLDER_NOTE.search(note):
+            place["note"] = sentence
+        elif not ALREADY_SAID.search(note):  # e.g. "Their coffee is roasted at ..."
+            place["note"] = f"{note} {sentence}"
         changed.append(f"{place['name']} ({kind}: {roaster['name']})")
     return changed
 

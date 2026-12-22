@@ -168,3 +168,23 @@ test("FoodMap and BarAndPubIcons correctly classify and assign map icons for bar
   assert.equal(getPlaceDrinkCategory({ name: "Taco Bar Kungsgatan", kind: "Restaurant" }), null);
   assert.equal(getPlaceDrinkCategory({ name: "Joe & The Juice Bar", kind: "Café" }), null);
 });
+
+test("bar chips match whole words, not letters inside other words", async () => {
+  const { matchesBarFeature, barFeatureFor } = await import("../src/app/bar-filters.ts");
+  const anatolia = rawPlacesData.places.find((p) => p.name === "Anatolia Kolgrill");
+  const lavin = rawPlacesData.places.find((p) => p.name === "Restaurang Lavin");
+  assert.ok(anatolia && lavin, "fixture places exist");
+  // "serving" and "Lavin" contain the letters v-i-n; neither is a wine bar.
+  assert.equal(matchesBarFeature(anatolia, "Wine bar"), false);
+  assert.equal(matchesBarFeature(lavin, "Wine bar"), false);
+  assert.equal(matchesBarFeature({ note: "A public square, follow the path." }, "Pub & beer"), false);
+  assert.equal(matchesBarFeature({ note: "Food and drinks all day." }, "Cocktail bar"), false);
+  assert.equal(matchesBarFeature({ tags: ["Wine bar"] }, "Wine bar"), true);
+  assert.equal(matchesBarFeature({ note: "Liten vinbar med naturviner." }, "Wine bar"), true);
+  assert.equal(matchesBarFeature({ name: "Omnipollos Flora", note: "Hantverksöl och pizza." }, "Pub & beer"), true);
+  assert.equal(matchesBarFeature({ note: "Klassiska cocktails." }, "Cocktail bar"), true);
+  assert.equal(barFeatureFor("Vinbar"), "Wine bar");
+  assert.equal(barFeatureFor("Dog friendly"), null);
+  const wineBars = rawPlacesData.places.filter((p) => matchesBarFeature(p, "Wine bar"));
+  assert.ok(wineBars.length > 50, "real wine places still match");
+});

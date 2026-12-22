@@ -85893,7 +85893,7 @@
       "kind": "Specialty coffee",
       "cuisine": "coffee shop",
       "area": "Södermalm",
-      "note": "Café from OpenStreetMap. Cuisine tag: coffee shop. Roasts its own coffee at its roastery on Lyftkransvägen 11 (OpenStreetMap).",
+      "note": "Roasts its own coffee at its own roastery on Lyftkransvägen 11.",
       "tags": [
         "Café",
         "Central Stockholm",
@@ -153618,7 +153618,7 @@
       "kind": "Specialty coffee",
       "cuisine": "",
       "area": "Vasastan",
-      "note": "A block from busy Odenplan, on a quiet corner, you'll find Café Pascal. In 2019 the coffee house won the prestigious Gulddraken award for best café in Stockholm. Great coffee and sandwiches with shrimp or porchetta to die for! Roasts its own coffee at its roastery (OpenStreetMap).",
+      "note": "A block from busy Odenplan, on a quiet corner, you'll find Café Pascal. In 2019 the coffee house won the prestigious Gulddraken award for best café in Stockholm. Great coffee and sandwiches with shrimp or porchetta to die for! Roasts its own coffee at its own roastery.",
       "tags": [
         "Café",
         "Central Stockholm",
@@ -161593,7 +161593,7 @@
       "kind": "Café",
       "cuisine": "cake",
       "area": "Södermalm",
-      "note": "Café Pascal has four locations; Odenplan and Gävlegatan in Vasastan, Skånegatan on Södermalm, and Sturegatan in Östermalm. All are defined by their generous sandwiches, a large selection of pastries, and freshly brewed coffee. Roasts its own coffee at its roastery (OpenStreetMap).",
+      "note": "Café Pascal has four locations; Odenplan and Gävlegatan in Vasastan, Skånegatan on Södermalm, and Sturegatan in Östermalm. All are defined by their generous sandwiches, a large selection of pastries, and freshly brewed coffee. Roasts its own coffee at its own roastery.",
       "tags": [
         "Café",
         "Cake",
@@ -259386,7 +259386,7 @@
       "kind": "Café",
       "cuisine": "",
       "area": "Kungsholmen",
-      "note": "Café from OpenStreetMap. Roasts its own coffee at its roastery on Lyftkransvägen 11 (OpenStreetMap).",
+      "note": "Roasts its own coffee at its own roastery on Lyftkransvägen 11.",
       "tags": [
         "Café",
         "Central Stockholm",
@@ -306252,7 +306252,7 @@
       "kind": "Specialty coffee",
       "cuisine": "",
       "area": "Söderort",
-      "note": "Specialty coffee from OpenStreetMap. Roasts its own coffee on site (OpenStreetMap).",
+      "note": "Micro-roastery and coffee shop on Hauptvägen in Hökarängen. Roasts its own coffee on site.",
       "tags": [
         "OpenStreetMap",
         "Specialty coffee",
@@ -306326,7 +306326,7 @@
         "beansForSale": true,
         "verificationSources": 1
       },
-      "address": "South Stockholm, Stockholm",
+      "address": "Hauptvägen 21, 123 58 Farsta",
       "osmIdentity": "node:7557292748",
       "idNamespace": "public",
       "sourceFacts": [],
@@ -306345,7 +306345,8 @@
           ],
           "distanceM": 390
         }
-      ]
+      ],
+      "website": "https://www.lykkegardar.se/"
     },
     {
       "id": 1821401974,
@@ -344337,7 +344338,7 @@
       "kind": "Café",
       "cuisine": "",
       "area": "Östermalm",
-      "note": "Café Pascal has four locations; Odenplan and Gävlegatan in Vasastan, Skånegatan on Södermalm, and Sturegatan in Östermalm. All are defined by their generous sandwiches, a large selection of pastries, and freshly brewed coffee. Roasts its own coffee at its roastery (OpenStreetMap).",
+      "note": "Café Pascal has four locations; Odenplan and Gävlegatan in Vasastan, Skånegatan on Södermalm, and Sturegatan in Östermalm. All are defined by their generous sandwiches, a large selection of pastries, and freshly brewed coffee. Roasts its own coffee at its own roastery.",
       "tags": [
         "Café",
         "Central Stockholm",
@@ -389396,7 +389397,7 @@
       "kind": "Specialty coffee",
       "cuisine": "",
       "area": "Kungsholmen",
-      "note": "Specialty coffee from OpenStreetMap. Roasts its own coffee on site (OpenStreetMap).",
+      "note": "Roasts its own coffee on site.",
       "tags": [
         "Central Stockholm",
         "Filter",
@@ -400362,7 +400363,7 @@
       "kind": "Café",
       "cuisine": "",
       "area": "Södermalm",
-      "note": "At Kersh, they serve their own coffee alongside fika and traditional Swedish snacks. The café, located in a former tobacco shop, has quickly become a popular gathering spot in Södermalm. In addition to the food and drinks, visitors appreciate the music and the welcoming atmosphere. Roasts its own coffee on site (OpenStreetMap).",
+      "note": "At Kersh, they serve their own coffee alongside fika and traditional Swedish snacks. The café, located in a former tobacco shop, has quickly become a popular gathering spot in Södermalm. In addition to the food and drinks, visitors appreciate the music and the welcoming atmosphere. Roasts its own coffee on site.",
       "tags": [
         "Café",
         "Central Stockholm",
@@ -411155,7 +411156,7 @@
       "cuisine": "specialty coffee",
       "area": "Östermalm",
       "address": "Sturegatan 8, Stockholm",
-      "note": "Gold standard specialty coffee venue in Östermalm. Roasts its own coffee at its roastery (OpenStreetMap).",
+      "note": "Roasts its own coffee at its own roastery.",
       "tags": [
         "Filter",
         "Single origin",
@@ -411240,8 +411241,8 @@
       "kind": "Specialty coffee",
       "cuisine": "specialty coffee",
       "area": "Gärdet",
-      "address": "Frihamnsgatan 23, Stockholm",
-      "note": "Gold standard specialty coffee venue in Östermalm. Roasts its own coffee on site (OpenStreetMap).",
+      "address": "Frihamnsgatan 23, 115 56 Stockholm",
+      "note": "The original home of Standout Coffee: a showroom and coffee bar in Frihamnen serving espresso, V60 and rare competition-style coffees, with the team guiding you through the selection. Roasts its own coffee.",
       "tags": [
         "Filter",
         "Own roastery",
@@ -411293,9 +411294,7 @@
         "rotatingRoasters": true,
         "singleOrigin": true,
         "manualBrewMethods": [
-          "V60",
-          "Batch brew",
-          "Kalita Wave"
+          "V60"
         ],
         "decafAvailable": true,
         "beansForSale": true,
@@ -411318,7 +411317,9 @@
           ],
           "distanceM": 1238
         }
-      ]
+      ],
+      "website": "https://www.standoutcoffee.com/pages/coffee-bar",
+      "openingHours": "Mån-Fre: 09:00 - 16:00"
     },
     {
       "id": 116240012,
@@ -424283,7 +424284,7 @@
       "longitude": 18.0989629,
       "x": 59.3242579,
       "y": 18.0989629,
-      "note": "Located in the lush island of Djurgården in central Stockholm, the historic stage Cirkus offers a fantastic spectra of theatre, musicals, concerts and shows. Their restaurant is a creative and playful bistro inspired by the festive history of Cirkus, where they serve a variety of dishes with French, Asian and American ",
+      "note": "Located in the lush island of Djurgården in central Stockholm, the historic stage Cirkus offers a fantastic spectra of theatre, musicals, concerts and shows. Their restaurant is a creative and playful bistro inspired by the festive history of Cirkus, where they serve a variety of dishes with French, Asian and American",
       "tags": [
         "Visit Stockholm",
         "Curated",
@@ -425138,7 +425139,7 @@
       "longitude": 18.0773544,
       "x": 59.29189539999999,
       "y": 18.0773544,
-      "note": "Beloved restaurant Matateljén has settled into Stockholm's up and coming area Slakthusområdet, where its creative approach to seasonal cooking continues to evolve. The vibrant space is centered around an open kitchen designed as several individual stations. The kitchen offers a four-course set menu with either seafood ",
+      "note": "Beloved restaurant Matateljén has settled into Stockholm's up and coming area Slakthusområdet, where its creative approach to seasonal cooking continues to evolve. The vibrant space is centered around an open kitchen designed as several individual stations. The kitchen offers a four-course set menu with either seafood",
       "tags": [
         "Visit Stockholm",
         "Curated",
@@ -427204,7 +427205,7 @@
       "longitude": 18.0841808319092,
       "x": 59.3390197753906,
       "y": 18.0841808319092,
-      "note": "Occupying the same address since 1920, Tössebageriet is well-known as one of Stockholm's most historic classic bakeshops. Take a lunch break with a sandwich made from home-made bread in the cozy bakeshop atmosphere, or enjoy a pastry if you're able to choose from among their tempting creations. They have everything in ",
+      "note": "Occupying the same address since 1920, Tössebageriet is well-known as one of Stockholm's most historic classic bakeshops. Take a lunch break with a sandwich made from home-made bread in the cozy bakeshop atmosphere, or enjoy a pastry if you're able to choose from among their tempting creations. They have everything in",
       "tags": [
         "Visit Stockholm",
         "Curated",
@@ -427933,7 +427934,7 @@
       "longitude": 18.0561033,
       "x": 59.333805,
       "y": 18.0561033,
-      "note": "Trendy New York-inspired hotel bar in downtown Stockholm near Central Station. Grand Central by Scandic draws hotel guests as well as Stockholm locals who come in for a drink after work - and there is plenty of room for all. If not in the bar, in the lobby or one floor up. The hotel restaurant, Teaterbrasseriet, is on ",
+      "note": "Trendy New York-inspired hotel bar in downtown Stockholm near Central Station. Grand Central by Scandic draws hotel guests as well as Stockholm locals who come in for a drink after work - and there is plenty of room for all. If not in the bar, in the lobby or one floor up. The hotel restaurant, Teaterbrasseriet, is on",
       "tags": [
         "Visit Stockholm",
         "Curated",
@@ -428974,7 +428975,7 @@
       "longitude": 18.0751094818115,
       "x": 59.3347206115723,
       "y": 18.0751094818115,
-      "note": "The spacious bar at the trendy Story Hotel is a popular after-work scene for the city crowd. A cool, jazzy atmosphere during the week heats up from Thursday to Saturday, when the DJs step up the beat. The adjacent restaurant \"Ling Long\" has quickly become a favorite among locals, serving creative dishes from the Asian ",
+      "note": "The spacious bar at the trendy Story Hotel is a popular after-work scene for the city crowd. A cool, jazzy atmosphere during the week heats up from Thursday to Saturday, when the DJs step up the beat. The adjacent restaurant \"Ling Long\" has quickly become a favorite among locals, serving creative dishes from the Asian",
       "tags": [
         "Visit Stockholm",
         "Curated",
@@ -431105,7 +431106,7 @@
       "longitude": 18.0313416,
       "x": 59.33317640000001,
       "y": 18.0313416,
-      "note": "Café Fix is one of Stockholm's oldest cafés. It was opened in 1910, got popular right from the start and in the 40s it became known as a \"celebrity cafe\". In 2019, the café was renovated. The premises were modernized but Fix's former glory was preserved by keeping old details. Café Fix offers a large selection of good ",
+      "note": "Café Fix is one of Stockholm's oldest cafés. It was opened in 1910, got popular right from the start and in the 40s it became known as a \"celebrity cafe\". In 2019, the café was renovated. The premises were modernized but Fix's former glory was preserved by keeping old details. Café Fix offers a large selection of good",
       "tags": [
         "Visit Stockholm",
         "Curated",
@@ -431187,7 +431188,7 @@
       "longitude": 18.0947982,
       "x": 59.32657740000001,
       "y": 18.0947982,
-      "note": "Restaurang Eld is a chef-led restaurant by the water on Djurgården. Here Nordic gastronomy, seasonal ingredients and refined craftsmanship meet. The menu is based on game, fish and local products that follow the rhythm of nature. Under the leadership of head chef Irene Frantzen, a personal cooking style is formed with ",
+      "note": "Restaurang Eld is a chef-led restaurant by the water on Djurgården. Here Nordic gastronomy, seasonal ingredients and refined craftsmanship meet. The menu is based on game, fish and local products that follow the rhythm of nature. Under the leadership of head chef Irene Frantzen, a personal cooking style is formed with",
       "tags": [
         "Visit Stockholm",
         "Curated",
@@ -431268,7 +431269,7 @@
       "longitude": 18.0697198,
       "x": 59.3381453,
       "y": 18.0697198,
-      "note": "Black Milk Gastro Bar is an omakase-style restaurant where guests don't order their food from a menu but enjoy an evening of smaller dishes being served one by one. The cuisine gets its influences from all over the world, with a global mix of techniques and flavours. The main pairing here is not with wine or beer, but ",
+      "note": "Black Milk Gastro Bar is an omakase-style restaurant where guests don't order their food from a menu but enjoy an evening of smaller dishes being served one by one. The cuisine gets its influences from all over the world, with a global mix of techniques and flavours. The main pairing here is not with wine or beer, but",
       "tags": [
         "Visit Stockholm",
         "Curated",
@@ -433984,7 +433985,7 @@
       "longitude": 18.073158,
       "x": 59.3194191,
       "y": 18.073158,
-      "note": "In the heart of Stockholm, by the iconic Katarinahissen elevator, lies the French-style Brasserie Lou Lou. Everyday luxury and character define this eatery, with white linen napkins, garlic butter, and glasses of wine that suddenly appear your hands. Cosy art-deco interiors complete the authentic feel of this parisian ",
+      "note": "In the heart of Stockholm, by the iconic Katarinahissen elevator, lies the French-style Brasserie Lou Lou. Everyday luxury and character define this eatery, with white linen napkins, garlic butter, and glasses of wine that suddenly appear your hands. Cosy art-deco interiors complete the authentic feel of this parisian",
       "tags": [
         "Visit Stockholm",
         "Curated"
@@ -435449,7 +435450,7 @@
       "longitude": 17.9861884,
       "x": 59.30594979999999,
       "y": 17.9861884,
-      "note": "Alphabar is a board game bar, right next door to the game store Alphaspel. You can borrow board games from a large game library and play while you eat – the bar serves food and drinks. The bar was opened in 2022 by the team behind Alphaspel. The staff is happy to suggest games based on how long you plan to stay, which ",
+      "note": "Alphabar is a board game bar, right next door to the game store Alphaspel. You can borrow board games from a large game library and play while you eat – the bar serves food and drinks. The bar was opened in 2022 by the team behind Alphaspel. The staff is happy to suggest games based on how long you plan to stay, which",
       "tags": [
         "Visit Stockholm",
         "Curated",

@@ -655,6 +655,13 @@ export function sortModesForKind(kind: EstablishmentFilter): SortMode[] {
   return kind === "Fresh" ? [...sortModes] : sortModes.filter((item) => !dateSortModes.includes(item));
 }
 
+/** "Eget rosteri" / "Own roastery" for coffee places that roast their own beans, else null. */
+export function ownRoasteryLabel(place: { specialty?: { ownRoastery?: boolean } | null; tags?: string[] }, lang: Language): string | null {
+  const roasts = place.specialty?.ownRoastery === true || (place.tags ?? []).includes("Own roastery");
+  if (!roasts) return null;
+  return lang === "sv" ? "Eget rosteri" : "Own roastery";
+}
+
 export function kindFilterLabel(kind: EstablishmentFilter | string, lang: Language): string {
   if (kind === "All places") return translations[lang].allPlaces;
   if (kind === "Curated") return lang === "sv" ? "★ Handplockat" : "★ Curated";

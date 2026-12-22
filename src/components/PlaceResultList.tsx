@@ -16,6 +16,7 @@ import {
   formatDistance,
   hasCoordinates,
   kindFilterLabel,
+  ownRoasteryLabel,
   modeScore,
   rounded,
 } from "../app/shared";
@@ -117,6 +118,7 @@ export function PlaceResultList({
                 <span className="place-main">
                   <small>
                     {kindFilterLabel(place.kind, lang)} · {place.area}
+                    {ownRoasteryLabel(place, lang) ? ` · ${ownRoasteryLabel(place, lang)}` : ""}
                     {selectedTransitStation && selectedStationStyle && hasCoordinates(place)
                       ? (
                         <>

@@ -202,6 +202,7 @@ import {
   type SelectedTransitStation,
 } from "./app/transit-format";
 import slTransitData from "../data/stockholm-transit-stations.json";
+import { barFeatureFor, matchesBarFeature } from "./app/bar-filters";
 import { getPlaceVerifiedSources, type VerifiedSourceInfo } from "./app/verified-sources";
 import { VerifiedSourceBadgeList } from "./components/VerifiedSourceBadge";
 import {
@@ -1577,47 +1578,8 @@ function AppContent({
             return ["wifi", "wi-fi", "wi fi", "wireless internet", "free internet", "free wifi", "trådlöst internet", "trådlöst nätverk"]
               .some((term) => searchStr.includes(term) || noteLower.includes(term) || placeTags.some((pt) => pt.includes(term)));
           }
-          if (tLower === "wine bar" || tLower === "vinbar" || tLower === "wine" || tLower === "vin") {
-            return (
-              searchStr.includes("wine bar") ||
-              searchStr.includes("vinbar") ||
-              searchStr.includes("wine") ||
-              searchStr.includes("vin") ||
-              nameLower.includes("vin") ||
-              nameLower.includes("wine") ||
-              noteLower.includes("vin") ||
-              noteLower.includes("wine") ||
-              placeTags.some((pt) => ["vinbar", "wine bar", "vin", "wine", "natural wine", "naturvin"].includes(pt) || pt.includes("vin") || pt.includes("wine"))
-            );
-          }
-          if (tLower === "cocktail bar" || tLower === "cocktailbar" || tLower === "cocktail") {
-            return (
-              searchStr.includes("cocktail") ||
-              searchStr.includes("drink") ||
-              nameLower.includes("cocktail") ||
-              noteLower.includes("cocktail") ||
-              noteLower.includes("drink") ||
-              placeTags.some((pt) => ["cocktail", "cocktails", "cocktail bar", "cocktailbar", "drinkar"].includes(pt) || pt.includes("cocktail"))
-            );
-          }
-          if (tLower === "pub & beer" || tLower === "öl & pub" || tLower === "pub" || tLower === "beer" || tLower === "öl") {
-            return (
-              searchStr.includes("pub") ||
-              searchStr.includes("öl") ||
-              searchStr.includes("beer") ||
-              searchStr.includes("brewery") ||
-              searchStr.includes("bryggeri") ||
-              searchStr.includes("taproom") ||
-              nameLower.includes("pub") ||
-              nameLower.includes("öl") ||
-              nameLower.includes("beer") ||
-              noteLower.includes("pub") ||
-              noteLower.includes("öl") ||
-              noteLower.includes("beer") ||
-              noteLower.includes("bryggeri") ||
-              placeTags.some((pt) => ["pub", "öl", "beer", "craft beer", "bryggeri", "brewery", "starköl", "taproom"].includes(pt) || pt.includes("pub") || pt.includes("beer"))
-            );
-          }
+          const barFeature = barFeatureFor(t);
+          if (barFeature) return matchesBarFeature(place, barFeature);
           return (
             searchStr.includes(tLower) ||
             nameLower.includes(tLower) ||

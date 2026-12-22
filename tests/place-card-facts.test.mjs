@@ -9,7 +9,7 @@ import {
   visibleTagLabels,
   wifiFact,
 } from "../src/app/place-card-facts.ts";
-import { isInternalDiagnosticNote, getPublicPlaceNote } from "../src/app/shared.ts";
+import { isInternalDiagnosticNote, getPublicPlaceNote, ownRoasteryLabel } from "../src/app/shared.ts";
 
 test("place card facts render placeholders without inventing missing facts", () => {
   assert.deepEqual(openingHoursFact({}, "en"), {
@@ -122,4 +122,13 @@ test("mobile photo card CSS does not center no-photo content or cause horizontal
   const contentMatch = css.match(/\.mobile-photo-card-content\s*\{([^}]+)\}/);
   assert.ok(contentMatch, ".mobile-photo-card-content rule must exist");
   assert.match(contentMatch[1], /width\s*:\s*100%/);
+});
+
+test("roasting coffee places say so on the card, and the roastery note stays visible", () => {
+  assert.equal(ownRoasteryLabel({ specialty: { ownRoastery: true } }, "sv"), "Eget rosteri");
+  assert.equal(ownRoasteryLabel({ tags: ["Own roastery"] }, "en"), "Own roastery");
+  assert.equal(ownRoasteryLabel({ specialty: { ownRoastery: false }, tags: [] }, "sv"), null);
+  const note = "Micro-roastery and coffee shop on Hauptvägen in Hökarängen. Roasts its own coffee on site.";
+  assert.equal(isInternalDiagnosticNote(note), false);
+  assert.equal(getPublicPlaceNote({ note, discoveryReasons: ["it appears independent"] }, "en"), note);
 });

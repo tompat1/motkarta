@@ -9,7 +9,7 @@ import {
   Check,
 } from "@phosphor-icons/react";
 import type { ScoredPlace } from "../../lib/scoring";
-import { getPublicPlaceNote, kindFilterLabel, type Language } from "../app/shared";
+import { getPublicPlaceNote, kindFilterLabel, ownRoasteryLabel, type Language } from "../app/shared";
 import { DUMMY_PLACE_IMAGE_URL } from "../../lib/lazy-media";
 import { getPlaceVerifiedSources } from "../app/verified-sources";
 import { VerifiedSourceBadgeList } from "./VerifiedSourceBadge";
@@ -43,7 +43,8 @@ export function MobilePlaceSlideUp({
 
   const noteText = getPublicPlaceNote(place, lang);
 
-  const categoryAreaText = `${place.area} · ${kindFilterLabel(place.kind, lang)}`;
+  const roasteryLabel = ownRoasteryLabel(place, lang);
+  const categoryAreaText = [place.area, kindFilterLabel(place.kind, lang), roasteryLabel].filter(Boolean).join(" · ");
 
   return (
     <aside

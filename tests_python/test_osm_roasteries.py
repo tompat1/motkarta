@@ -2,7 +2,7 @@ import json
 import math
 from pathlib import Path
 
-from scripts.enrich_osm_roasteries import NOTE_MARK, apply, match_roaster, same_brand
+from scripts.enrich_osm_roasteries import apply, match_roaster, same_brand
 from scripts.normalize_specialty_coffee import GOLD_STANDARD_SPECIALTY
 
 ROASTERS = [
@@ -22,8 +22,9 @@ def test_on_site_and_brand_roasteries_are_marked_without_renaming():
     apply(places, ROASTERS)
     standout, johan = places
     assert standout["name"] == "Standout Coffee" and johan["name"] == "Johan & Nyström"
-    assert standout["note"].endswith(f"Roasts its own coffee on site {NOTE_MARK}.")
-    assert "roastery on Lyftkransvägen 11" in johan["note"]
+    # Placeholder notes are replaced: the app hides any note naming OpenStreetMap.
+    assert standout["note"] == "Roasts its own coffee on site."
+    assert johan["note"] == "Roasts its own coffee at its own roastery on Lyftkransvägen 11."
     for p in places:
         assert p["specialty"]["ownRoastery"] is True
         assert p["tags"] == ["Coffee", "Own roastery"]
@@ -64,3 +65,13 @@ def test_gold_standard_coordinates_sit_on_land_at_the_osm_venue():
     standout = next(p for p in places if p["name"] == "Standout Coffee")
     assert _meters((standout["latitude"], standout["longitude"]), (59.34095, 18.11659)) < 50
     assert standout["specialty"]["ownRoastery"] is True
+
+
+def test_real_notes_are_extended_and_no_note_names_the_data_source():
+    p = place("Standout Coffee", 59.3410, 18.1166, note="A showroom and coffee bar in Frihamnen.")
+    apply([p], ROASTERS)
+    assert p["note"] == "A showroom and coffee bar in Frihamnen. Roasts its own coffee on site."
+    places = json.loads(Path("public/data/places.json").read_text())["places"]
+    marked = [x for x in places if "Own roastery" in (x.get("tags") or []) and "Roasts its own coffee" in (x.get("note") or "")]
+    assert len(marked) >= 10
+    assert all("openstreetmap" not in x["note"].lower() for x in marked)
