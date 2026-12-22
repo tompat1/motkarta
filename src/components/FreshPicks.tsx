@@ -64,8 +64,8 @@ export function FreshPicksPanel({ lang }: { lang: Language }) {
         <Lightning size={14} weight="bold" aria-hidden="true" />
         <span>
           {lang === "sv"
-            ? "Det senaste från specialistguider som Michelin, White Guide och Husa Guide, plus tips från Motkarta-redaktionen."
-            : "The latest from specialist guides such as Michelin, White Guide and Husa Guide, plus picks from the Motkarta editors."}
+            ? "Nyligen uppmärksammat av Michelin, White Guide, Husa Guide och Motkarta-redaktionen, från hundraåriga klassiker till nyöppnat."
+            : "Recently recognised by Michelin, White Guide, Husa Guide and the Motkarta editors, from century-old classics to new openings."}
         </span>
       </p>
     </section>

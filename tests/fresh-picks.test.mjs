@@ -301,7 +301,12 @@ test("visitor explainer avoids admin jargon, stays short and has no extra link",
   const intro = panel.slice(start, panel.indexOf("\n}\n", start));
   assert.equal(/snabbsp|fast-track/i.test(intro), false);
   // The reason line on each place carries the date wording (listad / kontrollerad); the intro stays one sentence.
-  for (const sentence of intro.match(/"(Det senaste[^"]*|The latest[^"]*)"/g) ?? []) {
+  const sentences = intro.match(/"(Nyligen uppmärksammat[^"]*|Recently recognised[^"]*)"/g) ?? [];
+  assert.equal(sentences.length, 2, "one sentence per language");
+  // "Fresh" means newly recognised, not newly opened: the intro says the list mixes old and new.
+  assert.match(sentences[0], /hundraåriga klassiker till nyöppnat/);
+  assert.match(sentences[1], /century-old classics to new openings/);
+  for (const sentence of sentences) {
     assert.ok(sentence.length < 130, `intro too long: ${sentence}`);
   }
   // The category pills already lead back to all places; the panel is text only.
