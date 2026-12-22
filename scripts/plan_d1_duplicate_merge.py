@@ -73,6 +73,8 @@ def decide(pairs, counts, public_ids: set[int]) -> list[dict[str, Any]]:
     decisions = []
     for a, b in pairs:
         reasons = []
+        if a.get("duplicate_resolution") or b.get("duplicate_resolution"):
+            reasons.append("an admin already decided (keep separate)")
         if membership[a["id"]] > 1 or membership[b["id"]] > 1:
             reasons.append("three or more copies")
         if a.get("osm_id") and b.get("osm_id") and (a["osm_id"], a.get("osm_type")) != (b["osm_id"], b.get("osm_type")):
@@ -134,7 +136,8 @@ def build_sql(batch: str, auto: list[dict[str, Any]]) -> tuple[str, str]:
         values = ",".join(f"({b},{d['drop']},{d['keep']})" for d in auto[i : i + 400])
         lines.append(f"INSERT OR IGNORE INTO audit_merge_map (batch, drop_id, keep_id) VALUES {values};")
     # Guard: skip pairs whose rows changed since the plan was made (already merged, unpublished or gone).
-    live = "SELECT id FROM establishments WHERE COALESCE(duplicate_resolution,'') <> 'merged' AND lifecycle_state IN ('baseline','verified','featured')"
+    # A row with any duplicate decision (merged, or kept separate by an admin) is never touched.
+    live = "SELECT id FROM establishments WHERE duplicate_resolution IS NULL AND lifecycle_state IN ('baseline','verified','featured')"
     # Rows already merged by an earlier run of this batch stay, so a second run changes nothing.
     lines.append(
         f"DELETE FROM audit_merge_map WHERE batch = {b} AND (drop_id NOT IN ({live}) OR keep_id NOT IN ({live}))"

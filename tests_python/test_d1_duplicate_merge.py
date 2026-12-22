@@ -33,7 +33,7 @@ def add_place(db, pid, name, created, **extra):
 
 
 def snapshot(db) -> dict[str, list[tuple]]:
-    tables = [r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'audit_merge%'"
+    tables = [r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'audit_%'"
                                        " AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '%migrations%'")]
     return {t: sorted(db.execute(f"SELECT * FROM {t}").fetchall(), key=repr) for t in tables}
 
@@ -118,3 +118,17 @@ def test_remote_helper_refuses_writes(sql, monkeypatch):
     monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "test")
     with pytest.raises(d1_remote.RemoteQueryError):
         d1_remote.query(sql)
+
+
+def test_admin_keep_separate_is_never_merged(db):
+    db, rows = db
+    db.execute("UPDATE establishments SET duplicate_resolution = 'keep_separate' WHERE id = 1")
+    rows[0]["duplicate_resolution"] = "keep_separate"
+    decisions, auto, _ = run_plan(rows)
+    assert auto == [] and "admin already decided" in decisions[0]["reasons"][0]
+    # Even a stale plan made before the admin decision leaves the pair alone.
+    rows[0]["duplicate_resolution"] = None
+    _, _, (apply_sql, _) = run_plan(rows)
+    before = snapshot(db)
+    db.executescript(apply_sql)
+    assert snapshot(db) == before
