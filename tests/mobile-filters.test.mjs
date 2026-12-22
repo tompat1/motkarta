@@ -67,3 +67,16 @@ test("Wi-Fi and Hidden gems feature filters are exposed in desktop and mobile co
   assert.match(mobileSource, /<span>Wi-Fi<\/span>/);
   assert.match(mobileSource, /<span>\{lang === "sv" \? "Dolda pärlor" : "Hidden gems"\}<\/span>/);
 });
+
+test("mobile search and category pills stay pinned under the top bar", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
+  const app = await readFile(new URL("../src/App.tsx", import.meta.url), "utf8");
+  const rule = css.slice(css.indexOf("  .controls.countermap-controls {\n    position: sticky;"));
+  assert.match(rule.slice(0, 200), /position: sticky;\s+top: 54px;/, "pinned 54px down, under the sticky top bar");
+  // The pills row itself still scrolls sideways.
+  assert.match(css, /\.mobile-controls-scroll \{[^}]*overflow-x: auto;/);
+  // Over page content (map scrolled away) the bar gets a solid backdrop so text does not show through.
+  assert.match(css, /\.controls\.countermap-controls\.is-over-content \{[^}]*background: var\(--color-paper\)/);
+  assert.match(app, /controlsOverContent \? "is-over-content" : ""/);
+});

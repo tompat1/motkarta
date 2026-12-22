@@ -280,6 +280,19 @@ function AppContent({
   const sheetTouchStartY = useRef<number | null>(null);
   const sheetTouchStartX = useRef<number | null>(null);
   const workspaceRef = useRef<HTMLElement | null>(null);
+  // Mobile: the search + pills bar floats over the map and stays pinned under the top bar.
+  // Once the map has scrolled out from under it, give the bar a solid background.
+  const [controlsOverContent, setControlsOverContent] = useState(false);
+  useEffect(() => {
+    const workspace = workspaceRef.current;
+    if (!workspace || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setControlsOverContent(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { rootMargin: "-152px 0px 0px 0px", threshold: 0 },
+    );
+    observer.observe(workspace);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const mobileViewport = window.matchMedia("(max-width: 768px)");
@@ -3989,7 +4002,7 @@ function AppContent({
         </div>
       </section>
 
-      <section className="controls countermap-controls" id="map" aria-labelledby="countermap-controls-title">
+      <section className={`controls countermap-controls ${controlsOverContent ? "is-over-content" : ""}`} id="map" aria-labelledby="countermap-controls-title">
         <header className="countermap-controls-head">
           <div className="countermap-controls-head-title-row">
             <h2 id="countermap-controls-title">
