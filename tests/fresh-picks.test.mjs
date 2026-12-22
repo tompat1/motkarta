@@ -294,7 +294,7 @@ test("reason line labels editorial pins and words source dates as checked, not n
   }
 });
 
-test("visitor explainer avoids admin jargon, stays short and offers a way out", async () => {
+test("visitor explainer avoids admin jargon, stays short and has no extra link", async () => {
   const { readFile } = await import("node:fs/promises");
   const panel = await readFile(new URL("../src/components/FreshPicks.tsx", import.meta.url), "utf8");
   const start = panel.indexOf("export function FreshPicksPanel");
@@ -304,8 +304,8 @@ test("visitor explainer avoids admin jargon, stays short and offers a way out", 
   for (const sentence of intro.match(/"(Det senaste[^"]*|The latest[^"]*)"/g) ?? []) {
     assert.ok(sentence.length < 130, `intro too long: ${sentence}`);
   }
-  assert.match(intro, /Visa alla ställen/);
-  assert.match(intro, /Show all places/);
+  // The category pills already lead back to all places; the panel is text only.
+  assert.doesNotMatch(intro, /Visa alla ställen|Show all places|<button/);
 });
 
 test("default sort is named for what Fresh picks does with it", async () => {

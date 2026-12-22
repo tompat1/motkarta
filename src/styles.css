@@ -24539,27 +24539,6 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
   text-overflow: ellipsis;
 }
 
-.fresh-picks-show-all {
-  min-height: 44px;
-  margin: 0 4px 0 0;
-  padding: 0 12px;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.fresh-picks-show-all:hover { color: var(--color-water); }
-.fresh-picks-show-all:focus-visible {
-  outline: 2px solid var(--color-water);
-  outline-offset: 2px;
-}
-
 /* --- Fresh picks: pill on cards + admin "add a new place" ------------------ */
 /* Same shape as the neighbouring source pills so a row reads as one set. */
 .fresh-pick-pill {

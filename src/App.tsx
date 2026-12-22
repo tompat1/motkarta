@@ -4450,7 +4450,7 @@ function AppContent({
                 </div>
               ) : (
                 <>
-                {kind === "Fresh" ? <FreshPicksPanel lang={lang} onShowAll={() => selectKindFilter("All places")} /> : null}
+                {kind === "Fresh" ? <FreshPicksPanel lang={lang} /> : null}
                 <MobilePlaceCardList
                   places={listPlaces}
                   reasonFor={freshReasonFor}
@@ -5143,7 +5143,7 @@ function AppContent({
             </div>
           ) : (
             <>
-            {kind === "Fresh" ? <FreshPicksPanel lang={lang} onShowAll={() => selectKindFilter("All places")} /> : null}
+            {kind === "Fresh" ? <FreshPicksPanel lang={lang} /> : null}
             <PlaceResultList
               places={listPlaces}
               reasonFor={freshReasonFor}
