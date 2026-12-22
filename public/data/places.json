@@ -61939,14 +61939,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 280
+          "distanceM": 283
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 280
+          "distanceM": 675
         }
       ]
     },
@@ -122642,14 +122642,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 570
+          "distanceM": 573
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 570
+          "distanceM": 949
         }
       ]
     },
@@ -122806,14 +122806,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 130
+          "distanceM": 128
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 130
+          "distanceM": 505
         }
       ]
     },
@@ -122951,14 +122951,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 240
+          "distanceM": 243
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 240
+          "distanceM": 628
         }
       ]
     },
@@ -123064,14 +123064,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 200
+          "distanceM": 202
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 200
+          "distanceM": 584
         }
       ]
     },
@@ -123163,14 +123163,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 220
+          "distanceM": 221
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 220
+          "distanceM": 588
         }
       ]
     },
@@ -179511,14 +179511,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 60
+          "distanceM": 61
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 60
+          "distanceM": 454
         }
       ]
     },
@@ -199797,13 +199797,6 @@
             "tunnelbana"
           ],
           "distanceM": 1418
-        },
-        {
-          "name": "Hökarängen T",
-          "modes": [
-            "tunnelbana"
-          ],
-          "distanceM": 1418
         }
       ]
     },
@@ -209616,14 +209609,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 260
+          "distanceM": 262
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 260
+          "distanceM": 647
         }
       ]
     },
@@ -220915,14 +220908,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 430
+          "distanceM": 432
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 430
+          "distanceM": 793
         }
       ]
     },
@@ -221151,14 +221144,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 230
+          "distanceM": 232
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 230
+          "distanceM": 622
         }
       ]
     },
@@ -232593,11 +232586,11 @@
           "distanceM": 1368
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängens centrum",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 1368
+          "distanceM": 1470
         }
       ]
     },
@@ -233925,14 +233918,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 660
+          "distanceM": 655
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 660
+          "distanceM": 963
         }
       ]
     },
@@ -243658,14 +243651,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 210
+          "distanceM": 214
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 210
+          "distanceM": 597
         }
       ]
     },
@@ -254026,14 +254019,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 730
+          "distanceM": 731
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängens centrum",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 730
+          "distanceM": 776
         }
       ]
     },
@@ -275428,14 +275421,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 170
+          "distanceM": 165
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 170
+          "distanceM": 549
         }
       ]
     },
@@ -306235,14 +306228,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 220
+          "distanceM": 223
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 220
+          "distanceM": 610
         }
       ]
     },
@@ -306335,14 +306328,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 390
+          "distanceM": 389
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 390
+          "distanceM": 592
         }
       ],
       "website": "https://www.lykkegardar.se/"
@@ -306694,11 +306687,11 @@
           "distanceM": 1343
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängens centrum",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 1343
+          "distanceM": 1448
         }
       ]
     },
@@ -351340,14 +351333,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 260
+          "distanceM": 259
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 260
+          "distanceM": 650
         }
       ]
     },
@@ -429245,14 +429238,14 @@
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 650
+          "distanceM": 654
         },
         {
-          "name": "Hökarängen T",
+          "name": "Gubbängen",
           "modes": [
             "tunnelbana"
           ],
-          "distanceM": 650
+          "distanceM": 961
         }
       ]
     },
