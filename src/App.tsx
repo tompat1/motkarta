@@ -358,6 +358,12 @@ function AppContent({
   const [seasonalFilterActive, setSeasonalFilterActive] = useState(false);
   const [selectedSourceFilter, setSelectedSourceFilter] = useState<VerifiedSourceInfo | null>(null);
   const [listScope, setListScope] = useState<"map" | "all">("map");
+  // Bumped when the visitor picks "All matches", so the map shows the same set as the list.
+  const [mapFitAllRequest, setMapFitAllRequest] = useState(0);
+  const chooseListScope = useCallback((scope: "map" | "all") => {
+    setListScope(scope);
+    if (scope === "all") setMapFitAllRequest(Date.now());
+  }, []);
   const [activeDesktopNav, setActiveDesktopNav] = useState<"discover" | "map" | "saved" | "sources">("discover");
 
   useEffect(() => {
@@ -4383,7 +4389,7 @@ function AppContent({
                   type="button"
                   className={listScope === "map" ? "is-active" : ""}
                   aria-pressed={listScope === "map"}
-                  onClick={() => setListScope("map")}
+                  onClick={() => chooseListScope("map")}
                 >
                   <span>{lang === "sv" ? "På kartan" : "In map view"}</span>
                   <b>{formatPlaceCount(mapDisplayCount)}</b>
@@ -4392,7 +4398,7 @@ function AppContent({
                   type="button"
                   className={listScope === "all" ? "is-active" : ""}
                   aria-pressed={listScope === "all"}
-                  onClick={() => setListScope("all")}
+                  onClick={() => chooseListScope("all")}
                 >
                   <span>{lang === "sv" ? "Alla träffar" : "All matches"}</span>
                   <b>{formatPlaceCount(matchingCount)}</b>
@@ -4479,6 +4485,7 @@ function AppContent({
               places={mapPlaces}
               activePlace={active}
               focusRequest={mapFocusRequest}
+              fitAllRequest={mapFitAllRequest}
               transitFocusRequest={transitFocusRequest}
               userLocation={userLocation}
               selectedTransitStation={selectedTransitStation}
@@ -5019,7 +5026,7 @@ function AppContent({
                     type="button"
                     className={listScope === "map" ? "is-active" : ""}
                     aria-pressed={listScope === "map"}
-                    onClick={() => setListScope("map")}
+                    onClick={() => chooseListScope("map")}
                   >
                     <span>{lang === "sv" ? "På kartan" : "In map view"}</span>
                     <b>{formatPlaceCount(mapDisplayCount)}</b>
@@ -5028,7 +5035,7 @@ function AppContent({
                     type="button"
                     className={listScope === "all" ? "is-active" : ""}
                     aria-pressed={listScope === "all"}
-                    onClick={() => setListScope("all")}
+                    onClick={() => chooseListScope("all")}
                   >
                     <span>{lang === "sv" ? "Alla träffar" : "All matches"}</span>
                     <b>{formatPlaceCount(matchingCount)}</b>

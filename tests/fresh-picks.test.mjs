@@ -500,3 +500,18 @@ test("admin Fresh-picks controls meet target, focus and contrast minimums", asyn
   assert.match(rule(".searchable-place-input-wrapper:focus-within"), /outline: 2px solid var\(--color-water\)/);
   assert.doesNotMatch(rule(".fresh-picks-empty"), /color-stone/, "Stone on Paper is only 4.10:1");
 });
+
+test("All matches in the list also shows all matches on the map", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const app = await readFile(new URL("../src/App.tsx", import.meta.url), "utf8");
+  const map = await readFile(new URL("../src/components/FoodMap.tsx", import.meta.url), "utf8");
+  // Both toggles (mobile list and desktop) go through the handler that also asks the map to fit.
+  assert.equal((app.match(/onClick=\{\(\) => chooseListScope\("all"\)\}/g) ?? []).length, 2);
+  assert.doesNotMatch(app, /onClick=\{\(\) => setListScope\("all"\)\}/);
+  assert.match(app, /if \(scope === "all"\) setMapFitAllRequest\(Date\.now\(\)\)/);
+  assert.match(app, /fitAllRequest=\{mapFitAllRequest\}/);
+  // The map fits on request even with a place open (the auto-fit skips that case).
+  const effect = map.slice(map.indexOf("if (!fitAllRequest"), map.indexOf("}, [fitAllRequest, mapReady]);"));
+  assert.match(effect, /map\.fitBounds\(bounds/);
+  assert.doesNotMatch(effect, /activePlaceIdRef/);
+});

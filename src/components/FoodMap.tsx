@@ -52,6 +52,7 @@ export function FoodMap({
   places,
   activePlace,
   focusRequest,
+  fitAllRequest,
   transitFocusRequest,
   userLocation,
   selectedTransitStation,
@@ -65,6 +66,8 @@ export function FoodMap({
   places: ScoredPlace[];
   activePlace: ScoredPlace | null;
   focusRequest?: { id: number; timestamp: number } | null;
+  /** Changes when the list switches to "All matches": zoom out to show every place, like the list. */
+  fitAllRequest?: number;
   transitFocusRequest?: { station: SelectedTransitStation; timestamp: number } | null;
   userLocation?: { latitude: number; longitude: number } | null;
   selectedTransitStation?: SelectedTransitStation | null;
@@ -808,6 +811,28 @@ export function FoodMap({
       }
     };
   }, [focusRequest?.id, mapReady, places, syncViewportMarkers]);
+
+  // "All matches" in the list: show the same set on the map. Unlike the auto-fit
+  // above this runs on request, even with a place open and above the auto-fit cap.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!fitAllRequest || !mapReady || !map) return;
+    const bounds = L.latLngBounds([]);
+    let count = 0;
+    for (const place of places) {
+      if (!hasCoordinates(place)) continue;
+      bounds.extend([place.latitude, place.longitude]);
+      count += 1;
+    }
+    if (!bounds.isValid()) return;
+    if (fitBoundsTimeoutRef.current) {
+      clearTimeout(fitBoundsTimeoutRef.current);
+      fitBoundsTimeoutRef.current = null;
+    }
+    map.fitBounds(bounds, { padding: [42, 42], maxZoom: count <= 10 ? 15 : 13 });
+    // Only a new request refits; later changes to the set use the auto-fit above.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fitAllRequest, mapReady]);
 
   useEffect(() => {
     const map = mapRef.current;
