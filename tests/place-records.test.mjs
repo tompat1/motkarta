@@ -130,6 +130,22 @@ test("D1 loader derives cuisine filters from establishment tags", async () => {
   assert.equal(places.find((place) => place.id === 12)?.cuisine, "bistro;french");
 });
 
+test("D1 loader leaves out rows merged into another place", async () => {
+  const db = fakeD1({
+    places: [
+      { ...basePlaceRow, id: 1, name: "Marino", duplicate_resolution: "merged" },
+      { ...basePlaceRow, id: 274060119, name: "Marino", duplicate_resolution: null },
+      { ...basePlaceRow, id: 3, name: "Twin", duplicate_resolution: "keep_separate" },
+    ],
+    evidence: [],
+    tags: [],
+  });
+
+  const places = await loadPlacesFromD1(db);
+
+  assert.deepEqual(places.map((place) => place.id).sort((a, b) => a - b), [3, 274060119]);
+});
+
 const basePlaceRow = {
   id: 0,
   name: "Base",

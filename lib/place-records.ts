@@ -33,6 +33,7 @@ export type PlaceRow = {
   validation_label: PlaceInput["validationLabel"] | null;
   validation_notes: string | null;
   candidate_source_type?: string | null;
+  duplicate_resolution?: string | null;
   rating_average: number | null;
   reliable_rating_count: number | null;
   review_count: number | null;
@@ -163,6 +164,7 @@ export const placeQuery = `
     e.validation_label,
     e.validation_notes,
     e.candidate_source_type,
+    e.duplicate_resolution,
     r.rating_average,
     r.reliable_rating_count,
     r.review_count,
@@ -270,9 +272,10 @@ export function rowsToPlaceInputs(
   const evidenceByPlace = groupBy(evidenceRows, "establishment_id");
   const tagsByPlace = groupBy(tagRows, "establishment_id");
 
-  return rows.map((row) =>
-    rowToPlaceInput(row, evidenceByPlace.get(row.id) ?? [], tagsByPlace.get(row.id) ?? []),
-  );
+  // A row merged into another one is a duplicate: its data lives on in the kept row.
+  return rows
+    .filter((row) => row.duplicate_resolution !== "merged")
+    .map((row) => rowToPlaceInput(row, evidenceByPlace.get(row.id) ?? [], tagsByPlace.get(row.id) ?? []));
 }
 
 export function rowToPlaceInput(row: PlaceRow, evidenceRows: EvidenceRow[], tagRows: TagRow[]): ConciergePlace {
