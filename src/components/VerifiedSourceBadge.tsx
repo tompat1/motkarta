@@ -11,8 +11,10 @@ import {
   MapPin,
   ArrowSquareOut,
   X,
+  CaretDown,
+  CaretUp,
 } from "@phosphor-icons/react";
-import type { VerifiedSourceInfo } from "../app/verified-sources";
+import { selectingSources, sortSourcesByWeight, sourceFact, type VerifiedSourceInfo } from "../app/verified-sources";
 import type { Language } from "../app/shared";
 
 function BurgerIcon({ size = 13 }: { size?: number }) {
@@ -184,6 +186,94 @@ export function VerifiedSourceBadge({
   );
 }
 
+export function sourceCountLabel(count: number, lang: Language): string {
+  return lang === "sv" ? `${count} ${count === 1 ? "källa" : "källor"}` : `${count} ${count === 1 ? "source" : "sources"}`;
+}
+
+export function sourceCountTitle(count: number, lang: Language): string {
+  return lang === "sv"
+    ? `Utvald av ${count} oberoende ${count === 1 ? "källa" : "källor"}`
+    : `Selected by ${count} independent ${count === 1 ? "source" : "sources"}`;
+}
+
+/** "6 källor": how many independent sources selected the place, for list and map cards. Shown from 2 sources. */
+export function SourceCountChip({ sources, lang = "sv" }: { sources: VerifiedSourceInfo[]; lang?: Language }) {
+  const count = selectingSources(sources).length;
+  if (count < 2) return null;
+  return (
+    <span className="source-count-chip" title={sourceCountTitle(count, lang)} aria-label={sourceCountTitle(count, lang)}>
+      <span className="source-count-chip-dots" aria-hidden="true">
+        {Array.from({ length: Math.min(count, 6) }, (_, index) => <span key={index} />)}
+      </span>
+      {sourceCountLabel(count, lang)}
+    </span>
+  );
+}
+
+const SUMMARY_VISIBLE = 3;
+
+/**
+ * The place page's source block: one neutral card that states the count, then one row per source,
+ * strongest first. Each row links to the source. More than four sources fold behind "Visa alla".
+ */
+export function SourceSummary({ sources, lang = "sv" }: { sources: VerifiedSourceInfo[]; lang?: Language }) {
+  const [expanded, setExpanded] = useState(false);
+  if (!sources.length) return null;
+  const ordered = sortSourcesByWeight(sources);
+  const count = selectingSources(ordered).length;
+  const folds = ordered.length > SUMMARY_VISIBLE + 1;
+  const visible = folds && !expanded ? ordered.slice(0, SUMMARY_VISIBLE) : ordered;
+  return (
+    <section className="source-summary" aria-label={sourceCountTitle(count, lang)}>
+      {count >= 2 ? (
+        <header className="source-summary-head">
+          <span className="source-count-chip-dots is-large" aria-hidden="true">
+            {Array.from({ length: Math.min(count, 6) }, (_, index) => <span key={index} />)}
+          </span>
+          <span className="source-summary-title">{sourceCountTitle(count, lang)}</span>
+        </header>
+      ) : (
+        <header className="source-summary-head is-plain">
+          <span className="source-summary-title">{lang === "sv" ? "Utvald av" : "Selected by"}</span>
+        </header>
+      )}
+      <ul className="source-summary-list">
+        {visible.map((source) => {
+          const row = (
+            <>
+              <span className="source-summary-icon" aria-hidden="true">{renderSourceIcon(source.iconType, 15)}</span>
+              <span className="source-summary-name">{source.label}</span>
+              <span className="source-summary-fact">{sourceFact(source, lang)}</span>
+              {source.url ? <ArrowSquareOut className="source-summary-out" size={14} weight="bold" aria-hidden="true" /> : null}
+            </>
+          );
+          const description = lang === "sv" ? source.descriptionSv : source.descriptionEn;
+          return (
+            <li key={source.id} className={`source-summary-row verified-source-${source.id}`}>
+              {source.url ? (
+                <a href={source.url} target="_blank" rel="noopener noreferrer" title={description}
+                  aria-label={`${source.label}: ${sourceFact(source, lang)} (${lang === "sv" ? "öppnas i ny flik" : "opens in a new tab"})`}>
+                  {row}
+                </a>
+              ) : (
+                <span title={description}>{row}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {folds ? (
+        <button type="button" className="source-summary-more" aria-expanded={expanded} onClick={() => setExpanded((open) => !open)}>
+          {expanded
+            ? (lang === "sv" ? "Visa färre" : "Show fewer")
+            : (lang === "sv" ? `Visa alla ${ordered.length}` : `Show all ${ordered.length}`)}
+          {expanded ? <CaretUp size={12} weight="bold" aria-hidden="true" /> : <CaretDown size={12} weight="bold" aria-hidden="true" />}
+        </button>
+      ) : null}
+    </section>
+  );
+}
+
 interface VerifiedSourceBadgeListProps {
   sources: VerifiedSourceInfo[];
   lang?: Language;
@@ -192,6 +282,8 @@ interface VerifiedSourceBadgeListProps {
   interactive?: boolean;
   onFilterBySource?: (source: VerifiedSourceInfo) => void;
   sourceCounts?: Record<string, number>;
+  /** Lead with the "N källor" chip; on non-interactive cards it replaces the "+N" overflow badge. */
+  countChip?: boolean;
 }
 
 export function VerifiedSourceBadgeList({
@@ -202,6 +294,7 @@ export function VerifiedSourceBadgeList({
   interactive = true,
   onFilterBySource,
   sourceCounts,
+  countChip = false,
 }: VerifiedSourceBadgeListProps) {
   const [expanded, setExpanded] = useState(false);
   const [activePopoverId, setActivePopoverId] = useState<string | null>(null);
@@ -227,21 +320,19 @@ export function VerifiedSourceBadgeList({
 
   if (!sources || sources.length === 0) return null;
 
-  if (variant === "detail") {
-    return (
-      <div className="verified-source-detail-group" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-        {sources.map((s) => (
-          <VerifiedSourceBadge key={s.id} source={s} lang={lang} variant="detail" />
-        ))}
-      </div>
-    );
-  }
+  if (variant === "detail") return <SourceSummary sources={sources} lang={lang} />;
 
-  const hasMore = sources.length > maxVisible;
-  const visibleSources = expanded ? sources : sources.slice(0, maxVisible);
-  const remainingCount = sources.length - maxVisible;
+  const ordered = sortSourcesByWeight(sources);
+  const showChip = countChip && selectingSources(ordered).length >= 2;
+  // On a compact card the chip takes one of the visible slots and carries the count, so no "+N" is needed.
+  const compactWithChip = showChip && !interactive;
+  const visibleLimit = compactWithChip ? Math.max(0, maxVisible - 1) : maxVisible;
+
+  const hasMore = ordered.length > visibleLimit && !compactWithChip;
+  const visibleSources = expanded ? ordered : ordered.slice(0, visibleLimit);
+  const remainingCount = ordered.length - visibleLimit;
   const activePopoverSource = activePopoverId
-    ? sources.find((s) => s.id === activePopoverId) ?? null
+    ? ordered.find((s) => s.id === activePopoverId) ?? null
     : null;
   const enablePopover = interactive && Boolean(onFilterBySource);
 
@@ -257,6 +348,7 @@ export function VerifiedSourceBadgeList({
         position: "relative",
       }}
     >
+      {showChip ? <SourceCountChip sources={ordered} lang={lang} /> : null}
       {visibleSources.map((s) => (
         <VerifiedSourceBadge
           key={s.id}
@@ -304,8 +396,8 @@ export function VerifiedSourceBadgeList({
                   ? "Visa färre källor"
                   : "Show fewer sources"
                 : lang === "sv"
-                  ? `Visa alla ${sources.length} källor (+${remainingCount} till)`
-                  : `Show all ${sources.length} sources (+${remainingCount} more)`
+                  ? `Visa alla ${ordered.length} källor (+${remainingCount} till)`
+                  : `Show all ${ordered.length} sources (+${remainingCount} more)`
             }
           >
             {expanded ? (lang === "sv" ? "Visa färre" : "Less") : `+${remainingCount}`}

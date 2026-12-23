@@ -3800,7 +3800,7 @@ function AppContent({
                 >
                   {cardVerifiedSources.length > 0 ? (
                     <div className="editorial-feature-card-badges">
-                      <VerifiedSourceBadgeList sources={cardVerifiedSources} lang={lang} maxVisible={2} variant="pill" interactive={false} />
+                      <VerifiedSourceBadgeList sources={cardVerifiedSources} lang={lang} maxVisible={2} variant="pill" interactive={false} countChip />
                     </div>
                   ) : null}
                   {primarySelection.mode === "landscape-stack" ? (
@@ -4746,6 +4746,7 @@ function AppContent({
                         lang={lang}
                         maxVisible={3}
                         variant="pill"
+                        countChip
                         onFilterBySource={handleFilterByVerifiedSource}
                         sourceCounts={verifiedSourceCounts}
                       />

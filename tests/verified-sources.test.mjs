@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { getPlaceVerifiedSources } from "../src/app/verified-sources.ts";
+import { getPlaceVerifiedSources, selectingSources, sortSourcesByWeight, sourceFact, sourceTier } from "../src/app/verified-sources.ts";
 
 test("getPlaceVerifiedSources detects all curated and reference sources across tags, sourceFacts, sourceName, and evidenceLabel", () => {
   const sample = {
@@ -91,4 +91,41 @@ test("VerifiedSourceBadgeList expands all badges when +N button is clicked", asy
   assert.match(badgeSource, /aria-expanded=\{expanded\}/);
   assert.match(badgeSource, /event\.stopPropagation\(\);/);
   assert.match(badgeSource, /setExpanded\(\(prev\) => !prev\);/);
+});
+
+test("sources sort critic guides first and count only sources that selected the place", () => {
+  const sources = getPlaceVerifiedSources({
+    tags: ["Visit Stockholm", "Thatsup", "Tasstipset", "Allt om Mat", "Sveriges Bästa", "White Guide", "Anders Husa"],
+  });
+  assert.deepEqual(sortSourcesByWeight(sources).map((s) => s.id), [
+    "white-guide", "husa-guide", "allt-om-mat", "sveriges-basta", "visit-stockholm", "thatsup", "tasstipset",
+  ]);
+  // Dog-friendly is an attribute, not a selection: listed, never counted.
+  assert.equal(selectingSources(sources).length, 6);
+  assert.equal(sourceTier({ id: "user-approved" }), 4);
+});
+
+test("every source has a short fact line that does not hedge", () => {
+  const all = getPlaceVerifiedSources({
+    tags: ["Burgerdudes", "Guide Michelin", "White Guide", "Sveriges Bästa", "DN Krog", "SvD Krog", "Tasstipset", "Anders Husa"],
+    sourceFacts: ["Visit Stockholm", "Spotted by Locals", "Allt om Mat", "Vagabond", "Stora Restaurangpriset", "Thatsup", "Stockholm City Break"]
+      .map((source) => ({ source })),
+    kind: "Specialty coffee",
+    candidateSourceType: "user_submission",
+  });
+  assert.equal(all.length, 17);
+  for (const source of all) {
+    for (const lang of ["sv", "en"]) {
+      const fact = sourceFact(source, lang);
+      assert.ok(fact.length > 0 && fact.length <= 40, `${source.id} ${lang}: ${fact}`);
+      assert.doesNotMatch(fact, /\b(or|eller)\b/i, `${source.id} ${lang} should state what is known, not a range`);
+    }
+  }
+});
+
+test("Portal in the catalogue counts six independent sources", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../public/data/places.json", import.meta.url), "utf8"));
+  const portal = catalog.places.find((place) => place.name === "Portal");
+  assert.ok(portal);
+  assert.equal(selectingSources(getPlaceVerifiedSources(portal)).length, 6);
 });

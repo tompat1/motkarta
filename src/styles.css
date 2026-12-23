@@ -24764,3 +24764,157 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
   color: var(--color-ink, #111111) !important;
 }
 .fresh-place-add .superpower-form-group input:not([type="checkbox"]) { min-height: 48px; }
+
+/* Source summary on the place page and the "N källor" chip on cards. One neutral style for every source:
+   the count is the signal, not a colour per guide. */
+.source-summary {
+  margin: 12px 0 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.source-summary-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.source-summary-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-verified);
+}
+
+.source-summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.source-summary-row + .source-summary-row {
+  border-top: 1px solid var(--color-border);
+}
+
+.source-summary-row > a,
+.source-summary-row > span {
+  display: grid;
+  grid-template-columns: 18px minmax(96px, 34%) minmax(0, 1fr) 14px;
+  align-items: center;
+  column-gap: 10px;
+  padding: 10px 14px;
+  min-height: 44px;
+  box-sizing: border-box;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.source-summary-row > a:hover,
+.source-summary-row > a:focus-visible {
+  background: var(--color-paper);
+}
+
+.source-summary-row > a:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: -2px;
+}
+
+.source-summary-icon {
+  display: inline-flex;
+  color: var(--color-text-muted);
+}
+
+.source-summary-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.source-summary-fact {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+.source-summary-out {
+  color: var(--color-text-muted);
+}
+
+.source-summary-row > a:hover .source-summary-out {
+  color: var(--color-link);
+}
+
+.source-summary-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-link);
+  cursor: pointer;
+}
+
+.source-summary-more:hover {
+  background: var(--color-paper);
+}
+
+.source-count-chip-dots {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.source-count-chip-dots > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-verified);
+}
+
+.source-count-chip-dots.is-large {
+  gap: 3px;
+}
+
+.source-count-chip-dots.is-large > span {
+  width: 7px;
+  height: 7px;
+}
+
+.source-count-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.94);
+  color: var(--color-ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .source-summary-row > a,
+  .source-summary-row > span {
+    grid-template-columns: 18px minmax(0, 1fr) 14px;
+    row-gap: 2px;
+  }
+  .source-summary-name { grid-column: 2; }
+  .source-summary-fact { grid-column: 2; }
+  .source-summary-out { grid-column: 3; grid-row: 1 / span 2; }
+  .source-summary-icon { grid-row: 1 / span 2; }
+}

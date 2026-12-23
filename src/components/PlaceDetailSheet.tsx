@@ -30,7 +30,7 @@ import {
   getNearestTransit,
   primaryTransitModeStyle,
 } from "../app/transit-format";
-import { VerifiedSourceBadgeList } from "./VerifiedSourceBadge";
+import { SourceSummary } from "./VerifiedSourceBadge";
 import { heroImageStyle } from "../../lib/photo-hero-frame";
 import { DUMMY_PLACE_IMAGE_URL, fetchPlacePhotos, type PlacePhoto } from "../../lib/lazy-media";
 import { cuisineLabel, cuisineParts, formatDistance, distanceFromPoint, isInternalDiagnosticNote } from "../app/shared";
@@ -262,14 +262,7 @@ export function PlaceDetailSheet({
             {(() => {
               const verifiedSources = getPlaceVerifiedSources(place);
               if (verifiedSources.length === 0) return null;
-              return (
-                <div style={{ marginTop: "12px", marginBottom: "8px" }}>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--color-water, #2563eb)", marginBottom: "6px" }}>
-                    {lang === "sv" ? "Utvald av oberoende källor" : "Selected by independent sources"}
-                  </div>
-                  <VerifiedSourceBadgeList sources={verifiedSources} lang={lang} variant="detail" />
-                </div>
-              );
+              return <SourceSummary sources={verifiedSources} lang={lang} />;
             })()}
 
             {/* Hidden Gem Status Badge / Community Nomination */}

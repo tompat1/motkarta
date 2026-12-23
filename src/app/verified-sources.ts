@@ -345,3 +345,52 @@ export function getPlaceVerifiedSources(
 
   return sources;
 }
+
+/**
+ * How much a source says about quality, for ordering and counting in the UI only (ranking is unchanged):
+ * 1 critic guide or award, 2 editorial or city guide, 3 discovery lead, 4 attribute (not a selection).
+ */
+export type SourceTier = 1 | 2 | 3 | 4;
+
+/** One short line per source that states only what the data supports: the place is listed there. */
+const SOURCE_SUMMARY: Record<string, { tier: SourceTier; factSv: string; factEn: string }> = {
+  michelin: { tier: 1, factSv: "Listad i Guide Michelin Nordic", factEn: "Listed in Guide Michelin Nordic" },
+  "white-guide": { tier: 1, factSv: "Listad i White Guide Nordic", factEn: "Listed in White Guide Nordic" },
+  "husa-guide": { tier: 1, factSv: "Utvald av Anders Husa & Kaitlin Orr", factEn: "Picked by Anders Husa & Kaitlin Orr" },
+  "dn-krog": { tier: 1, factSv: "Recenserad av DN:s krogkommission", factEn: "Reviewed by DN's restaurant critics" },
+  "svd-krog": { tier: 1, factSv: "Recenserad i SvD Krogguiden", factEn: "Reviewed in SvD Krogguiden" },
+  "stora-restaurangpriset": { tier: 1, factSv: "Utmärkt i Stora Restaurangpriset", factEn: "Awarded in Stora Restaurangpriset" },
+  "allt-om-mat": { tier: 1, factSv: "Recenserad av Allt om Mat", factEn: "Reviewed by Allt om Mat" },
+  burgerdudes: { tier: 1, factSv: "Recenserad av Burgerdudes", factEn: "Reviewed by Burgerdudes" },
+  "sveriges-basta": { tier: 2, factSv: "Listad på Sveriges Bästa", factEn: "Listed on Sveriges Bästa" },
+  vagabond: { tier: 2, factSv: "I Vagabonds Stockholmsguide", factEn: "In Vagabond's Stockholm guide" },
+  "spotted-by-locals": { tier: 2, factSv: "Lokalt tips på Spotted by Locals", factEn: "Local tip on Spotted by Locals" },
+  "visit-stockholm": { tier: 2, factSv: "I Stockholms officiella guide", factEn: "In Stockholm's official city guide" },
+  "specialty-coffee": { tier: 2, factSv: "Verifierat specialkafferosteri", factEn: "Verified specialty coffee" },
+  thatsup: { tier: 3, factSv: "Tips i Thatsup Stockholm", factEn: "Tip in Thatsup Stockholm" },
+  "stockholm-city-break": { tier: 3, factSv: "Nyöppnat enligt Stockholm City Break", factEn: "New opening per Stockholm City Break" },
+  tasstipset: { tier: 4, factSv: "Hundvänligt enligt Tasstipset", factEn: "Dog-friendly per Tasstipset" },
+  "user-approved": { tier: 4, factSv: "Tipsad av en användare och godkänd", factEn: "Suggested by a user and approved" },
+};
+
+export function sourceTier(source: Pick<VerifiedSourceInfo, "id">): SourceTier {
+  return SOURCE_SUMMARY[source.id]?.tier ?? 3;
+}
+
+export function sourceFact(source: VerifiedSourceInfo, lang: "sv" | "en"): string {
+  const summary = SOURCE_SUMMARY[source.id];
+  if (!summary) return lang === "sv" ? source.descriptionSv : source.descriptionEn;
+  return lang === "sv" ? summary.factSv : summary.factEn;
+}
+
+/** Critic guides first, then editorial and city guides, then discovery leads and attributes; stable within a tier. */
+export function sortSourcesByWeight<T extends Pick<VerifiedSourceInfo, "id">>(sources: T[]): T[] {
+  return sources.map((source, index) => ({ source, index }))
+    .sort((a, b) => sourceTier(a.source) - sourceTier(b.source) || a.index - b.index)
+    .map(({ source }) => source);
+}
+
+/** Sources that selected the place. Attributes (dog-friendly, user approval) are shown but not counted. */
+export function selectingSources<T extends Pick<VerifiedSourceInfo, "id">>(sources: T[]): T[] {
+  return sources.filter((source) => sourceTier(source) < 4);
+}

@@ -141,7 +141,7 @@ export function MobilePlaceSlideUp({
             if (verifiedSources.length === 0) return null;
             return (
               <div style={{ marginTop: "4px", marginBottom: "4px" }}>
-                <VerifiedSourceBadgeList sources={verifiedSources} lang={lang} maxVisible={2} variant="pill" />
+                <VerifiedSourceBadgeList sources={verifiedSources} lang={lang} maxVisible={2} variant="pill" countChip interactive={false} />
               </div>
             );
           })()}

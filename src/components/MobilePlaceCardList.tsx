@@ -256,7 +256,7 @@ export function MobilePlaceCardList({
                     <div className="mobile-photo-card-pills">
                       {fresh ? <FreshPickPill lang={lang} /> : null}
                       {verifiedSources.length > 0 ? (
-                        <VerifiedSourceBadgeList sources={verifiedSources} lang={lang} maxVisible={fresh ? 1 : 2} variant="pill" />
+                        <VerifiedSourceBadgeList sources={verifiedSources} lang={lang} maxVisible={fresh ? 1 : 2} variant="pill" countChip interactive={false} />
                       ) : null}
                     </div>
                   );

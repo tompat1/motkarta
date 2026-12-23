@@ -184,7 +184,7 @@ export function PlaceResultList({
                     <div className="place-result-verified-badges">
                       {isFreshPick?.(place) ? <FreshPickPill lang={lang} /> : null}
                       {verifiedSources.length > 0 ? (
-                        <VerifiedSourceBadgeList sources={verifiedSources} lang={lang} maxVisible={isFreshPick?.(place) ? 1 : 2} variant="pill" />
+                        <VerifiedSourceBadgeList sources={verifiedSources} lang={lang} maxVisible={isFreshPick?.(place) ? 1 : 2} variant="pill" countChip interactive={false} />
                       ) : null}
                     </div>
                   ) : null}
