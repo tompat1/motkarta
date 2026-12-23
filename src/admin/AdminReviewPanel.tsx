@@ -8,6 +8,7 @@ import { canonicalCuisineOptions } from "../../lib/cuisine-tags";
 import { fetchWithD1Retry } from "../../lib/admin-d1";
 import { AdminCoveragePanel } from "./AdminCoveragePanel";
 import { AdminMlDashboard } from "./AdminMlDashboard";
+import { AdminPriceReview } from "./AdminPriceReview";
 import { AdminGuidePanel } from "./AdminGuidePanel";
 import { AdminToastContainer, type AdminToast } from "./AdminToastContainer";
 import { AdminMapView, type AdminMapCandidate } from "./AdminMapView";
@@ -44,7 +45,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 
-type AdminStateFilter = PlaceLifecycleState | "pending_confirmation" | "queue_needs_data" | "unresolved_region" | "needs_input" | "ml_dashboard" | "all" | "removed";
+type AdminStateFilter = PlaceLifecycleState | "pending_confirmation" | "queue_needs_data" | "price_missing" | "unresolved_region" | "needs_input" | "ml_dashboard" | "all" | "removed";
 type ConcourseRailTab = "desk" | "queue" | "duplicates" | "coverage" | "sources" | "ml" | "runbooks";
 type AdminValidationLabel = NonNullable<PlaceInput["validationLabel"]>;
 type DashboardQueueFocus = "all" | "new" | "hidden_gem_ready" | "missing_cuisine" | "needs_evidence" | "duplicates";
@@ -179,7 +180,7 @@ export {
   localizeD1QuotaMessage,
 };
 
-const adminStateFilters: AdminStateFilter[] = ["pending_confirmation", "queue_needs_data", "all", "removed", "candidate", "baseline", "verified", "featured", "unresolved_region", "needs_input"];
+const adminStateFilters: AdminStateFilter[] = ["pending_confirmation", "queue_needs_data", "price_missing", "all", "removed", "candidate", "baseline", "verified", "featured", "unresolved_region", "needs_input"];
 
 export function AdminReviewPanel({
   lang = "sv",
@@ -312,6 +313,14 @@ export function AdminReviewPanel({
       }
 
       if (d1QuotaExceeded && !force) {
+        setLoading(false);
+        return;
+      }
+
+      if (stateFilter === "price_missing") {
+        // The price panel loads its own suggestions.
+        setCandidates([]);
+        setStatus("");
         setLoading(false);
         return;
       }
@@ -2629,6 +2638,8 @@ export function AdminReviewPanel({
                   <ShieldCheck size={18} weight="bold" />
                   <span>{schemaStatusText(schemaStatus, lang)}</span>
                 </div>
+              ) : stateFilter === "price_missing" ? (
+                <AdminPriceReview lang={lang} adminHeaders={adminHeaders} hasAdminAuth={hasAdminAuth} />
               ) : loading ? (
                 <div className="admin-review-empty">
                   <CircleNotch size={18} className="animate-spin" />
@@ -3467,6 +3478,7 @@ function lifecycleStateLabel(state: AdminStateFilter | string, lang: Language) {
     featured: { sv: "Utvald", en: "Featured" },
     pending_confirmation: { sv: "Att bekräfta", en: "Pending approval" },
     queue_needs_data: { sv: "Kö: saknar data", en: "Queue: missing data" },
+    price_missing: { sv: "Pris saknas", en: "Missing price" },
     unresolved_region: { sv: "Saknar region", en: "Needs Region" },
     needs_input: { sv: "Saknar uppgifter", en: "Needs Info" },
     ml_dashboard: { sv: "🤖 ML & Modeller", en: "🤖 ML & Models" },
@@ -3525,6 +3537,10 @@ function stateFilterHelpText(filter: AdminStateFilter, lang: Language): string {
       return lang === "sv"
         ? "Kö: saknar data: Importerade kandidater utan kartposition, eller utan både adress och webbplats. De väntar här tills uppgifterna finns, så att Att bekräfta bara visar platser du kan ta ställning till. Användartips stannar alltid i Att bekräfta."
         : "Queue: missing data: Imported candidates with no map position, or with neither address nor website. They wait here until the facts exist, so Pending approval only shows places you can decide on. User tips always stay in Pending approval.";
+    case "price_missing":
+      return lang === "sv"
+        ? "Pris saknas: Prisförslag från platsernas egna menyer som inte kunde läggas in automatiskt. Godkänn förslaget, välj en egen prisnivå eller avvisa det. Alla beslut gäller bara visningspriset, aldrig poäng eller dolda pärlor."
+        : "Missing price: Price suggestions from the venues' own menus that could not be applied automatically. Accept the suggestion, pick your own level or reject it. Decisions only change the displayed price, never scores or hidden gems.";
     case "candidate":
       return lang === "sv"
         ? "Kandidater: Nya förslag från OSM, livsmedelskontroll och guider. Prioritera rader med '✨ X användartips' och kontrollera att platsen har minst 2 oberoende källor för dolda pärlor."

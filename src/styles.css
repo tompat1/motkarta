@@ -24927,3 +24927,48 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
   .source-summary-out { grid-column: 3; grid-row: 1 / span 2; }
   .source-summary-icon { grid-row: 1 / span 2; }
 }
+
+/* Admin: "Pris saknas" price review */
+.admin-price-review { display: grid; gap: 14px; padding: 4px 0 24px; }
+.admin-price-review-head { display: grid; gap: 10px; }
+.admin-price-review-summary { margin: 0; font-family: var(--font-mono); font-size: 12px; color: var(--color-slate, #5f6368); }
+.admin-price-review-groups { display: flex; flex-wrap: wrap; gap: 6px; }
+.admin-price-review-groups button,
+.admin-price-review-actions button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 11px;
+  border: 1px solid #d8d4cb; border-radius: 0; background: #fffdf8; color: #111111;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.admin-price-review-groups button span { color: var(--color-slate, #5f6368); font-weight: 600; }
+.admin-price-review-groups button.active { background: #111111; border-color: #111111; color: #fffdf8; }
+.admin-price-review-groups button.active span { color: #d8d4cb; }
+.admin-price-review-error { margin: 0; padding: 10px 12px; border: 1px solid var(--admin-tone-signal); background: var(--admin-tone-signal-soft); font-size: 13px; }
+.admin-price-review-list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid #d8d4cb; }
+.admin-price-review-row {
+  display: grid; grid-template-columns: minmax(160px, 1fr) minmax(220px, 1.6fr) auto; gap: 8px 18px; align-items: center;
+  padding: 12px 4px; border-bottom: 1px solid #d8d4cb;
+}
+.admin-price-review-row:hover { background: var(--admin-table-hover); }
+.admin-price-review-place { display: grid; gap: 2px; min-width: 0; }
+.admin-price-review-place strong { font-size: 14px; overflow-wrap: anywhere; }
+.admin-price-review-place span { font-size: 12px; color: var(--color-slate, #5f6368); }
+.admin-price-review-evidence { display: grid; gap: 3px; min-width: 0; font-size: 13px; }
+.admin-price-review-value b { font-family: var(--font-mono); margin-right: 4px; }
+.admin-price-review-value small { color: var(--color-slate, #5f6368); }
+.admin-price-review-reason { font-size: 12px; color: var(--admin-tone-signal); overflow-wrap: anywhere; }
+.admin-price-review-source { display: inline-flex; align-items: center; gap: 4px; width: fit-content; font-size: 12px; font-weight: 600; color: var(--admin-tone-water); }
+.admin-price-review-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.admin-price-review-levels { display: inline-flex; }
+.admin-price-review-levels button { min-width: 40px; justify-content: center; }
+.admin-price-review-levels button + button { margin-left: -1px; }
+.admin-price-review-actions button.is-accept { background: #111111; border-color: #111111; color: #fffdf8; }
+.admin-price-review-actions button.is-reject { color: var(--admin-tone-signal); }
+.admin-price-review-actions button:hover:not(:disabled) { border-color: #111111; }
+.admin-price-review-actions button:disabled { opacity: 0.45; cursor: default; }
+.admin-price-review-groups button:focus-visible,
+.admin-price-review-actions button:focus-visible,
+.admin-price-review-source:focus-visible { outline: 2px solid var(--color-water, #2563eb); outline-offset: 2px; }
+@media (max-width: 900px) {
+  .admin-price-review-row { grid-template-columns: 1fr; }
+  .admin-price-review-actions { justify-content: flex-start; }
+}

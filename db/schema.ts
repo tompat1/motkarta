@@ -208,3 +208,16 @@ export const placeSourceFacts = sqliteTable("place_source_facts", {
   factJson: text("fact_json").notNull(),
   capturedAt: text("captured_at").notNull(),
 }, (table) => [index("place_source_facts_place_idx").on(table.placeId)]);
+
+// Website price suggestions awaiting an admin decision; neutral display facts, never labels or evidence.
+export const priceSuggestions = sqliteTable("price_suggestions", {
+  placeId: integer("place_id").primaryKey().notNull().references(() => establishments.id, { onDelete: "cascade" }),
+  value: text("value").notNull(),
+  reason: text("reason").notNull(),
+  sourceUrl: text("source_url"),
+  amountCount: integer("amount_count"),
+  batch: text("batch").notNull(),
+  status: text("status").notNull().default("pending"),
+  createdAt: text("created_at").notNull(),
+  decidedAt: text("decided_at"),
+}, (table) => [index("price_suggestions_status_idx").on(table.status)]);

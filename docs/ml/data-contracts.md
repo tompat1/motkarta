@@ -496,3 +496,26 @@ price-preference bonus in `relevanceScore()`; see
 scoring level. Unknown prices are not category estimates. Scorer version is
 unchanged because no caller sets the price preference; rollback is a revert of
 the commit.
+
+## Price suggestions and the "Pris saknas" admin tab (2026-12-23)
+
+`price_suggestions` (migration `0014_price_suggestions.sql`) holds website price
+suggestions the price plan did not apply on its own: one row per place with the
+observed value (an amount range such as `120–210 kr`, or the site's own `$`
+symbols), the plan's reason, the menu URL, the number of amounts read, the batch
+and a status (`pending`, `accepted`, `set_level`, `rejected`).
+
+`/api/admin/price-suggestions` lists pending rows for live places that are still
+unpriced, so a place priced elsewhere drops out by itself. An admin decision:
+
+- **accept** fills an empty `price_sek` with the value and stores a neutral
+  `place_source_facts` record (`field: priceSEK`, `verification: listed`, the menu
+  URL and `adminConfirmedAt`).
+- **set_level** fills an empty `price_level` (1–4), the field the admin editor
+  already writes; cards show it through `sourcePriceLevel`.
+- **reject** only closes the suggestion.
+
+Decisions are display facts. They write no `admin_review_events`, are not quality
+evidence or hidden-gem input, and are not preference or ranking labels. No scorer
+or model version changes. Rollback: delete the batch's pending rows; accepted
+prices follow the batch undo in the price plan.
