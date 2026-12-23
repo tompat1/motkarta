@@ -84,6 +84,8 @@ export type PlaceInput = {
   categoryPopularityRaw: number;
   localPopularityPercentile: number;
   priceLevel: number;
+  /** The stored D1 price level; null when unknown. Absent on static catalog records. */
+  sourcePriceLevel?: number | null;
   mainstreamExposure: number;
   ageDays: number;
   daysSinceFreshEvidence: number;
@@ -651,6 +653,12 @@ export function popularityScore(place: PlaceInput) {
   };
 }
 
+/** The place's known 1–4 price level, or null. D1 records carry sourcePriceLevel; static ones only priceLevel. */
+export function placePriceLevelForScoring(place: Pick<PlaceInput, "priceLevel" | "sourcePriceLevel">): number | null {
+  const level = place.sourcePriceLevel !== undefined ? place.sourcePriceLevel : place.priceLevel;
+  return level === 1 || level === 2 || level === 3 || level === 4 ? level : null;
+}
+
 export function relevanceScore(place: PlaceInput, preferences: UserPreferences = {}) {
   let score = 50;
 
@@ -679,7 +687,9 @@ export function relevanceScore(place: PlaceInput, preferences: UserPreferences =
   }
 
   if (typeof preferences.priceLevel === "number") {
-    score += Math.max(0, 12 - Math.abs(finiteNumber(place.priceLevel) - preferences.priceLevel) * 6);
+    // Only a known price earns the match bonus: unknown is not "$$" (D1 default) or 0 (static).
+    const level = placePriceLevelForScoring(place);
+    if (level !== null) score += Math.max(0, 12 - Math.abs(level - preferences.priceLevel) * 6);
   }
 
   if (preferences.independentOnly) {

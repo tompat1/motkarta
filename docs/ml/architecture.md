@@ -72,6 +72,7 @@ ranking-policy change and follows the maintenance policy.
 - Normalizes all `evidence.*` signals (`specialistGuide`, `independentEditorial`, etc.) to `0–100` via `signalStrength()` across `qualityScore()`, `discoveryScore()`, and `sourceConsensus()` so `0–1` and `0–100` inputs score identically.
 - Rewards distinct independent curated sources (`countCuratedSources()`, up to 4+ sources) and explicit admin/user curation (`isAdminOrUserCurated()`) in both `qualityScore()` and `relevanceScore()`.
 - Applies an uncurated outer-suburb relevance adjustment (`-18`) when a venue has zero curated sources, is not admin/user-curated, lies outside central Stockholm (`> 4.5 km` from Sergels Torg), and no specific suburb district filter is active. Curated suburban gems (e.g., *450 Gradi*, *800 Grader Kransen*, *Funky Chicken Food Truck*) are unaffected and receive full curated credit.
+- The optional price preference (`UserPreferences.priceLevel`) adds its match bonus only for a known 1–4 level (`placePriceLevelForScoring()`): the D1 `sourcePriceLevel`, else a static `priceLevel`. Unknown prices — the D1 compatibility default `2` and the static `0` — get no bonus. No current caller sets this preference, so live rankings are unchanged and the scorer version stays `transparent-scorer-v1.1`.
 
 The app-level ranking controls live in `src/app/place-ranking.ts`. They avoid
 personalization claims: `All recommendations` means the deterministic Motkarta

@@ -483,3 +483,16 @@ has a different meaning:
 - This is a neutral, grounded attribute. It feeds the existing `ownRoastery` term of the specialty score and does not touch `specialistGuide`, `independentEditorial`, validation labels or hidden-gem gates.
 - The hand-typed coordinates in `scripts/normalize_specialty_coffee.py` were replaced with OSM venue coordinates. Standout Coffee had been placed in the water off Gärdet. `tests_python/test_osm_roasteries.py` asserts that it is within 50 m of its OSM node.
 - Known gaps, not fixed here: the gold-standard script still asserts brew methods, `verificationSources: 3` and `specialistGuide: 1.0` that no source backs. Pascal Kaffebar 517376147 duplicates 3010513455, about 106 m apart.
+
+## Known price levels (2026-12-23)
+
+`lib/price-display.ts` `placePriceDisplay()` is the visitor-facing price: observed
+`priceSEK` text first, then the stored D1 `sourcePriceLevel` (admin-entered or
+sourced, integer 1–4) as a symbol. Before this change an admin-entered level was
+saved but never shown. The scorer's compatibility `priceLevel` default (`2` for D1
+nulls, `0` in the static catalog) is never displayed and no longer earns the
+price-preference bonus in `relevanceScore()`; see
+[architecture](architecture.md). Display price text still does not populate the
+scoring level. Unknown prices are not category estimates. Scorer version is
+unchanged because no caller sets the price preference; rollback is a revert of
+the commit.

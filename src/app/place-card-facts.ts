@@ -1,4 +1,4 @@
-import { priceDisplay } from "../../lib/price-display.ts";
+import { placePriceDisplay } from "../../lib/price-display.ts";
 import type { ScoredPlace } from "../../lib/scoring.ts";
 import type { Language } from "./shared.ts";
 
@@ -33,8 +33,8 @@ export function openingHoursFact(place: Pick<ScoredPlace, "openingHours">, lang:
   };
 }
 
-export function priceFact(place: Pick<ScoredPlace, "priceSEK">, lang: Language): PlaceCardFact {
-  const price = priceDisplay(place.priceSEK);
+export function priceFact(place: Pick<ScoredPlace, "priceSEK" | "sourcePriceLevel">, lang: Language): PlaceCardFact {
+  const price = placePriceDisplay(place);
   if (price) {
     const label = price.amount ? `${price.symbol} · ${price.amount}` : price.symbol;
     return {

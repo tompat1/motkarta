@@ -21,6 +21,9 @@ public catalog into D1. It does not change scoring formulas or train a model.
 - Prices remain separate from the static neutral `priceLevel` ranking field.
   The existing D1 scorer compatibility default is unchanged, but the card no
   longer displays it as a venue price. No commercial platform prices are imported.
+  Since 2026-12-23 cards also show a stored D1 `sourcePriceLevel` when there is no
+  price text, and the price-preference bonus skips unknown levels
+  ([data contract](ml/data-contracts.md#known-price-levels-2026-12-23)).
 - OSM `internet_access=wlan` means Wi-Fi. `internet_access:fee=no` means free;
   `customers` is shown separately as free for customers; `yes` means paid. Missing
   fees remain unknown. `internet_access=yes` alone does not establish wireless

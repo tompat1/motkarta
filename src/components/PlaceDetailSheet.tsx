@@ -1,4 +1,4 @@
-import { priceDisplay } from "../../lib/price-display";
+import { placePriceDisplay } from "../../lib/price-display";
 import { firstAvailablePhoto } from "../../lib/photo-loading";
 import React, { useEffect, useState } from "react";
 import {
@@ -323,7 +323,7 @@ export function PlaceDetailSheet({
 
               {/* Price Tier Badge */}
               {(() => {
-                const price = priceDisplay(place.priceSEK);
+                const price = placePriceDisplay(place);
                 if (!price) return null;
                 return (
                   <span
