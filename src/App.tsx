@@ -973,6 +973,10 @@ function AppContent({
         if (typeof window !== "undefined") {
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
+      } else if (tab === "map" && isMobileMapClear && isMapScrolledAway()) {
+        // Scrolled down the page: bring the map back into view before acting as a list switch.
+        setActiveDesktopNav("map");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (tab === "map" && isMobileMapClear) {
         // The map tab is the map/list switch: on a clear map it opens the list.
         // With a place preview or detail open, it first clears them (branch below).
@@ -982,6 +986,8 @@ function AppContent({
         setMobileViewMode("list");
       } else if (tab === "map") {
         setActiveDesktopNav("map");
+        // Leaving the list unlocks the page scroll; return to the map, not the old offset.
+        if (mobileViewMode === "list") pendingScrollToMapOnUnlockRef.current = true;
         setMobileViewMode("map");
         setSelected(null);
         setIsPlaceDetailOpen(false);
@@ -1031,7 +1037,7 @@ function AppContent({
         scrollToMapWorkspace();
       }
     },
-    [isMobileMapClear, kind, mode, scrollToMapWorkspace, selectKindFilter]
+    [isMobileMapClear, kind, mobileViewMode, mode, scrollToMapWorkspace, selectKindFilter]
   );
 
   const [isSourcesLoading, setIsSourcesLoading] = useState(false);
@@ -5898,6 +5904,14 @@ function AppContent({
       </footer>
     </main>
   );
+}
+
+
+/** True when the page is scrolled so far down that the map's top is out of view. */
+function isMapScrolledAway() {
+  if (typeof window === "undefined") return false;
+  const mapPanel = document.querySelector<HTMLElement>(".map-panel");
+  return mapPanel ? mapPanel.getBoundingClientRect().top < -80 : window.scrollY > 80;
 }
 
 export default function App() {
