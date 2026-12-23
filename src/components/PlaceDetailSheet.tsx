@@ -59,6 +59,8 @@ interface PlaceDetailSheetProps {
   onGetDirections?: (place: ScoredPlace) => void;
   activeCuisine?: string;
   onFilterByCuisine?: (cuisine: string) => void;
+  /** Opens the Fresh picks list; makes the "Färskt tips" pill a button. */
+  onShowFreshPicks?: () => void;
 }
 
 export function PlaceDetailSheet({
@@ -78,6 +80,7 @@ export function PlaceDetailSheet({
   onGetDirections,
   activeCuisine,
   onFilterByCuisine,
+  onShowFreshPicks,
 }: PlaceDetailSheetProps) {
   const [photos, setPhotos] = useState<PlacePhoto[]>([]);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
@@ -230,6 +233,11 @@ export function PlaceDetailSheet({
         <div className="place-detail-body">
           {/* Main Title & Subtitle */}
           <div className="place-detail-identity">
+            {isFreshPick ? (
+              <div className="place-detail-fresh-pill">
+                <FreshPickPill lang={lang} onClick={onShowFreshPicks} />
+              </div>
+            ) : null}
             <h1 className="place-detail-title">{place.name}</h1>
             {cuisines.length > 0 && onFilterByCuisine ? (
               <p className="place-detail-subtitle">
@@ -340,8 +348,7 @@ export function PlaceDetailSheet({
                 );
               })()}
             </div>
-            {isFreshPick ? <div className="place-detail-fresh-pill"><FreshPickPill lang={lang} /></div> : null}
-            <FreshPickToggle place={place} lang={lang} className="place-detail-fresh-pick" />
+            {isFreshPick ? null : <FreshPickToggle place={place} lang={lang} className="place-detail-fresh-pick" />}
           </div>
 
           <hr className="place-detail-divider" />

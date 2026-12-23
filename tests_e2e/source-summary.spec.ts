@@ -36,3 +36,30 @@ test('a place with six sources shows "6 källor" on its card and a ranked source
   await expect(names).toHaveText(['White Guide', 'Husa Guide', 'Allt om Mat', 'Sveriges Bästa', 'Visit Stockholm', 'Thatsup']);
   await expect(summary.locator('a').first()).toHaveAttribute('href', 'https://whiteguide.com');
 });
+
+test('the Fresh pick pill sits above the name and opens the Fresh picks list', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('motkarta_preloader_seen', 'true');
+    localStorage.setItem('motkarta_onboarded', 'true');
+  });
+  const places = [portal, single];
+  await page.route('**/data/places.json', (route) => route.fulfill({ json: { places } }));
+  await page.route('**/api/places**', (route) => route.fulfill({ json: { places } }));
+  await page.route('**/api/photos**', (route) => route.fulfill({ json: { source: 'd1', photos: [] } }));
+  await page.goto('/');
+  await page.locator('.floating-view-toggle-btn').click({ timeout: 15000 });
+  await page.locator('.mobile-photo-card').filter({ hasText: 'Portal' }).click();
+
+  const identity = page.locator('.place-detail-identity');
+  const pill = identity.getByRole('button', { name: /Färskt tips/ });
+  await expect(pill).toBeVisible();
+  const pillBox = await pill.boundingBox();
+  const titleBox = await identity.locator('.place-detail-title').boundingBox();
+  expect(pillBox!.y).toBeLessThan(titleBox!.y);
+  await expect(page.locator('.place-detail-fresh-pick')).toHaveCount(0);
+
+  await pill.click();
+  await expect(page.locator('.place-detail-identity')).toBeHidden();
+  await expect(page.locator('.mobile-photo-card').filter({ hasText: 'Portal' })).toBeVisible();
+  await expect(page.locator('.mobile-photo-card').filter({ hasText: 'One source venue' })).toHaveCount(0);
+});

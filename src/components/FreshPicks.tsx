@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Lightning, Check, Plus, X } from "@phosphor-icons/react";
+import { Lightning, Check, Plus, X, CaretRight } from "@phosphor-icons/react";
 import {
   FRESH_PICK_TTL_DAYS,
   activeFreshPicks,
@@ -73,12 +73,24 @@ export function FreshPicksPanel({ lang }: { lang: Language }) {
 }
 
 /** "Färskt tips" pill on a card or detail sheet; pairs with the source pills. */
-export function FreshPickPill({ lang }: { lang: Language }) {
-  return (
-    <span className="fresh-pick-pill">
+export function FreshPickPill({ lang, onClick }: { lang: Language; onClick?: () => void }) {
+  const content = (
+    <>
       <Lightning size={11} weight="bold" aria-hidden="true" />
       {lang === "sv" ? "Färskt tips" : "Fresh pick"}
-    </span>
+    </>
+  );
+  if (!onClick) return <span className="fresh-pick-pill">{content}</span>;
+  return (
+    <button
+      type="button"
+      className="fresh-pick-pill is-button"
+      onClick={onClick}
+      title={lang === "sv" ? "Visa alla Färska tips" : "Show all Fresh picks"}
+    >
+      {content}
+      <CaretRight size={10} weight="bold" aria-hidden="true" />
+    </button>
   );
 }
 

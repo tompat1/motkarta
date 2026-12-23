@@ -872,6 +872,27 @@ function AppContent({
     setListScope("all");
   }, [clearConciergeState]);
 
+  const handleShowFreshPicksFromDetail = useCallback(() => {
+    clearConciergeState();
+    setSeasonalFilterActive(false);
+    setSelectedSourceFilter(null);
+    setSelectedTags([]);
+    setQuery("");
+    setCuisine(allCuisines);
+    setKind("Fresh");
+    setListScope("all");
+    setIsPlaceDetailOpen(false);
+    if (typeof window !== "undefined") {
+      if (window.innerWidth <= 1024) {
+        setMobileTab("map");
+        setMobileViewMode("list");
+      } else {
+        const listContainer = document.querySelector<HTMLElement>(".results");
+        listContainer?.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+  }, [clearConciergeState]);
+
   const handleFilterByCuisineFromDetail = useCallback(
     (targetCuisine: string) => {
       const normalized = targetCuisine.trim().toLowerCase();
@@ -5450,6 +5471,7 @@ function AppContent({
           onViewOnMap={handleViewPlaceOnMap}
           activeCuisine={cuisine}
           onFilterByCuisine={handleFilterByCuisineFromDetail}
+          onShowFreshPicks={handleShowFreshPicksFromDetail}
           onGetDirections={(place) =>
             recordRecommendationEvents([
               { establishmentId: place.id, eventType: "direction_request", queryContext: { surface: "place_detail" } },

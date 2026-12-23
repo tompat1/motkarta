@@ -24572,7 +24572,16 @@ body.is-resizing-concierge-dock:has(.concierge-floating-dock[data-dock-position=
 .place-result-verified-badges { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .mobile-photo-card-pills { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; min-width: 0; }
 .mobile-photo-card-pills .fresh-pick-pill { background: rgba(255, 253, 248, 0.94); }
-.place-detail-fresh-pill { margin-top: 10px; }
+.place-detail-fresh-pill { margin: 0 0 8px; }
+.fresh-pick-pill.is-button {
+  cursor: pointer;
+  min-height: 28px;
+  padding: 4px 10px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.fresh-pick-pill.is-button:hover { background: var(--color-ink, #111111); color: var(--color-white, #fffdf8) !important; }
+.fresh-pick-pill.is-button:focus-visible { outline: 2px solid var(--color-water, #2563eb); outline-offset: 2px; }
+.fresh-pick-pill.is-button > svg:last-child { color: currentColor; opacity: 0.6; }
 
 .fresh-pick-add-new,
 .searchable-place-add-new {
