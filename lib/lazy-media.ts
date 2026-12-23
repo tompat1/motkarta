@@ -113,13 +113,40 @@ function isSocialMediaPhoto(photo: PlacePhoto): boolean {
   );
 }
 
+// Site chrome the website scraper stored as photos: logos, icons, buttons, flags, store badges, vector art, video.
+// Same rule as scripts/plan_photo_cleanup.py. A .gif counts only when its name says blank, spacer, pixel or copyright.
+const CHROME_IMAGE_WORDS =
+  /(?:^|[\W_])(logos?|logga|loggo|logotyp|logotype|favicon|icons?|close|arrow|chevron|button|sprite|spinner|loader|badge|award|certificate|google-play|app-store|appstore|blank|invisible|spacer|pixel|copyright|placeholder|tracking)(?:$|[\W_])/i;
+const NOT_A_PHOTO_FILE = /\.(?:svg|mp4|webm|mov|pdf)(?:$|[?#])/i;
+// Language and country flags are small graphics; a large photo named "flag" can show a flag on the building.
+const FLAG_GRAPHIC = /(?:^|[\W_])(?:[a-z]{2}[-_])?flags?(?:[-_][a-z]{2,3})?\.(?:png|svg|gif)(?:$|[?#])/i;
+
+/** True for an absolute website image URL that is a logo, icon, button or other page decoration, not a photo. */
+export function isLogoOrChromePhoto(photo: Pick<PlacePhoto, "url">): boolean {
+  let parsed: URL;
+  try {
+    parsed = new URL(photo.url);
+  } catch {
+    return false; // Relative and data URLs are uploads or app assets.
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+  let path = parsed.pathname + parsed.search;
+  try {
+    path = decodeURIComponent(path);
+  } catch {
+    // Keep the raw path when it is not valid percent-encoding.
+  }
+  return NOT_A_PHOTO_FILE.test(path) || CHROME_IMAGE_WORDS.test(path) || FLAG_GRAPHIC.test(path);
+}
+
 function withoutDisallowedPhotos(photos: PlacePhoto[]): PlacePhoto[] {
   return photos.filter(
     (photo) =>
       !isWikimediaPhoto(photo) &&
       !isStockPhoto(photo) &&
       !isPlaceholderPhoto(photo) &&
-      !isSocialMediaPhoto(photo),
+      !isSocialMediaPhoto(photo) &&
+      !isLogoOrChromePhoto(photo),
   );
 }
 
