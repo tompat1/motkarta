@@ -43,6 +43,16 @@ CHROME_WORDS = re.compile(
 NOT_A_PHOTO = re.compile(r"\.(?:svg|mp4|webm|mov|pdf)(?:$|[?#])", re.I)
 # Language and country flags are small graphics; a large .jpg/.webp named "flag" can be a photo of a flag on the building.
 FLAG_GRAPHIC = re.compile(r"(?:^|[\W_])(?:[a-z]{2}[-_])?flags?(?:[-_][a-z]{2,3})?\.(?:png|svg|gif)(?:$|[?#])", re.I)
+NO_IMAGE_GRAPHIC = re.compile(r"(?:^|[\W_])(?:no|missing|default|dummy)[-_ ]?(?:image|img|photo|picture|bild|thumb)s?(?:$|[\W_])"
+                              r"|image[-_]?not[-_]?(?:found|available)", re.I)
+LANGUAGE_FLAG = re.compile(r"(?:^|/)(?:sv|en|se|gb|uk|us|fi|no|da|dk|de|fr|es|it|ar|zh|ja)\.(?:png|svg|gif|jpe?g|webp)(?:$|[?#])"
+                           r"|/flags?/", re.I)
+SIZE_IN_NAME = re.compile(r"[-_](\d{1,4})x(\d{1,4})(?=\.[a-z0-9]+(?:$|[?#])|$|[?#])", re.I)
+
+
+def tiny_by_size(path: str) -> bool:
+    match = SIZE_IN_NAME.search(path)
+    return bool(match and int(match[1]) <= 100 and int(match[2]) <= 100)
 PHOTO_COLUMNS = ("id", "place_id", "url", "thumbnail_url", "caption", "credit", "width", "height", "created_at",
                  "hero_focus_x", "hero_focus_y", "hero_scale", "hero_fit")
 
@@ -54,7 +64,8 @@ def is_logo_or_chrome(url: str) -> bool:
     if parsed.scheme not in ("http", "https") or not parsed.netloc:
         return True
     path = unquote(parsed.path + "?" + parsed.query)
-    return bool(NOT_A_PHOTO.search(path) or CHROME_WORDS.search(path) or FLAG_GRAPHIC.search(path)) or is_disallowed_image_url(url)
+    return bool(NOT_A_PHOTO.search(path) or CHROME_WORDS.search(path) or FLAG_GRAPHIC.search(path)
+                or NO_IMAGE_GRAPHIC.search(path) or LANGUAGE_FLAG.search(path) or tiny_by_size(path)) or is_disallowed_image_url(url)
 
 
 def build_sql(batch: str, rows: list[dict[str, Any]]) -> tuple[str, str]:

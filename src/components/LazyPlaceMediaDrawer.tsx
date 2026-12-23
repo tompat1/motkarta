@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { PlaceInput } from "../../lib/scoring";
 import {
+  DUMMY_PLACE_IMAGE_URL,
   fetchPlacePhotos,
   fetchPlaceReviews,
   type PlacePhoto,
@@ -21,7 +22,6 @@ import {
 import { PlaceFeedbackModal } from "./PlaceFeedbackModal";
 import { getStoredPlaceFeedback, type FeedbackData } from "../../lib/place-feedback";
 
-const DUMMY_PLACE_IMAGE_URL = "/motkarta_drop_divided_black_red.svg";
 
 function ImageLightboxModal({
   photos,

@@ -36,6 +36,8 @@ export type PlaceContext = {
 };
 
 export const DUMMY_PLACE_IMAGE_URL = "/motkarta_drop_divided_black_red.svg";
+/** The same Motkarta mark with a white pin, for placeholders on dark backgrounds. */
+export const DUMMY_PLACE_IMAGE_ON_DARK_URL = "/motkarta_drop_divided_white_red.svg";
 
 const reviewsCache = new Map<number, PlaceReview[]>();
 const photosCache = new Map<number, PlacePhoto[]>();
@@ -120,6 +122,19 @@ const CHROME_IMAGE_WORDS =
 const NOT_A_PHOTO_FILE = /\.(?:svg|mp4|webm|mov|pdf)(?:$|[?#])/i;
 // Language and country flags are small graphics; a large photo named "flag" can show a flag on the building.
 const FLAG_GRAPHIC = /(?:^|[\W_])(?:[a-z]{2}[-_])?flags?(?:[-_][a-z]{2,3})?\.(?:png|svg|gif)(?:$|[?#])/i;
+// "No image available" graphics that venue sites show when they have no photo themselves.
+const NO_IMAGE_GRAPHIC =
+  /(?:^|[\W_])(?:no|missing|default|dummy)[-_ ]?(?:image|img|photo|picture|bild|thumb)s?(?:$|[\W_])|image[-_]?not[-_]?(?:found|available)/i;
+// Language switcher flags: sv.png, en.png, uk.png, or anything in a /flags/ folder.
+const LANGUAGE_FLAG =
+  /(?:^|\/)(?:sv|en|se|gb|uk|us|fi|no|da|dk|de|fr|es|it|ar|zh|ja)\.(?:png|svg|gif|jpe?g|webp)(?:$|[?#])|\/flags?\//i;
+// A size in the file name (no_image-50x50.webp): 100 px or less both ways is too small for a card.
+const SIZE_IN_NAME = /[-_](\d{1,4})x(\d{1,4})(?=\.[a-z0-9]+(?:$|[?#])|$|[?#])/i;
+
+function isTinyBySize(path: string): boolean {
+  const match = SIZE_IN_NAME.exec(path);
+  return Boolean(match && Number(match[1]) <= 100 && Number(match[2]) <= 100);
+}
 
 /** True for an absolute website image URL that is a logo, icon, button or other page decoration, not a photo. */
 export function isLogoOrChromePhoto(photo: Pick<PlacePhoto, "url">): boolean {
@@ -136,7 +151,14 @@ export function isLogoOrChromePhoto(photo: Pick<PlacePhoto, "url">): boolean {
   } catch {
     // Keep the raw path when it is not valid percent-encoding.
   }
-  return NOT_A_PHOTO_FILE.test(path) || CHROME_IMAGE_WORDS.test(path) || FLAG_GRAPHIC.test(path);
+  return (
+    NOT_A_PHOTO_FILE.test(path) ||
+    CHROME_IMAGE_WORDS.test(path) ||
+    FLAG_GRAPHIC.test(path) ||
+    NO_IMAGE_GRAPHIC.test(path) ||
+    LANGUAGE_FLAG.test(path) ||
+    isTinyBySize(path)
+  );
 }
 
 function withoutDisallowedPhotos(photos: PlacePhoto[]): PlacePhoto[] {

@@ -12765,7 +12765,7 @@ footer {
 .place-lightbox-img.lightbox-img-dummy {
   object-fit: contain;
   padding: 24px;
-  background: #111827;
+  background: #ffffff;
 }
 
 .place-lightbox-close-btn {
@@ -16176,15 +16176,14 @@ footer {
 
 .mobile-photo-card-dummy-logo {
   position: absolute;
-  top: 68%;
-  left: 74%;
-  width: min(38%, 112px);
-  height: min(38%, 112px);
+  top: 46%;
+  left: 86%;
+  width: min(20%, 64px);
+  height: min(20%, 64px);
   object-fit: contain;
   transform: translate(-50%, -50%);
   z-index: 1;
-  opacity: 0.42;
-  filter: grayscale(1) brightness(0) invert(0.82);
+  opacity: 0.9;
   pointer-events: none;
 }
 
@@ -19681,8 +19680,11 @@ footer {
 
 .mobile-slide-up-thumb.is-dummy {
   object-fit: contain;
-  padding: 12px;
-  opacity: 0.7;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--color-mist);
+  border-radius: 12px;
+  box-sizing: border-box;
 }
 
 .mobile-slide-up-info {

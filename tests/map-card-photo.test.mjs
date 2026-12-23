@@ -65,9 +65,17 @@ test("styles.css defines map card photo container and responsive styling", () =>
   assert.match(stylesSource, /\.map-card-bookmark-btn\s*\{/);
 });
 
-test("mobile cards without photos restore the Motkarta mark in light gray", () => {
-  assert.match(mobilePlaceCardSource, /src=\{DUMMY_PLACE_IMAGE_URL\}[\s\S]*?className="mobile-photo-card-dummy-logo"/);
-  assert.match(stylesSource, /\.mobile-photo-card-dummy-logo\s*\{[\s\S]*?opacity:\s*0\.42;[\s\S]*?filter:\s*grayscale\(1\) brightness\(0\) invert\(0\.82\);/);
+test("mobile cards without photos show the Motkarta mark in white and red on the dark card", () => {
+  assert.match(mobilePlaceCardSource, /src=\{DUMMY_PLACE_IMAGE_ON_DARK_URL\}[\s\S]*?className="mobile-photo-card-dummy-logo"/);
+  const logoRule = stylesSource.match(/\.mobile-photo-card-dummy-logo\s*\{[^}]*\}/)?.[0] ?? "";
+  assert.match(logoRule, /opacity:\s*0\.9;/);
+  assert.doesNotMatch(logoRule, /filter:/); // a grayscale filter would drop the red slash of the brand mark
+});
+
+test("the slide-up card shows the Motkarta mark in full colour, not faded", () => {
+  const dummyRule = stylesSource.match(/\.mobile-slide-up-thumb\.is-dummy\s*\{[^}]*\}/)?.[0] ?? "";
+  assert.match(dummyRule, /background:\s*#ffffff;/);
+  assert.doesNotMatch(dummyRule, /opacity:/);
 });
 
 const mediaDrawerSource = await readFile(new URL("../src/components/LazyPlaceMediaDrawer.tsx", import.meta.url), "utf8");

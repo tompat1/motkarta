@@ -13,7 +13,7 @@ import {
 } from "@phosphor-icons/react";
 import type { ScoredPlace } from "../../lib/scoring";
 import type { Language } from "../app/shared";
-import { DUMMY_PLACE_IMAGE_URL, fetchPlacePhotos } from "../../lib/lazy-media";
+import { DUMMY_PLACE_IMAGE_ON_DARK_URL, fetchPlacePhotos } from "../../lib/lazy-media";
 import { formatDistance, distanceFromPoint, hasCoordinates } from "../app/shared";
 import { PlaceFeedbackModal } from "./PlaceFeedbackModal";
 import { openingHoursFact, priceFact, wifiFact } from "../app/place-card-facts";
@@ -185,7 +185,7 @@ export function MobilePlaceCardList({
             >
               {!photoUrl ? (
                 <img
-                  src={DUMMY_PLACE_IMAGE_URL}
+                  src={DUMMY_PLACE_IMAGE_ON_DARK_URL}
                   alt=""
                   className="mobile-photo-card-dummy-logo"
                   aria-hidden="true"

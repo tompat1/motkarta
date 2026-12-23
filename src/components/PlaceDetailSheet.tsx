@@ -32,7 +32,7 @@ import {
 } from "../app/transit-format";
 import { VerifiedSourceBadgeList } from "./VerifiedSourceBadge";
 import { heroImageStyle } from "../../lib/photo-hero-frame";
-import { fetchPlacePhotos, type PlacePhoto } from "../../lib/lazy-media";
+import { DUMMY_PLACE_IMAGE_URL, fetchPlacePhotos, type PlacePhoto } from "../../lib/lazy-media";
 import { cuisineLabel, cuisineParts, formatDistance, distanceFromPoint, isInternalDiagnosticNote } from "../app/shared";
 import { LazyPlaceMediaDrawer } from "./LazyPlaceMediaDrawer";
 import { PlaceFeedbackModal } from "./PlaceFeedbackModal";
@@ -40,7 +40,6 @@ import { MotkartaScoreWidget } from "./MotkartaScoreWidget";
 import { FreshPickPill, FreshPickToggle } from "./FreshPicks";
 import { buildDirectionsUrl } from "../../lib/map-links";
 
-const DUMMY_PLACE_IMAGE_URL = "/motkarta_drop_divided_black_red.svg";
 
 interface PlaceDetailSheetProps {
   place: ScoredPlace;

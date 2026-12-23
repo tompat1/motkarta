@@ -1112,28 +1112,6 @@
         "height": null
       }
     ],
-    "2772121423": [
-      {
-        "id": "photo-2772121423-2",
-        "placeId": 2772121423,
-        "url": "https://www.misspuri.se/image/sv.png",
-        "thumbnailUrl": "https://www.misspuri.se/image/sv.png",
-        "caption": "Miss Puri (www.misspuri.se)",
-        "credit": "Official Website (www.misspuri.se)",
-        "width": null,
-        "height": null
-      },
-      {
-        "id": "photo-2772121423-3",
-        "placeId": 2772121423,
-        "url": "https://www.misspuri.se/image/en.png",
-        "thumbnailUrl": "https://www.misspuri.se/image/en.png",
-        "caption": "Miss Puri (www.misspuri.se)",
-        "credit": "Official Website (www.misspuri.se)",
-        "width": null,
-        "height": null
-      }
-    ],
     "3852786077": [
       {
         "id": "photo-3852786077-2",
@@ -2742,26 +2720,6 @@
         "credit": "Official Website (lafiamma.se)",
         "width": null,
         "height": null
-      },
-      {
-        "id": "photo-2293154257-2",
-        "placeId": 2293154257,
-        "url": "https://lafiamma.se/wp-content/plugins/translatepress-multilingual/assets/images/flags/sv_SE.png",
-        "thumbnailUrl": "https://lafiamma.se/wp-content/plugins/translatepress-multilingual/assets/images/flags/sv_SE.png",
-        "caption": "La Fiamma (lafiamma.se)",
-        "credit": "Official Website (lafiamma.se)",
-        "width": null,
-        "height": null
-      },
-      {
-        "id": "photo-2293154257-3",
-        "placeId": 2293154257,
-        "url": "https://lafiamma.se/wp-content/plugins/translatepress-multilingual/assets/images/flags/en_GB.png",
-        "thumbnailUrl": "https://lafiamma.se/wp-content/plugins/translatepress-multilingual/assets/images/flags/en_GB.png",
-        "caption": "La Fiamma (lafiamma.se)",
-        "credit": "Official Website (lafiamma.se)",
-        "width": null,
-        "height": null
       }
     ],
     "2355141661": [
@@ -2958,28 +2916,6 @@
         "thumbnailUrl": "http://www.shirosushi.se/uploads/AAJsHHrb/640x0_320x0/foodoralogo.png",
         "caption": "Shiro (www.shirosushi.se)",
         "credit": "Official Website (www.shirosushi.se)",
-        "width": null,
-        "height": null
-      }
-    ],
-    "1158657787": [
-      {
-        "id": "photo-1158657787-2",
-        "placeId": 1158657787,
-        "url": "https://restaurangbolognese.se/image/cachewebp/no_image-50x50.webp",
-        "thumbnailUrl": "https://restaurangbolognese.se/image/cachewebp/no_image-50x50.webp",
-        "caption": "Restaurang Bolognese (restaurangbolognese.se)",
-        "credit": "Official Website (restaurangbolognese.se)",
-        "width": null,
-        "height": null
-      },
-      {
-        "id": "photo-1158657787-3",
-        "placeId": 1158657787,
-        "url": "https://restaurangbolognese.se/image/sv.png",
-        "thumbnailUrl": "https://restaurangbolognese.se/image/sv.png",
-        "caption": "Restaurang Bolognese (restaurangbolognese.se)",
-        "credit": "Official Website (restaurangbolognese.se)",
         "width": null,
         "height": null
       }
@@ -3820,28 +3756,6 @@
         "height": null
       }
     ],
-    "2936616361": [
-      {
-        "id": "photo-2936616361-2",
-        "placeId": 2936616361,
-        "url": "https://indiangarden.nu/assets/images/sv.png",
-        "thumbnailUrl": "https://indiangarden.nu/assets/images/sv.png",
-        "caption": "Indian Garden (indiangarden.nu)",
-        "credit": "Official Website (indiangarden.nu)",
-        "width": null,
-        "height": null
-      },
-      {
-        "id": "photo-2936616361-3",
-        "placeId": 2936616361,
-        "url": "https://indiangarden.nu/assets/images/en.png",
-        "thumbnailUrl": "https://indiangarden.nu/assets/images/en.png",
-        "caption": "Indian Garden (indiangarden.nu)",
-        "credit": "Official Website (indiangarden.nu)",
-        "width": null,
-        "height": null
-      }
-    ],
     "667588597": [
       {
         "id": "photo-667588597-1",
@@ -4556,28 +4470,6 @@
         "thumbnailUrl": "https://www.east.se/img/utl-C3-A4ndska-casino-med-trustly.webp",
         "caption": "East (www.east.se)",
         "credit": "Official Website (www.east.se)",
-        "width": null,
-        "height": null
-      }
-    ],
-    "4132800642": [
-      {
-        "id": "photo-4132800642-2",
-        "placeId": 4132800642,
-        "url": "https://www.indiangarden.nu/assets/images/sv.png",
-        "thumbnailUrl": "https://www.indiangarden.nu/assets/images/sv.png",
-        "caption": "Indian Garden (www.indiangarden.nu)",
-        "credit": "Official Website (www.indiangarden.nu)",
-        "width": null,
-        "height": null
-      },
-      {
-        "id": "photo-4132800642-3",
-        "placeId": 4132800642,
-        "url": "https://www.indiangarden.nu/assets/images/en.png",
-        "thumbnailUrl": "https://www.indiangarden.nu/assets/images/en.png",
-        "caption": "Indian Garden (www.indiangarden.nu)",
-        "credit": "Official Website (www.indiangarden.nu)",
         "width": null,
         "height": null
       }
@@ -5922,16 +5814,6 @@
         "height": null
       },
       {
-        "id": "photo-3645083256-2",
-        "placeId": 3645083256,
-        "url": "https://soths.se/wp-content/uploads/flags/SV.png",
-        "thumbnailUrl": "https://soths.se/wp-content/uploads/flags/SV.png",
-        "caption": "Björk Bar & Grill (bjorkbarochgrill.com)",
-        "credit": "Official Website (bjorkbarochgrill.com)",
-        "width": null,
-        "height": null
-      },
-      {
         "id": "photo-3645083256-3",
         "placeId": 3645083256,
         "url": "https://soths.se/wp-content/uploads/2023/05/Courtyard-2023-25-1920x1080.jpeg",
@@ -5949,16 +5831,6 @@
         "url": "https://langholmen.com/wp-content/uploads/hotell-galleriet-langholmen-750x500-1.jpg",
         "thumbnailUrl": "https://langholmen.com/wp-content/uploads/hotell-galleriet-langholmen-750x500-1.jpg",
         "caption": "Långholmens Wärdshus (Officiell bild)",
-        "credit": "Official Website (langholmen.com)",
-        "width": null,
-        "height": null
-      },
-      {
-        "id": "photo-3563193176-2",
-        "placeId": 3563193176,
-        "url": "https://langholmen.com/wp-content/plugins/sitepress-multilingual-cms/res/flags/en.png",
-        "thumbnailUrl": "https://langholmen.com/wp-content/plugins/sitepress-multilingual-cms/res/flags/en.png",
-        "caption": "Långholmens Wärdshus (langholmen.com)",
         "credit": "Official Website (langholmen.com)",
         "width": null,
         "height": null
@@ -8246,28 +8118,6 @@
         "height": null
       }
     ],
-    "3944538013": [
-      {
-        "id": "photo-3944538013-2",
-        "placeId": 3944538013,
-        "url": "https://baburchi.nu/image/cachewebp/no_image-50x50.webp",
-        "thumbnailUrl": "https://baburchi.nu/image/cachewebp/no_image-50x50.webp",
-        "caption": "Baburchi (baburchi.nu)",
-        "credit": "Official Website (baburchi.nu)",
-        "width": null,
-        "height": null
-      },
-      {
-        "id": "photo-3944538013-3",
-        "placeId": 3944538013,
-        "url": "https://baburchi.nu/image/sv.png",
-        "thumbnailUrl": "https://baburchi.nu/image/sv.png",
-        "caption": "Baburchi (baburchi.nu)",
-        "credit": "Official Website (baburchi.nu)",
-        "width": null,
-        "height": null
-      }
-    ],
     "2867023307": [
       {
         "id": "photo-2867023307-2",
@@ -8874,16 +8724,6 @@
     ],
     "3321892311": [
       {
-        "id": "photo-3321892311-1",
-        "placeId": 3321892311,
-        "url": "https://ringkatarina.se/wp-content/uploads/sites/1430/2023/05/VinGron2-1-90x91.png",
-        "thumbnailUrl": "https://ringkatarina.se/wp-content/uploads/sites/1430/2023/05/VinGron2-1-90x91.png",
-        "caption": "Ring Katarina (Officiell bild)",
-        "credit": "Official Website (ringkatarina.se)",
-        "width": null,
-        "height": null
-      },
-      {
         "id": "photo-3321892311-2",
         "placeId": 3321892311,
         "url": "https://ringkatarina.se/wp-content/uploads/sites/1430/2023/03/RingK_Rityta-1_Fri-002.png",
@@ -9427,16 +9267,6 @@
       }
     ],
     "451638942": [
-      {
-        "id": "photo-451638942-1",
-        "placeId": 451638942,
-        "url": "https://www.telluspizza.com/wp-content/uploads/2025/10/telluspizza-80x38.png",
-        "thumbnailUrl": "https://www.telluspizza.com/wp-content/uploads/2025/10/telluspizza-80x38.png",
-        "caption": "Tellus Pizza (www.telluspizza.com)",
-        "credit": "Official Website (www.telluspizza.com)",
-        "width": null,
-        "height": null
-      },
       {
         "id": "photo-451638942-2",
         "placeId": 451638942,
@@ -13848,28 +13678,6 @@
         "height": null
       }
     ],
-    "896725203": [
-      {
-        "id": "photo-896725203-1",
-        "placeId": 896725203,
-        "url": "https://garagedelgusto.com/img/social/facebook_64x64.png",
-        "thumbnailUrl": "https://garagedelgusto.com/img/social/facebook_64x64.png",
-        "caption": "Garage del Gusto (garagedelgusto.com)",
-        "credit": "Official Website (garagedelgusto.com)",
-        "width": null,
-        "height": null
-      },
-      {
-        "id": "photo-896725203-2",
-        "placeId": 896725203,
-        "url": "https://garagedelgusto.com/img/social/yelp_64x64.png",
-        "thumbnailUrl": "https://garagedelgusto.com/img/social/yelp_64x64.png",
-        "caption": "Garage del Gusto (garagedelgusto.com)",
-        "credit": "Official Website (garagedelgusto.com)",
-        "width": null,
-        "height": null
-      }
-    ],
     "1271106670": [
       {
         "id": "photo-1271106670-2",
@@ -16234,18 +16042,6 @@
         "thumbnailUrl": "https://static.thatsup.website/367/94389/responsive-images/matbild___media_library_original_3545_5318.jpg?v=1783183949",
         "caption": "Paraden (Officiell bild)",
         "credit": "Official Website (paradenkvarterskrog.com)",
-        "width": null,
-        "height": null
-      }
-    ],
-    "2712611080": [
-      {
-        "id": "photo-2712611080-2",
-        "placeId": 2712611080,
-        "url": "https://www.fosch.se/template/images/en.png",
-        "thumbnailUrl": "https://www.fosch.se/template/images/en.png",
-        "caption": "Fosch Artisan Pâtisserie (www.fosch.se)",
-        "credit": "Official Website (www.fosch.se)",
         "width": null,
         "height": null
       }
@@ -18878,16 +18674,6 @@
     ],
     "454130080": [
       {
-        "id": "photo-454130080-1",
-        "placeId": 454130080,
-        "url": "https://panem.se/wp-content/themes/panem/img/uk.png",
-        "thumbnailUrl": "https://panem.se/wp-content/themes/panem/img/uk.png",
-        "caption": "Panem (panem.se)",
-        "credit": "Official Website (panem.se)",
-        "width": null,
-        "height": null
-      },
-      {
         "id": "photo-454130080-2",
         "placeId": 454130080,
         "url": "https://panem.se/wp-content/uploads/2024/05/gustaf.jpg",
@@ -20688,18 +20474,6 @@
         "height": null
       }
     ],
-    "979380459": [
-      {
-        "id": "photo-979380459-1",
-        "placeId": 979380459,
-        "url": "https://www.thehealthybutcher.se/wp-content/uploads/2021/05/thehealthybutcher4-100x99.png",
-        "thumbnailUrl": "https://www.thehealthybutcher.se/wp-content/uploads/2021/05/thehealthybutcher4-100x99.png",
-        "caption": "The Healthy Butcher (www.thehealthybutcher.se)",
-        "credit": "Official Website (www.thehealthybutcher.se)",
-        "width": null,
-        "height": null
-      }
-    ],
     "2431714821": [
       {
         "id": "photo-2431714821-1",
@@ -22116,26 +21890,6 @@
         "placeId": 968273095,
         "url": "https://perchs.dk/wp-content/uploads/2025/06/sprog-globe-1.png",
         "thumbnailUrl": "https://perchs.dk/wp-content/uploads/2025/06/sprog-globe-1.png",
-        "caption": "A.C. Perch's Thehandel (perchs.dk)",
-        "credit": "Official Website (perchs.dk)",
-        "width": null,
-        "height": null
-      },
-      {
-        "id": "photo-968273095-2",
-        "placeId": 968273095,
-        "url": "https://perchs.dk/wp-content/plugins/sitepress-multilingual-cms/res/flags/da.png",
-        "thumbnailUrl": "https://perchs.dk/wp-content/plugins/sitepress-multilingual-cms/res/flags/da.png",
-        "caption": "A.C. Perch's Thehandel (perchs.dk)",
-        "credit": "Official Website (perchs.dk)",
-        "width": null,
-        "height": null
-      },
-      {
-        "id": "photo-968273095-3",
-        "placeId": 968273095,
-        "url": "https://perchs.dk/wp-content/plugins/sitepress-multilingual-cms/res/flags/en.png",
-        "thumbnailUrl": "https://perchs.dk/wp-content/plugins/sitepress-multilingual-cms/res/flags/en.png",
         "caption": "A.C. Perch's Thehandel (perchs.dk)",
         "credit": "Official Website (perchs.dk)",
         "width": null,
@@ -26960,28 +26714,6 @@
         "height": null
       }
     ],
-    "2524592666": [
-      {
-        "id": "photo-2524592666-1",
-        "placeId": 2524592666,
-        "url": "https://rainrestaurant.se/wp-content/plugins/translatepress-multilingual/assets/images/flags/sv_SE.png",
-        "thumbnailUrl": "https://rainrestaurant.se/wp-content/plugins/translatepress-multilingual/assets/images/flags/sv_SE.png",
-        "caption": "Rain (rainrestaurant.se)",
-        "credit": "Official Website (rainrestaurant.se)",
-        "width": null,
-        "height": null
-      },
-      {
-        "id": "photo-2524592666-2",
-        "placeId": 2524592666,
-        "url": "https://rainrestaurant.se/wp-content/plugins/translatepress-multilingual/assets/images/flags/en_GB.png",
-        "thumbnailUrl": "https://rainrestaurant.se/wp-content/plugins/translatepress-multilingual/assets/images/flags/en_GB.png",
-        "caption": "Rain (rainrestaurant.se)",
-        "credit": "Official Website (rainrestaurant.se)",
-        "width": null,
-        "height": null
-      }
-    ],
     "1426974890": [
       {
         "id": "photo-1426974890-3",
@@ -29780,18 +29512,6 @@
         "thumbnailUrl": "https://dashisthlm.se/static/cover.jpg",
         "caption": "Dashi (dashisthlm.se)",
         "credit": "Official Website (dashisthlm.se)",
-        "width": null,
-        "height": null
-      }
-    ],
-    "512446550": [
-      {
-        "id": "official-site-photo-512446550",
-        "placeId": 512446550,
-        "url": "http://muttleyandjacks.se/cdn/shopifycloud/storefront/assets/no-image-2048-a2addb12_1200x1200.gif",
-        "thumbnailUrl": "http://muttleyandjacks.se/cdn/shopifycloud/storefront/assets/no-image-2048-a2addb12_1200x1200.gif",
-        "caption": "Muttley & Jack's (muttleyandjacks.se)",
-        "credit": "Official Website (muttleyandjacks.se)",
         "width": null,
         "height": null
       }
