@@ -11,3 +11,4 @@ folium>=0.17
 geopandas>=1.0
 beautifulsoup4>=4.12
 types-beautifulsoup4>=4.12
+pypdf>=5.0

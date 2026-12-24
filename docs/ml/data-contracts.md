@@ -519,3 +519,22 @@ Decisions are display facts. They write no `admin_review_events`, are not qualit
 evidence or hidden-gem input, and are not preference or ranking labels. No scorer
 or model version changes. Rollback: delete the batch's pending rows; accepted
 prices follow the batch undo in the price plan.
+
+## Website price planner (2026-12-24)
+
+`scripts/plan_website_prices.py` produced batch `prices-2026-12-23` and the
+"Pris saknas" suggestions. It reads live, non-chain places with a website and no
+price, follows menu pages and PDF menus on the venue's own site, and reads kr
+amounts. Restaurants use the main-course band (50th–85th percentile), cafés and
+bakeries the middle half; the stored value is that observed range and the card
+tier follows `lib/price-display.ts`. Drink lists, Christmas, group and event pages
+are skipped. Unclear results (few prices, no kr marks, wide ranges, `$$$` or more,
+a shared or possibly wrong website) become suggestions, never automatic writes.
+
+It is read-only: it writes `plan.json`, guarded `apply.sql`/`undo.sql` and
+`suggestions.sql` under `.tmp/price-plan/<batch>/`. Writes only fill an empty
+`price_sek` on a live place and add a `listed` source fact; `price_level`, scores
+and labels are never written. Fetching obeys robots.txt, sends
+`MotkartaBot/1.0`, waits 0.5 s per host and caches under `.tmp/price-plan/cache`.
+Known limit: the wrong-website check misses partial name matches ("coco" inside
+"cococarmen").
