@@ -26,6 +26,10 @@ export function isExcludedCatalogName(name: unknown): boolean {
   // Major fast food and multinational / national commercial chains
   if (/\b(?:mcdonald[\s'’‘`´-]*s?|max\s+(?:burgers?|hamburgare|restaurang(?:er)?)|burger\s*king|sibylla|pizza\s*hut|subway|kfc|kentucky\s+fried\s+chicken|taco\s*bell|domino[\s'’‘`´-]*s(?:\s+pizza)?|vapiano|pinchos|dunkin(?:\s*donuts?)?|espresso\s*house|starbucks|wayne[\s'’‘`´-]*s\s+coffee|joe\s*(?:&|and)\s*(?:the\s*)?juice|nespresso|kahls(?:\s+(?:the|te|kaffe)[\w\s&]*)?|b[öo]nor\s*(?:&|och)\s*blad|pressbyr[aå]n|7\s*[-–]?\s*eleven|hemmakv[äa]ll)\b/i.test(trimmed)) return true;
   if (/^max$/i.test(trimmed)) return true;
+  // Max branches named after their place ("Max Odenplan", "Max på Torsplan") or written out
+  // ("Max Hamburgerrestaurang"). Kept to branch-style names so independents like "Maxi grillen",
+  // "Maxos" or a future "Max Kök" are not caught. Branches from the max.se links in the catalog.
+  if (/^max\s+(?:hamburger\w*|(?:på|vid|i)\s+\S.*|(?:odenplan|torsplan|hötorget|kungsträdgården|hammarby\s+sjöstad|skondal|t-centralen|centralen|fridhemsplan|slussen|medborgarplatsen|gullmarsplan|kista|liljeholmen)\b.*)$/i.test(trimmed)) return true;
 
   // If passed an entire file content (multi-line or extremely long string), don't treat embedded URLs/addresses as place names
   if (trimmed.includes("\n") || trimmed.length > 300) return false;

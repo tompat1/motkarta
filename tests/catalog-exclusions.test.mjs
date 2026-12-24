@@ -150,3 +150,12 @@ for (const mode of ["unbound", "empty", "populated", "failed"]) {
     assert.deepEqual((await response.json()).places.map((place) => place.name), mode === "failed" ? [] : fixture.included);
   });
 }
+
+test("Max branches named after their place are excluded, independents starting with Max are not", () => {
+  for (const branch of ["Max Odenplan", "Max på Torsplan", "Max Hamburgerrestaurang", "MAX vid Kungsträdgården", "Max Hötorget", "Max Hammarby Sjöstad"]) {
+    assert.equal(isExcludedCatalogName(branch), true, `Expected ${branch} to be excluded`);
+  }
+  for (const independent of ["Maxi grillen", "Maxos", "Max Kök", "Maximilian", "Maxim Bistro", "Café Max"]) {
+    assert.equal(isExcludedCatalogName(independent), false, `Expected ${independent} to stay`);
+  }
+});
