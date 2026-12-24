@@ -182,26 +182,29 @@ def build_sql(batch: str, auto: list[dict[str, Any]], live: str = PUBLISHED_LIVE
     # Fill empty fields on the kept row from the dropped one.
     for col in FILL_COLUMNS:
         lines.append(
-            f"INSERT INTO audit_merge_fills (batch, keep_id, col, old_value) SELECT {b}, m.keep_id, '{col}', k.{col} FROM audit_merge_map m"
+            f"INSERT INTO audit_merge_fills (batch, keep_id, col, old_value) SELECT DISTINCT {b}, m.keep_id, '{col}', k.{col} FROM audit_merge_map m"
             f" JOIN establishments k ON k.id = m.keep_id JOIN establishments d ON d.id = m.drop_id"
             f" WHERE m.batch = {b} AND COALESCE(CAST(k.{col} AS TEXT), '') = '' AND COALESCE(CAST(d.{col} AS TEXT), '') <> '';"
         )
         lines.append(
             f"UPDATE establishments SET {col} = (SELECT d.{col} FROM audit_merge_map m JOIN establishments d ON d.id = m.drop_id"
-            f" WHERE m.batch = {b} AND m.keep_id = establishments.id)"
+            f" WHERE m.batch = {b} AND m.keep_id = establishments.id AND COALESCE(CAST(d.{col} AS TEXT), '') <> ''"
+            f" ORDER BY m.drop_id LIMIT 1)"
             f" WHERE id IN (SELECT keep_id FROM audit_merge_fills WHERE batch = {b} AND col = '{col}');"
         )
     # The OSM id is unique: clear it on the dropped row, then give it to the kept row if that has none.
     lines.append(
-        f"INSERT INTO audit_merge_fills (batch, keep_id, col) SELECT {b}, m.keep_id, 'osm' FROM audit_merge_map m"
+        f"INSERT INTO audit_merge_fills (batch, keep_id, col) SELECT DISTINCT {b}, m.keep_id, 'osm' FROM audit_merge_map m"
         f" JOIN establishments k ON k.id = m.keep_id WHERE m.batch = {b} AND k.osm_id IS NULL AND m.drop_osm_id IS NOT NULL;"
     )
     lines.append(f"UPDATE establishments SET osm_type = NULL, osm_id = NULL WHERE id IN {in_map} AND osm_id IS NOT NULL"
                  f" AND id IN (SELECT m.drop_id FROM audit_merge_map m JOIN audit_merge_fills f ON f.batch = m.batch AND f.keep_id = m.keep_id"
                  f" AND f.col = 'osm' WHERE m.batch = {b});")
     lines.append(
-        f"UPDATE establishments SET osm_type = (SELECT drop_osm_type FROM audit_merge_map m WHERE m.batch = {b} AND m.keep_id = establishments.id),"
-        f" osm_id = (SELECT drop_osm_id FROM audit_merge_map m WHERE m.batch = {b} AND m.keep_id = establishments.id)"
+        f"UPDATE establishments SET osm_type = (SELECT drop_osm_type FROM audit_merge_map m"
+        f" WHERE m.batch = {b} AND m.keep_id = establishments.id AND m.drop_osm_id IS NOT NULL ORDER BY m.drop_id LIMIT 1),"
+        f" osm_id = (SELECT drop_osm_id FROM audit_merge_map m"
+        f" WHERE m.batch = {b} AND m.keep_id = establishments.id AND m.drop_osm_id IS NOT NULL ORDER BY m.drop_id LIMIT 1)"
         f" WHERE id IN (SELECT keep_id FROM audit_merge_fills WHERE batch = {b} AND col = 'osm');"
     )
     lines.append(

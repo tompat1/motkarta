@@ -132,3 +132,23 @@ def test_admin_keep_separate_is_never_merged(db):
     before = snapshot(db)
     db.executescript(apply_sql)
     assert snapshot(db) == before
+
+
+def test_two_duplicates_fill_the_keeper_from_the_one_that_has_the_value():
+    """A keeper with two duplicates must take each value from a duplicate that has it, not an empty one."""
+    db = schema_db()
+    db.execute("CREATE TABLE sync_codes (code TEXT PRIMARY KEY, saved_ids TEXT NOT NULL, updated_at TEXT NOT NULL)")
+    add_place(db, 10, "Tjabba Thai", "2026-10-01T10:00:00Z", website="https://tjabba.example")
+    add_place(db, 11, "Tjabba Thai", "2026-08-26T10:00:00Z")  # empty: listed first, so a naive pick takes it
+    add_place(db, 12, "Tjabba Thai", "2026-09-22T10:00:00Z", opening_hours="Mo-Fr 11:00-22:00", address="Wallingatan 7",
+              osm_type="node", osm_id="867361506")
+    db.commit()
+    before = snapshot(db)
+    apply_sql, undo_sql = build_sql("three-row", [{"keep": 10, "drop": 11}, {"keep": 10, "drop": 12}])
+    db.executescript(apply_sql)
+    keep = db.execute("SELECT opening_hours, address, website, osm_type, osm_id FROM establishments WHERE id = 10").fetchone()
+    assert keep == ("Mo-Fr 11:00-22:00", "Wallingatan 7", "https://tjabba.example", "node", "867361506")
+    drops = db.execute("SELECT id, osm_id, merged_into_establishment_id FROM establishments WHERE id IN (11, 12) ORDER BY id").fetchall()
+    assert drops == [(11, None, 10), (12, None, 10)]
+    db.executescript(undo_sql)
+    assert snapshot(db) == before
