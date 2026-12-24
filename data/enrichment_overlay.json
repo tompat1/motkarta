@@ -70508,16 +70508,6 @@
         "id": "2389799485:osm:openingHours",
         "field": "openingHours",
         "value": "Mo-Fr 16:00-22:00; Sa-Su 13:00-23:00"
-      },
-      {
-        "placeId": 2389799485,
-        "source": "OpenStreetMap",
-        "url": "https://www.openstreetmap.org/node/11939645364",
-        "verification": "listed",
-        "capturedAt": "2026-11-01T13:47:36.253730+00:00",
-        "id": "2389799485:osm:website",
-        "field": "tags",
-        "value": "Website: https://www.taperian.se"
       }
     ],
     "2392362564": [],
