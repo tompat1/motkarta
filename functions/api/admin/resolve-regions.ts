@@ -115,25 +115,9 @@ async function handleResolveRegions(context: EventContext<Env>) {
         .bind(resolved, newAddress ?? null, updatedAt, row.id)
         .run();
 
-      try {
-        await db
-          .prepare(
-            `INSERT INTO admin_review_events
-              (establishment_id, lifecycle_state, validation_label, validation_notes, reviewed_at, action)
-             VALUES (?, ?, ?, ?, ?, ?)`,
-          )
-          .bind(
-            row.id,
-            "candidate",
-            null,
-            `Automated region resolution: updated district from '${currentDistrict || "unspecified"}' to '${resolved}'.`,
-            updatedAt,
-            "resolve_region",
-          )
-          .run();
-      } catch (auditError) {
-        console.warn("Could not record audit log for region resolution", auditError);
-      }
+      // No admin_review_events row: this is an automated, rule-based fix, not a human
+      // decision, and must stay out of the review-label stream. The response lists the
+      // changed places, and updated_at records when.
 
       updatedPlaces.push({
         id: row.id,

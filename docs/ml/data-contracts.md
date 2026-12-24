@@ -88,7 +88,8 @@ Static `lifecycleState: closed` and `validationLabel: closed_wrong_category`
 exclude records before map/list/saved rendering. Duplicate-merged records are
 excluded individually without suppressing their surviving canonical venue.
 Admin removal/restore remain `promote` review events with existing lifecycle and
-validation-label meanings. This does not introduce preference labels, train a
+validation-label meanings ("Ta bort från kartan" sends `promote` with
+`closed_wrong_category`; "Återställ" sends `promote` with no label). This does not introduce preference labels, train a
 model, or change the scorer or event version.
 
 | Class | Examples | Allowed use |
@@ -291,6 +292,35 @@ hidden-gem/mainstream training labels.
 
 Human labels require reviewer time and context. Preserve timestamp, notes,
 lifecycle transition and label export version.
+
+### Review event actions and label export v2 (2026-12-24)
+
+`admin_review_events.action` accepts every human admin decision, listed once in
+`lib/review-event-actions.ts` and enforced by the CHECK in
+`drizzle/0015_admin_review_event_actions.sql`:
+
+| Action | Carries the place's label? | Export |
+| --- | --- | --- |
+| `promote`, `create_place`, `update_place`, `mark_closed`, `mark_commercial` | Yes, the label after the decision | Label |
+| `merge_duplicate`, `keep_separate` | No | Duplicate resolution only |
+| `update_district`, `update_website` | No | Neither |
+| `delete_place` | n/a: the delete cascades its events away | Neither |
+
+Before 0015 the CHECK allowed only `promote`, `merge_duplicate` and
+`keep_separate`; the other events failed and were dropped silently, so
+commercial flags, place-editor label changes and website/district edits left
+no audit row. They are not backfilled.
+
+Label export `review-labels-v2` (the `version` field of the export) takes each
+place's label from its latest label-carrying event. The v1 export used the
+latest event of any kind, so a later website edit or keep-separate decision
+(both label-less) dropped an earlier human label. A label-carrying event with a
+null label still clears the label: that is an explicit admin decision.
+
+Automated jobs write no review events. The region resolver
+(`/api/admin/resolve-regions`) used to insert `resolve_region` rows, which the
+old CHECK rejected; it now records only `updated_at` and its response. This
+does not change the scorer, any model or the event schema version.
 
 ### Admin add-and-fast-track (2026-12-22)
 

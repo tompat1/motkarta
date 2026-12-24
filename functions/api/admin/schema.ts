@@ -1,5 +1,6 @@
 import { requireAdmin, type AdminAuthEnv } from "../../../lib/admin-auth.ts";
 import { isD1QuotaError } from "../../../lib/admin-d1.ts";
+import { reviewEventActionCheckSql } from "../../../lib/review-event-actions.ts";
 export { isD1QuotaError };
 
 type D1RunResult = {
@@ -119,7 +120,7 @@ const adminReviewEventColumns = [
   {
     table: "admin_review_events",
     column: "action",
-    sql: "ALTER TABLE admin_review_events ADD COLUMN action text DEFAULT 'promote' NOT NULL CHECK (action IN ('promote', 'merge_duplicate', 'keep_separate'))",
+    sql: `ALTER TABLE admin_review_events ADD COLUMN action text DEFAULT 'promote' NOT NULL CHECK (${reviewEventActionCheckSql()})`,
   },
   {
     table: "admin_review_events",
@@ -321,7 +322,7 @@ function createAdminReviewEventsSql() {
     validation_label text CHECK (validation_label IS NULL OR validation_label IN ('known_mainstream', 'known_hidden_gem', 'not_enough_evidence', 'closed_wrong_category')),
     validation_notes text,
     reviewed_at text NOT NULL,
-    action text DEFAULT 'promote' NOT NULL CHECK (action IN ('promote', 'merge_duplicate', 'keep_separate')),
+    action text DEFAULT 'promote' NOT NULL CHECK (${reviewEventActionCheckSql()}),
     target_establishment_id integer,
     FOREIGN KEY (establishment_id) REFERENCES establishments(id) ON UPDATE no action ON DELETE cascade
   )`;

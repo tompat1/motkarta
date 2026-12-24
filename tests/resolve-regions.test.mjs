@@ -158,8 +158,8 @@ test("resolve-regions endpoint updates D1 for establishments with broad/missing 
   assert.equal(db.rows[0].district, "Djurgården");
   assert.equal(db.rows[1].district, "Södermalm");
   assert.equal(db.rows[2].district, "Vasastan");
-  assert.equal(db.auditEvents.length, 2);
-  assert.equal(db.auditEvents[0].action, "resolve_region");
+  // Automated region fixes are not human decisions: no review-label events.
+  assert.equal(db.auditEvents.length, 0);
 });
 
 test("reclassifies places north or west of Södermalm (Gandhi on Kungsholmen, Cafe Söderberg in Norrmalm, Färgfabrikens Kafé in Söderort)", () => {

@@ -1,3 +1,5 @@
+import { DUPLICATE_EVENT_ACTIONS, LABEL_EVENT_ACTIONS } from "./review-event-actions.ts";
+
 export type ReviewEventExportRow = {
   event_id?: number | string | null;
   establishment_id?: number | string | null;
@@ -19,62 +21,80 @@ type ReviewLabelExportOptions = {
   updatedAt?: string;
 };
 
+/** Bump when the rules that turn review events into labels change. */
+export const REVIEW_LABEL_EXPORT_VERSION = "review-labels-v2";
+
 export function buildReviewLabelExport(rows: ReviewEventExportRow[], options: ReviewLabelExportOptions = {}) {
-  const latestByPlace = new Map<string, ReviewEventExportRow>();
+  // Per place, three latest events: any action, a label decision, a duplicate decision.
+  // Edits (district, website) and duplicate decisions carry no label, so they must not
+  // replace an earlier human label. Unknown actions are never labels.
+  const latestAny = new Map<string, ReviewEventExportRow>();
+  const latestLabel = new Map<string, ReviewEventExportRow>();
+  const latestDuplicate = new Map<string, ReviewEventExportRow>();
 
   for (const row of rows) {
     const key = clean(row.establishment_id ?? row.id);
     if (!key) {
       continue;
     }
-
-    const existing = latestByPlace.get(key);
-    if (!existing || isNewerReviewEvent(row, existing)) {
-      latestByPlace.set(key, row);
-    }
+    // Rows from before the action column existed default to promote.
+    const action = clean(row.action) || "promote";
+    keepNewest(latestAny, key, row);
+    if (LABEL_EVENT_ACTIONS.has(action)) keepNewest(latestLabel, key, row);
+    if (DUPLICATE_EVENT_ACTIONS.has(action)) keepNewest(latestDuplicate, key, row);
   }
 
   const labels = [];
   const duplicateResolutions = [];
 
-  for (const row of latestByPlace.values()) {
-    const placeId = clean(row.establishment_id ?? row.id);
-    const action = clean(row.action);
-    const duplicateResolution = clean(row.duplicate_resolution);
-    const validationLabel = clean(row.validation_label);
-    const base = {
-      id: `place:${placeId}`,
-      name: clean(row.name),
-      sourceType: clean(row.candidate_source_type),
-      sourceId: clean(row.candidate_source_id),
-      notes: clean(row.validation_notes),
-      reviewedAt: clean(row.reviewed_at),
-    };
-
-    if (validationLabel) {
+  for (const [placeId, anyRow] of latestAny) {
+    const labelRow = latestLabel.get(placeId);
+    const validationLabel = clean(labelRow?.validation_label);
+    if (labelRow && validationLabel) {
       labels.push({
-        ...base,
+        ...exportBase(placeId, labelRow),
         label: validationLabel,
       });
     }
 
-    if (duplicateResolution || action === "merge_duplicate" || action === "keep_separate") {
+    const duplicateResolution = clean(anyRow.duplicate_resolution);
+    const duplicateRow = latestDuplicate.get(placeId) ?? (duplicateResolution ? anyRow : undefined);
+    if (duplicateRow) {
       duplicateResolutions.push({
-        ...base,
-        action,
+        ...exportBase(placeId, duplicateRow),
+        action: clean(duplicateRow.action),
         duplicateResolution,
-        targetEstablishmentId: row.target_establishment_id ?? row.merged_into_establishment_id ?? null,
+        targetEstablishmentId: duplicateRow.target_establishment_id ?? duplicateRow.merged_into_establishment_id ?? null,
       });
     }
   }
 
   return {
     updatedAt: options.updatedAt ?? new Date().toISOString(),
+    version: REVIEW_LABEL_EXPORT_VERSION,
     policy:
-      "Human validation labels exported from admin review events. Duplicate resolutions are kept separate from hidden-gem/mainstream labels.",
+      "Human validation labels exported from admin review events. Each label comes from the place's latest label decision (promote, create, edit, mark closed, mark commercial); district and website edits never change it. Duplicate resolutions are kept separate from hidden-gem/mainstream labels.",
     labels,
     duplicateResolutions,
   };
+}
+
+function exportBase(placeId: string, row: ReviewEventExportRow) {
+  return {
+    id: `place:${placeId}`,
+    name: clean(row.name),
+    sourceType: clean(row.candidate_source_type),
+    sourceId: clean(row.candidate_source_id),
+    notes: clean(row.validation_notes),
+    reviewedAt: clean(row.reviewed_at),
+  };
+}
+
+function keepNewest(map: Map<string, ReviewEventExportRow>, key: string, row: ReviewEventExportRow) {
+  const existing = map.get(key);
+  if (!existing || isNewerReviewEvent(row, existing)) {
+    map.set(key, row);
+  }
 }
 
 export function extractReviewRows(payload: unknown): ReviewEventExportRow[] {

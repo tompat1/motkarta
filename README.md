@@ -313,7 +313,9 @@ as `duplicate_resolution = 'merged'`, and keeps the candidate row as audit
 history. `Keep separate` records `duplicate_resolution = 'keep_separate'`
 without promoting the candidate.
 
-Each promotion or duplicate decision writes an `admin_review_events` audit row.
+Each admin decision (promotion, duplicate, place create/edit, mark closed or
+commercial, district or website fix) writes an `admin_review_events` audit row;
+the allowed actions live in `lib/review-event-actions.ts`. Automated jobs write none.
 If neither Cloudflare Access verification nor the local token fallback is
 configured, the admin API remains closed. If D1 is missing, it returns an
 unavailable response and never falls back to demo rows.

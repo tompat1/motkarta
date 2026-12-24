@@ -1,4 +1,5 @@
 import { syncReviewLabelCheckpoint } from "../../../lib/admin-label-exports.ts";
+import { ADMIN_REVIEW_EVENT_ACTIONS, type AdminReviewEventAction } from "../../../lib/review-event-actions.ts";
 import { extractWebsiteImageFromHtml } from "../../../lib/website-image-scrape.ts";
 import { requireAdmin, type AdminAuthEnv } from "../../../lib/admin-auth.ts";
 import { isD1OverloadError, isD1QuotaError } from "../../../lib/admin-d1.ts";
@@ -50,17 +51,7 @@ type Env = {
 
 type ValidationLabel = NonNullable<PlaceInput["validationLabel"]>;
 type CandidateStateFilter = PlaceLifecycleState | "pending_confirmation" | "queue_needs_data" | "unresolved_region" | "needs_input" | "ml_dashboard" | "all" | "removed";
-type AdminAction =
-  | "promote"
-  | "merge_duplicate"
-  | "keep_separate"
-  | "update_district"
-  | "update_website"
-  | "create_place"
-  | "update_place"
-  | "delete_place"
-  | "mark_closed"
-  | "mark_commercial";
+type AdminAction = AdminReviewEventAction;
 
 type CandidateRow = {
   id: number;
@@ -103,18 +94,7 @@ type EstablishmentLookupRow = {
 
 const lifecycleStates: PlaceLifecycleState[] = ["baseline", "candidate", "verified", "featured"];
 const stateFilters: CandidateStateFilter[] = [...lifecycleStates, "pending_confirmation", "queue_needs_data", "unresolved_region", "needs_input", "ml_dashboard", "all", "removed"];
-const adminActions: AdminAction[] = [
-  "promote",
-  "merge_duplicate",
-  "keep_separate",
-  "update_district",
-  "update_website",
-  "create_place",
-  "update_place",
-  "delete_place",
-  "mark_closed",
-  "mark_commercial",
-];
+const adminActions: readonly AdminAction[] = ADMIN_REVIEW_EVENT_ACTIONS;
 const validationLabels: ValidationLabel[] = [
   "known_mainstream",
   "known_hidden_gem",
