@@ -10071,6 +10071,16 @@ footer {
   text-transform: uppercase;
 }
 
+.footer-studio-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-studio-link:hover {
+  text-decoration-thickness: 2px;
+}
+
 /* -------------------------------------------------------------------------- */
 /* Responsive Rules                                                           */
 /* -------------------------------------------------------------------------- */

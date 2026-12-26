@@ -5898,6 +5898,12 @@ function AppContent({
           <CmsFooterControls />
         </div>
         <span>
+          {lang === "sv" ? "Av" : "By"}{" "}
+          <a className="footer-studio-link" href="https://studio.rynell.org/" target="_blank" rel="noopener">
+            Rynell Studio
+          </a>
+        </span>
+        <span>
           {t.footerRight}
           <CmsEditFlag cmsKey="footerRight" label="Footer: Högertext" />
         </span>
