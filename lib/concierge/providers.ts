@@ -12,6 +12,8 @@ import {
 } from './retrieval.ts';
 
 export async function withinDeadline<T>(operation: Promise<T>, timeoutMs: number): Promise<T> {
+  // The operation has already started: a late failure must not become an unhandled rejection.
+  operation.catch(() => {});
   if (timeoutMs <= 0) throw new Error('deadline');
   let timer: ReturnType<typeof setTimeout> | undefined;
   try { return await Promise.race([operation, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('deadline')), timeoutMs); })]); }

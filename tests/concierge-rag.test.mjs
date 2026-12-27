@@ -108,6 +108,11 @@ test('embedding responses and deadlines fail closed', async () => {
   for (const data of [[], [Array(768).fill(1)], [Array(1024).fill(0)], [Array(1024).fill(NaN)]]) assert.throws(() => validateEmbedding({ data }));
   await assert.rejects(withinDeadline(new Promise(() => {}), 5), /deadline/);
 });
+test('an operation failing after an already expired deadline is not left unhandled', async () => {
+  await assert.rejects(withinDeadline(Promise.reject(new Error('Workers AI outage')), 0), /^Error: deadline$/);
+  // Unhandled rejections surface after a turn of the event loop and fail this test.
+  await new Promise((resolve) => setTimeout(resolve, 10));
+});
 test('offline capture replay uses the same hydration gates as live retrieval', async () => {
   const capture = { matches: [await match(places[0]), { ...await match(places[1]), metadata: { documentHash: 'stale' } }] };
   const live = await semanticCandidates('pierogi', places, {}, ai, { query: async () => capture }, 0.5, Date.now() + 1000);
